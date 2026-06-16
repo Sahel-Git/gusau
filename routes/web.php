@@ -1,0 +1,170 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use Livewire\Volt\Volt;
+
+use App\Http\Controllers\User\HomeController;
+use App\Http\Controllers\WelcomeController;
+
+Route::get('/welcome', [WelcomeController::class, 'index'])->name('welcome');
+
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Volt::route('store/{store:slug}', 'storefront')->name('store.show');
+Volt::route('listing/{listing:slug}', 'listing-details')->name('listing.show');
+Volt::route('/products', 'user.category-discovery')->name('products.index');
+Volt::route('/services', 'user.service-discovery')->name('services.index');
+
+// Public CMS Pages
+Volt::route('/about-us', 'cms.page')->name('cms.about-us');
+Volt::route('/our-story', 'cms.page')->name('cms.our-story');
+Volt::route('/mission-and-vision', 'cms.page')->name('cms.mission-and-vision');
+Volt::route('/careers', 'cms.page')->name('cms.careers');
+Volt::route('/press-media', 'cms.page')->name('cms.press-media');
+Volt::route('/terms-and-conditions', 'cms.page')->name('cms.terms-and-conditions');
+Volt::route('/privacy-policy', 'cms.page')->name('cms.privacy-policy');
+Volt::route('/how-buying-works', 'cms.page')->name('cms.how-buying-works');
+Volt::route('/how-selling-works', 'cms.page')->name('cms.how-selling-works');
+Volt::route('/how-services-work', 'cms.page')->name('cms.how-services-work');
+Volt::route('/delivery-information', 'cms.page')->name('cms.delivery-information');
+Volt::route('/payment-information', 'cms.page')->name('cms.payment-information');
+
+Volt::route('/faq', 'faq.index')->name('faq');
+Volt::route('/contact', 'contact.index')->name('contact');
+
+Route::redirect('/categories', '/products');
+
+Volt::route('category/{category:slug}', 'category-show')->name('category.show');
+
+// Central Dashboard Route Resolver
+Route::get('/dashboard', function () {
+    $user = auth()->user();
+
+    return match ($user->role) {
+        'admin' => redirect()->route('admin.dashboard'),
+        'vendor' => redirect()->route('vendor.dashboard'),
+        default => redirect()->route('user.dashboard'),
+    };
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+// User Routes
+Route::prefix('user')
+    ->name('user.')
+    ->middleware(['auth', 'verified'])
+    ->group(function () {
+        Route::get('dashboard', function () {
+            return view('user.dashboard');
+        })->name('dashboard');
+
+        Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
+        Volt::route('settings/password', 'settings.password')->name('settings.password');
+        Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
+    });
+
+// Vendor Routes
+Route::prefix('vendor')
+    ->name('vendor.')
+    ->middleware(['auth', 'verified', 'role:vendor'])
+    ->group(function () {
+        Volt::route('dashboard', 'vendor.dashboard')->name('dashboard');
+        Volt::route('listings', 'vendor.listing-manager')->name('listings');
+        Volt::route('orders', 'vendor.orders.index')->name('orders');
+        Volt::route('orders/{id}', 'vendor.orders.show')->name('orders.show');
+        Volt::route('wallet', 'vendor.wallet')->name('wallet');
+        Volt::route('analytics', 'vendor.analytics')->name('analytics');
+        
+        Volt::route('payout-settings', 'vendor.payout-settings')->name('payout.settings');
+        Volt::route('store-profile', 'vendor.store-profile')->name('store.profile');
+        Volt::route('settings', 'vendor.settings')->name('settings');
+        Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
+        Volt::route('settings/password', 'settings.password')->name('settings.password');
+        Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
+        Volt::route('bookings', 'vendor.booking-manager')->name('bookings');
+        Volt::route('payments', 'vendor.payments.index')->name('payments.index');
+    });
+
+Route::middleware(['auth'])->group(function () {
+    Volt::route('notifications', 'notifications-page')->name('notifications.index');
+
+    Route::get('settings', function() {
+        $role = auth()->user()->role ?? 'user';
+        return redirect()->route("{$role}.settings.profile");
+    });
+    
+    Route::get('settings/profile', function() {
+        $role = auth()->user()->role ?? 'user';
+        return redirect()->route("{$role}.settings.profile");
+    });
+});
+
+// Admin Routes
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth', 'verified', 'role:admin'])
+    ->group(function () {
+        Volt::route('dashboard', 'admin.dashboard')->name('dashboard');
+        Volt::route('analytics', 'admin.analytics.index')->name('analytics.index');
+        Volt::route('categories', 'admin.category-manager')->name('categories');
+        Volt::route('approvals', 'admin.approval-queue')->name('approvals');
+        Volt::route('listings', 'admin.listings.index')->name('listings.index');
+        Volt::route('listings/{listing}', 'admin.listings.show')->name('listings.show');
+        Volt::route('users', 'admin.users.index')->name('users.index');
+        Volt::route('users/{user}', 'admin.users.show')->name('users.show');
+        Volt::route('payments', 'admin.payments.index')->name('payments.index');
+        
+        Volt::route('orders', 'admin.orders.index')->name('orders.index');
+        Volt::route('orders/{order}', 'admin.orders.show')->name('orders.show');
+
+        Volt::route('vendors', 'admin.vendors.index')->name('vendors.index');
+        Volt::route('vendors/{user}', 'admin.vendors.show')->name('vendors.show');
+        
+        Volt::route('stores', 'admin.stores.index')->name('stores.index');
+        Volt::route('stores/{store}', 'admin.stores.show')->name('stores.show');
+
+        Volt::route('cms/pages', 'admin.cms.pages')->name('cms.pages');
+        Volt::route('cms/faq', 'admin.cms.faq')->name('cms.faq');
+        Volt::route('cms/contact-messages', 'admin.cms.contact-messages')->name('cms.contact-messages');
+
+        Volt::route('settings', 'admin.settings.index')->name('settings.index');
+        Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
+        Volt::route('settings/password', 'settings.password')->name('settings.password');
+        Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
+        Volt::route('logs', 'admin.logs.index')->name('logs.index');
+    });
+
+
+use App\Http\Controllers\User\DealController;
+
+
+Route::get('/deals', [DealController::class, 'index'])->name('deals.index');
+
+
+
+Route::get('/contact', function () {
+    return view('user.contact');
+})->name('contact.index');
+
+Route::get('/test-home', function () {
+    return 'TEST ROUTE WORKING';
+});
+
+Route::get('/test-view', function () {
+    return view('user.home');
+});
+
+use App\Http\Controllers\CartController;
+
+Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+Route::post('/cart/increase', [CartController::class, 'increase'])->name('cart.increase');
+Route::post('/cart/decrease', [CartController::class, 'decrease'])->name('cart.decrease');
+Route::post('/cart/remove', [CartController::class, 'remove'])->name('cart.remove');
+
+Route::post('/cart/pay', [\App\Http\Controllers\CheckoutController::class, 'pay'])
+    ->middleware('auth')
+    ->name('cart.pay');
+
+Route::get('/checkout/verify', [\App\Http\Controllers\CheckoutController::class, 'verify'])
+    ->name('checkout.verify');
+
+require __DIR__.'/auth.php';
