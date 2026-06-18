@@ -8,7 +8,7 @@ new #[Layout('user.layouts.app')] class extends Component {
     public $page;
 
     protected $approvedSlugs = [
-        'about-us', 'our-story', 'mission-and-vision', 'careers', 'press-media',
+        'about-us', 'our-story', 'mission-vision', 'careers', 'press-media',
         'terms-and-conditions', 'privacy-policy', 'how-buying-works', 
         'how-selling-works', 'how-services-work', 'delivery-information', 'payment-information'
     ];

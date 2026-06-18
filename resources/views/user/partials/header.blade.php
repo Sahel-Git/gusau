@@ -97,7 +97,7 @@
             <a href="{{ route('products.index') }}" class="mh-nav-item {{ request()->routeIs('products.index') ? 'active' : '' }}">Products</a>
             <a href="{{ route('services.index') }}" class="mh-nav-item {{ request()->routeIs('services.index') ? 'active' : '' }}">Services</a>
             <a href="{{ route('deals.index') }}" class="mh-nav-item">Top Deals</a>
-            <a href="{{ route('contact.index') }}" class="mh-nav-item">Contact Us</a>
+            <a href="{{ route('contact') }}" class="mh-nav-item">Contact Us</a>
         </div>
     </div>
 </header>

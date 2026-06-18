@@ -97,7 +97,7 @@
             <a href="<?php echo e(route('products.index')); ?>" class="mh-nav-item <?php echo e(request()->routeIs('products.index') ? 'active' : ''); ?>">Products</a>
             <a href="<?php echo e(route('services.index')); ?>" class="mh-nav-item <?php echo e(request()->routeIs('services.index') ? 'active' : ''); ?>">Services</a>
             <a href="<?php echo e(route('deals.index')); ?>" class="mh-nav-item">Top Deals</a>
-            <a href="<?php echo e(route('contact.index')); ?>" class="mh-nav-item">Contact Us</a>
+            <a href="<?php echo e(route('contact')); ?>" class="mh-nav-item">Contact Us</a>
         </div>
     </div>
 </header>

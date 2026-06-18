@@ -18,7 +18,8 @@ Volt::route('/services', 'user.service-discovery')->name('services.index');
 // Public CMS Pages
 Volt::route('/about-us', 'cms.page')->name('cms.about-us');
 Volt::route('/our-story', 'cms.page')->name('cms.our-story');
-Volt::route('/mission-and-vision', 'cms.page')->name('cms.mission-and-vision');
+Volt::route('/mission-vision', 'cms.page')->name('cms.mission-vision');
+Route::redirect('/mission-and-vision', '/mission-vision');
 Volt::route('/careers', 'cms.page')->name('cms.careers');
 Volt::route('/press-media', 'cms.page')->name('cms.press-media');
 Volt::route('/terms-and-conditions', 'cms.page')->name('cms.terms-and-conditions');
@@ -140,9 +141,7 @@ Route::get('/deals', [DealController::class, 'index'])->name('deals.index');
 
 
 
-Route::get('/contact', function () {
-    return view('user.contact');
-})->name('contact.index');
+
 
 Route::get('/test-home', function () {
     return 'TEST ROUTE WORKING';
