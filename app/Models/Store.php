@@ -109,6 +109,22 @@ class Store extends Model
         return $query;
     }
 
+    public function scopeSearch($query, $term)
+    {
+        if (empty($term)) {
+            return $query;
+        }
+
+        $searchTerm = '%' . $term . '%';
+        
+        return $query->where(function ($q) use ($searchTerm) {
+            $q->where('name', 'like', $searchTerm)
+              ->orWhere('bio', 'like', $searchTerm)
+              ->orWhere('city', 'like', $searchTerm)
+              ->orWhere('state', 'like', $searchTerm);
+        });
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);

@@ -7,7 +7,7 @@
     .mh-search { flex: 1; max-width: 600px; margin: 0 2rem; display: flex; }
     .mh-icons { display: flex; align-items: center; gap: 1.5rem; flex-shrink: 0; }
     .mh-nav { background: #f8f9fa; border-top: 1px solid #f3f4f6; }
-    .mh-nav-inner { display: flex; gap: 2rem; padding: 0.75rem 2rem; max-width: 1400px; margin: 0 auto; font-size: 0.95rem; font-weight: 600; color: #4b5563; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+    .mh-nav-inner { display: flex; justify-content: center; gap: 2rem; padding: 0.75rem 2rem; max-width: 1400px; margin: 0 auto; font-size: 0.95rem; font-weight: 600; color: #4b5563; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
     .mh-nav-inner::-webkit-scrollbar { display: none; }
     .mh-nav-item { text-decoration: none; color: inherit; padding-bottom: 4px; }
     .mh-nav-item.active { color: #10b981; border-bottom: 2px solid #10b981; }
@@ -22,6 +22,59 @@
         .mh-nav-inner { padding: 0.75rem 1rem; gap: 1.25rem; }
         .mh-login-text { display: none; }
     }
+
+    /* Pulse Animation for Floating Button */
+    @keyframes circle-pulse {
+        0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+        70% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .floating-pulse-btn { animation: circle-pulse 2s infinite; }
+
+    .floating-cart-link {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .floating-cart-link:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 14px rgba(16, 185, 129, 0.6) !important;
+    }
+
+    /* Tooltip behavior */
+    .tooltip-container { position: relative; }
+    .tooltip-container:hover .tooltip-label {
+        visibility: visible;
+        opacity: 1;
+        transform: translateX(0);
+    }
+    .tooltip-label {
+        visibility: hidden;
+        opacity: 0;
+        transform: translateX(10px);
+        transition: all 0.2s ease;
+        position: absolute;
+        right: 100%;
+        top: 50%;
+        margin-top: -14px;
+        margin-right: 12px;
+        background: #1f2937;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        white-space: nowrap;
+        font-weight: 500;
+        z-index: 1000;
+    }
+    .tooltip-label::after {
+        content: '';
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        margin-top: -4px;
+        border-width: 4px;
+        border-style: solid;
+        border-color: transparent transparent transparent #1f2937;
+    }
 </style>
 
 <header class="marketplace-header">
@@ -34,8 +87,8 @@
         
         <!-- CENTER: Large Search Bar -->
         <div class="mh-search">
-            <form action="#" method="GET" style="display: flex; width: 100%;">
-                <input type="text" name="q" placeholder="Search products, categories or vendors..." style="width: 100%; padding: 0.75rem 1rem; border: 2px solid #10b981; border-radius: 9999px 0 0 9999px; outline: none; font-size: 1rem;">
+            <form action="<?php echo e(route('search.index')); ?>" method="GET" style="display: flex; width: 100%;">
+                <input type="text" name="q" placeholder="Search products, categories or vendors..." value="<?php echo e(request('q')); ?>" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid #10b981; border-radius: 9999px 0 0 9999px; outline: none; font-size: 1rem;">
                 <button type="submit" style="background: #10b981; color: white; border: none; padding: 0 1.5rem; border-radius: 0 9999px 9999px 0; cursor: pointer; font-weight: bold;">
                     <svg style="width: 20px; height: 20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                 </button>
@@ -80,12 +133,12 @@
                     }
                 }
             ?>
-            <a href="<?php echo e(route('cart.index')); ?>" style="color: #4b5563; position: relative;">
-                <svg style="width: 26px; height: 26px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                <!-- Badge -->
-                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($cartCount > 0): ?>
-                <span style="position: absolute; top: -6px; right: -8px; background: #ef4444; color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.7rem; font-weight: bold; display: flex; align-items: center; justify-content: center;"><?php echo e($cartCount); ?></span>
-                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+            <a href="#" class="chat-btn" style="color: #4b5563; position: relative;" title="Need Help?">
+                <svg style="width: 26px; height: 26px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z">
+                    </path>
+                </svg>
             </a>
         </div>
     </div>
@@ -101,4 +154,18 @@
         </div>
     </div>
 </header>
+
+<!-- 🛒 Floating Cart Button -->
+<div id="floating-cart-section" class="tooltip-container"
+    style="position: fixed; bottom: 85px; right: 16px; z-index: 100;">
+    <div class="tooltip-label">View Cart</div>
+    <a href="<?php echo e(route('cart.index')); ?>" class="floating-pulse-btn floating-cart-link"
+        style="background: #10b981; color: white; text-decoration: none; border: none; width: 56px; height: 56px; border-radius: 50%; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4); display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative;">
+        <svg style="width: 28px; height: 28px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+        <!-- Badge -->
+        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($cartCount > 0): ?>
+        <span style="position: absolute; top: -4px; right: -4px; background: #ef4444; color: white; border-radius: 50%; width: 24px; height: 24px; font-size: 0.85rem; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.2);"><?php echo e($cartCount); ?></span>
+        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+    </a>
+</div>
 <?php /**PATH C:\PROJECTS\gusau\resources\views/user/partials/header.blade.php ENDPATH**/ ?>

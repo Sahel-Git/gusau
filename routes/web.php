@@ -33,6 +33,10 @@ Volt::route('/payment-information', 'cms.page')->name('cms.payment-information')
 Volt::route('/faq', 'faq.index')->name('faq');
 Volt::route('/contact', 'contact.index')->name('contact');
 
+use App\Http\Controllers\SearchController;
+
+Route::get('/search', [SearchController::class, 'index'])->name('search.index');
+
 Route::redirect('/categories', '/products');
 
 Volt::route('category/{category:slug}', 'category-show')->name('category.show');

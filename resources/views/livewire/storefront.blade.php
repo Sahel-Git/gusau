@@ -5,17 +5,17 @@ use function Livewire\Volt\{state, mount, layout};
 
 layout('components.layouts.app');
 
-state(['store', 'products', 'services']);
+state(['store', 'products', 'services', 'listings']);
 
 mount(function (Store $store) {
     if (!$store->isActive()) {
         abort(404, 'Store not found or suspended.');
     }
     $this->store = $store;
-    $listings = $store->listings()->where('listings.status', 'approved')->with('category')->latest()->get();
+    $this->listings = $store->listings()->where('listings.status', 'approved')->with('category')->latest()->get();
     
-    $this->products = $listings->where('type', 'product');
-    $this->services = $listings->where('type', 'service');
+    $this->products = $this->listings->where('type', 'product');
+    $this->services = $this->listings->where('type', 'service');
 });
 ?>
 

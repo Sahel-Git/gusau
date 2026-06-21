@@ -24,67 +24,6 @@
             }
         }
 
-
-        /* Pulse Animation for Chat Button */
-        @keyframes circle-pulse {
-            0% {
-                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
-            }
-
-            70% {
-                box-shadow: 0 0 0 12px rgba(16, 185, 129, 0);
-            }
-
-            100% {
-                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-            }
-        }
-
-        .chat-btn {
-            animation: circle-pulse 2s infinite;
-        }
-
-        /* Tooltip behavior */
-        .tooltip-container {
-            position: relative;
-        }
-
-        .tooltip-container:hover .tooltip-label {
-            visibility: visible;
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        .tooltip-label {
-            visibility: hidden;
-            opacity: 0;
-            transform: translateX(10px);
-            transition: all 0.2s ease;
-            position: absolute;
-            right: 100%;
-            top: 50%;
-            margin-top: -14px;
-            margin-right: 12px;
-            background: #1f2937;
-            color: white;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            white-space: nowrap;
-            font-weight: 500;
-        }
-
-        .tooltip-label::after {
-            content: '';
-            position: absolute;
-            left: 100%;
-            top: 50%;
-            margin-top: -4px;
-            border-width: 4px;
-            border-style: solid;
-            border-color: transparent transparent transparent #1f2937;
-        }
-
         /* Hero Section Styles */
         .hero-container {
             display: flex;
@@ -166,18 +105,43 @@
             <div class="hero-left">
                 <div style="position: relative; z-index: 10;">
                     <span
-                        style="background: rgba(255,255,255,0.2); backdrop-filter: blur(4px); padding: 6px 14px; border-radius: 999px; font-size: 0.875rem; font-weight: 800; border: 1px solid rgba(255,255,255,0.4); text-transform: uppercase;">Big
-                        Sale</span>
+                        style="background: rgba(255,255,255,0.2); backdrop-filter: blur(4px); padding: 6px 14px; border-radius: 999px; font-size: 0.875rem; font-weight: 800; border: 1px solid rgba(255,255,255,0.4); text-transform: uppercase;">
+                        Sokoto & Gusau
+                    </span>
                     <h1
-                        style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; margin: 1.5rem 0 1rem; line-height: 1.1; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">
-                        Up to 50% OFF<br>Premium Selection</h1>
+                        style="font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 900; margin: 1.5rem 0 1rem; line-height: 1.1; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+                        Everything You Need<br>From Trusted Local Vendors
+                    </h1>
                     <p
                         style="font-size: 1.125rem; opacity: 0.95; margin-bottom: 2.5rem; max-width: 450px; line-height: 1.5;">
-                        Discover thousands of products from the best local and international vendors.</p>
-                    <a href="<?php echo e(route('products.index')); ?>"
-                        style="display: inline-block; text-decoration: none; background: white; color: #047857; text-transform: uppercase; font-weight: 800; padding: 1rem 2.5rem; border-radius: 9999px; border: none; font-size: 1.125rem; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2); transition: transform 0.2s;">
-                        Shop Now
-                    </a>
+                        Shop products, book trusted services, and enjoy fast local delivery from verified vendors across Sokoto and Gusau.
+                    </p>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="<?php echo e(route('products.index')); ?>"
+                            style="display: inline-block; text-decoration: none; background: white; color: #047857; text-transform: uppercase; font-weight: 800; padding: 1rem 2.5rem; border-radius: 9999px; border: none; font-size: 1.125rem; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2); transition: transform 0.2s;">
+                            Shop Products
+                        </a>
+                        <a href="<?php echo e(route('services.index')); ?>"
+                            style="display: inline-block; text-decoration: none; background: rgba(255,255,255,0.15); color: white; text-transform: uppercase; font-weight: 800; padding: 1rem 2.5rem; border-radius: 9999px; border: 2px solid white; font-size: 1.125rem; cursor: pointer; transition: transform 0.2s, background 0.2s;">
+                            Explore Services
+                        </a>
+                    </div>
+                    
+                    <!-- Trust Signals -->
+                    <div style="margin-top: 2.5rem; display: flex; gap: 1.5rem; font-size: 0.875rem; font-weight: 600; flex-wrap: wrap; opacity: 0.9;">
+                        <span style="display: flex; align-items: center; gap: 0.4rem;">
+                            <svg style="width:18px;height:18px;color:#34d399;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Verified Local Vendors
+                        </span>
+                        <span style="display: flex; align-items: center; gap: 0.4rem;">
+                            <svg style="width:18px;height:18px;color:#34d399;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Secure Checkout
+                        </span>
+                        <span style="display: flex; align-items: center; gap: 0.4rem;">
+                            <svg style="width:18px;height:18px;color:#34d399;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Fast Delivery
+                        </span>
+                    </div>
                 </div>
                 <!-- Decorative Elements -->
                 <div
@@ -489,20 +453,6 @@
 
         <!-- Bottom Spacing so UI doesn't clip under Nav bar -->
         <div style="height: 30px;"></div>
-
-        <!-- 💬 Floating Chat Button -->
-        <div id="floating-chat-section" class="tooltip-container"
-            style="position: fixed; bottom: 85px; right: 16px; z-index: 100;">
-            <div class="tooltip-label">Need help?</div>
-            <button class="chat-btn"
-                style="background: #10b981; color: white; border: none; width: 56px; height: 56px; border-radius: 50%; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4); display: flex; align-items: center; justify-content: center; cursor: pointer;">
-                <svg style="width: 28px; height: 28px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z">
-                    </path>
-                </svg>
-            </button>
-        </div>
 
         <!-- Enhanced Scripts -->
         <script>
