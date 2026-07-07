@@ -89,6 +89,9 @@ Route::prefix('vendor')
     });
 
 Route::middleware(['auth'])->group(function () {
+    Route::get('/request-quote', [\App\Http\Controllers\QuoteRequestController::class, 'create'])->name('quote.request');
+    Route::post('/request-quote', [\App\Http\Controllers\QuoteRequestController::class, 'store'])->name('quote.store');
+
     Volt::route('notifications', 'notifications-page')->name('notifications.index');
 
     Route::get('settings', function() {
