@@ -48,7 +48,8 @@ use App\Models\OrderItem;
                     <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Here is what is happening with your store today.</p>
                 </div>
             </div>
-            <div class="relative z-10 flex gap-3 w-full sm:w-auto">
+            
+            <div class="relative z-10 flex flex-wrap gap-3 w-full sm:w-auto">
                 <a wire:navigate href="<?php echo e(route('vendor.settings')); ?>" class="flex-1 sm:flex-none inline-flex items-center justify-center rounded-lg bg-white dark:bg-zinc-800 px-4 py-2 text-sm font-semibold text-zinc-700 dark:text-zinc-200 shadow-sm ring-1 ring-inset ring-zinc-300 dark:ring-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-700/50 transition-all">
                     Store Settings
                 </a>
@@ -58,11 +59,15 @@ use App\Models\OrderItem;
                 <a wire:navigate href="<?php echo e(route('vendor.listings', ['filter' => 'service'])); ?>" class="flex-1 sm:flex-none inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 hover:shadow-indigo-500/30 transition-all">
                     + Add Service
                 </a>
+                
+                <a wire:navigate href="<?php echo e(route('vendor.quotes.index')); ?>" class="flex-1 sm:flex-none inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 hover:shadow-blue-500/30 transition-all">
+                    Quote Requests
+                </a>
             </div>
         </div>
 
         
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <div class="flex flex-col gap-2 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 relative overflow-hidden group">
                 <div class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-emerald-500/10 transition-transform group-hover:scale-150 duration-500 ease-out"></div>
                 <div class="flex items-center justify-between">
@@ -71,6 +76,16 @@ use App\Models\OrderItem;
                 </div>
                 <p class="text-3xl font-bold text-zinc-900 dark:text-white">₦<?php echo e(number_format($totalRevenue, 2)); ?></p>
                 <div class="mt-2 text-xs text-zinc-500"><span class="text-emerald-500 font-medium">+0%</span> from last month</div>
+            </div>
+
+            <div class="flex flex-col gap-2 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 relative overflow-hidden group">
+                <div class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-orange-500/10 transition-transform group-hover:scale-150 duration-500 ease-out"></div>
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Total Sales</h3>
+                    <svg class="h-5 w-5 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                </div>
+                <p class="text-3xl font-bold text-zinc-900 dark:text-white"><?php echo e($totalSales); ?></p>
+                <div class="mt-2 text-xs text-zinc-500"><span class="text-zinc-400 font-medium">0</span> orders this week</div>
             </div>
 
             <div class="flex flex-col gap-2 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 relative overflow-hidden group">
@@ -90,25 +105,6 @@ use App\Models\OrderItem;
                         <p class="text-xs text-zinc-500">Services</p>
                     </div>
                 </div>
-                <div class="mt-2 text-[10px] text-zinc-400">
-                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($activeProducts > 0 && $activeServices == 0): ?>
-                        <span class="text-indigo-500 font-medium">Tip: Expand by offering a service!</span>
-                    <?php elseif($activeServices > 0 && $activeProducts == 0): ?>
-                        <span class="text-teal-500 font-medium">Tip: Expand by selling a product!</span>
-                    <?php else: ?>
-                        Limits: <?php echo e($activeProducts + $activeServices); ?> / 100
-                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-                </div>
-            </div>
-
-            <div class="flex flex-col gap-2 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 relative overflow-hidden group">
-                <div class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-orange-500/10 transition-transform group-hover:scale-150 duration-500 ease-out"></div>
-                <div class="flex items-center justify-between">
-                    <h3 class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Total Sales</h3>
-                    <svg class="h-5 w-5 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-                </div>
-                <p class="text-3xl font-bold text-zinc-900 dark:text-white"><?php echo e($totalSales); ?></p>
-                <div class="mt-2 text-xs text-zinc-500"><span class="text-zinc-400 font-medium">0</span> orders this week</div>
             </div>
 
             <div class="flex flex-col gap-2 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 relative overflow-hidden group">
@@ -119,6 +115,27 @@ use App\Models\OrderItem;
                 </div>
                 <p class="text-3xl font-bold text-zinc-900 dark:text-white"><?php echo e($storeViews); ?></p>
                 <div class="mt-2 text-xs text-zinc-500">Last 30 days</div>
+            </div>
+
+            
+            <div class="flex flex-col gap-2 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 relative overflow-hidden group">
+                <div class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-purple-500/10 transition-transform group-hover:scale-150 duration-500 ease-out"></div>
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Open Quotes</h3>
+                    <svg class="h-5 w-5 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <p class="text-3xl font-bold text-zinc-900 dark:text-white"><?php echo e($openQuotes); ?></p>
+                <div class="mt-2 text-xs text-zinc-500">Available opportunities</div>
+            </div>
+
+            <div class="flex flex-col gap-2 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 relative overflow-hidden group">
+                <div class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-indigo-500/10 transition-transform group-hover:scale-150 duration-500 ease-out"></div>
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Won Projects</h3>
+                    <svg class="h-5 w-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <p class="text-3xl font-bold text-zinc-900 dark:text-white"><?php echo e($wonProjects); ?></p>
+                <div class="mt-2 text-xs text-zinc-500">Accepted by customers</div>
             </div>
         </div>
 
@@ -190,13 +207,35 @@ use App\Models\OrderItem;
             </div>
 
             
-            <div class="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 overflow-hidden">
+            <div class="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 overflow-hidden flex flex-col">
                 <div class="border-b border-zinc-200 px-6 py-5 dark:border-zinc-800 flex justify-between items-center bg-zinc-50 dark:bg-zinc-900/50">
-                    <h2 class="text-lg font-bold text-zinc-900 dark:text-white">Under Review</h2>
+                    <h2 class="text-lg font-bold text-zinc-900 dark:text-white">Quote Centre</h2>
                 </div>
                 
-                
+                <div class="p-6 flex-grow flex flex-col gap-4">
+                    <div class="flex justify-between items-center pb-4 border-b border-zinc-100 dark:border-zinc-800">
+                        <span class="text-sm text-zinc-600 dark:text-zinc-400">Open Quote Requests</span>
+                        <span class="font-bold text-zinc-900 dark:text-white"><?php echo e($openQuotes); ?></span>
+                    </div>
+                    <div class="flex justify-between items-center pb-4 border-b border-zinc-100 dark:border-zinc-800">
+                        <span class="text-sm text-zinc-600 dark:text-zinc-400">Pending Responses</span>
+                        <span class="font-bold text-zinc-900 dark:text-white"><?php echo e($pendingResponses); ?></span>
+                    </div>
+                    <div class="flex justify-between items-center pb-4 border-b border-zinc-100 dark:border-zinc-800">
+                        <span class="text-sm text-zinc-600 dark:text-zinc-400">Accepted Quotes</span>
+                        <span class="font-bold text-indigo-600 dark:text-indigo-400"><?php echo e($wonProjects); ?></span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-zinc-600 dark:text-zinc-400">Expiring Opportunities</span>
+                        <span class="font-bold text-amber-600 dark:text-amber-400"><?php echo e($expiringOpportunities); ?></span>
+                    </div>
+                </div>
 
+                <div class="p-6 pt-0 mt-auto">
+                    <a wire:navigate href="<?php echo e(route('vendor.quotes.index')); ?>" class="w-full flex items-center justify-center gap-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-4 py-2.5 text-sm font-semibold text-white dark:text-zinc-900 shadow-sm hover:bg-zinc-800 dark:hover:bg-white transition-all">
+                        View Quotes &rarr;
+                    </a>
+                </div>
             </div>
         </div>
 
