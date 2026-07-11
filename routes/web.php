@@ -61,6 +61,9 @@ Route::prefix('user')
             return view('user.dashboard');
         })->name('dashboard');
 
+        Route::get('quotes', [\App\Http\Controllers\User\MyQuoteRequestController::class, 'index'])->name('quotes.index');
+        Route::get('quotes/{quoteRequest}', [\App\Http\Controllers\User\MyQuoteRequestController::class, 'show'])->name('quotes.show');
+
         Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
         Volt::route('settings/password', 'settings.password')->name('settings.password');
         Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
@@ -72,6 +75,10 @@ Route::prefix('vendor')
     ->middleware(['auth', 'verified', 'role:vendor'])
     ->group(function () {
         Volt::route('dashboard', 'vendor.dashboard')->name('dashboard');
+        
+        Route::get('quotes', [\App\Http\Controllers\Vendor\QuoteResponseController::class, 'index'])->name('quotes.index');
+        Route::get('quotes/{quoteRequest}/respond', [\App\Http\Controllers\Vendor\QuoteResponseController::class, 'create'])->name('quotes.respond');
+        Route::post('quotes/{quoteRequest}/respond', [\App\Http\Controllers\Vendor\QuoteResponseController::class, 'store'])->name('quotes.store');
         Volt::route('listings', 'vendor.listing-manager')->name('listings');
         Volt::route('orders', 'vendor.orders.index')->name('orders');
         Volt::route('orders/{id}', 'vendor.orders.show')->name('orders.show');
