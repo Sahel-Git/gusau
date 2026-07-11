@@ -136,6 +136,8 @@ Route::prefix('admin')
         Volt::route('stores', 'admin.stores.index')->name('stores.index');
         Volt::route('stores/{store}', 'admin.stores.show')->name('stores.show');
 
+        Route::get('lead-engine', [\App\Http\Controllers\Admin\LeadEngineController::class, 'index'])->name('lead-engine.index');
+
         Volt::route('cms/pages', 'admin.cms.pages')->name('cms.pages');
         Volt::route('cms/faq', 'admin.cms.faq')->name('cms.faq');
         Volt::route('cms/contact-messages', 'admin.cms.contact-messages')->name('cms.contact-messages');

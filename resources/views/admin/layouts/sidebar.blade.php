@@ -36,6 +36,14 @@
 </flux:navlist.item>
 
 <flux:navlist.item 
+    icon="bolt" 
+    href="{{ route('admin.lead-engine.index') }}" 
+    :current="request()->routeIs('admin.lead-engine.*')"
+    wire:navigate>
+    Lead Engine
+</flux:navlist.item>
+
+<flux:navlist.item 
     icon="shopping-cart" 
     href="{{ route('admin.orders.index') }}" 
     :current="request()->routeIs('admin.orders.*')"
