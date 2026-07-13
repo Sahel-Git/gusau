@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::table('categories', function (Blueprint $table) {
             $table->foreignId('parent_id')->nullable()->constrained('categories')->nullOnDelete();
-            $table->string('type')->default('both');
+            $table->string('type')->default('product');
             $table->string('status')->default('active');
             $table->boolean('is_featured')->default(false);
             $table->string('icon')->nullable();

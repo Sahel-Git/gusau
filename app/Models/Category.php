@@ -52,6 +52,15 @@ class Category extends Model
             }
         });
 
+        static::deleting(function ($category) {
+            if ($category->listings()->exists()) {
+                throw new \Exception("Cannot delete category '{$category->name}' because it contains listings.");
+            }
+            if ($category->children()->exists()) {
+                throw new \Exception("Cannot delete category '{$category->name}' because it contains subcategories.");
+            }
+        });
+
         static::forceDeleted(function ($category) {
             if ($category->image_path) {
                 \Illuminate\Support\Facades\Storage::disk('public')->delete($category->image_path);

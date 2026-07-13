@@ -295,9 +295,8 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
                 <div>
                     <select wire:model.live="filterType" class="w-full rounded-lg border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 text-sm focus:ring-zinc-900 dark:focus:ring-white">
                         <option value="">All Types</option>
-                        <option value="product">Product</option>
-                        <option value="service">Service</option>
-                        <option value="both">Both</option>
+                        <option value="product">Products Only</option>
+                        <option value="service">Services Only</option>
                     </select>
                 </div>
                 <div>
@@ -316,169 +315,173 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
                 </div>
             </div>
 
-            <div <?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::$currentLoop['key'] = 'categories-table-'.e(now()).''; ?>wire:key="categories-table-<?php echo e(now()); ?>" class="border dark:border-zinc-800/50 bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden shadow-sm flex flex-col h-min">
-            <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-zinc-200 dark:divide-zinc-800">
-                    <thead class="bg-zinc-50 dark:bg-zinc-900/50">
-                        <tr>
-                            <th class="pl-6 py-3 text-left w-4">
-                                <input type="checkbox" @change="$wire.set('selectedCategories', $el.checked ? <?php echo \Illuminate\Support\Js::from($categories->pluck('id'))->toHtml() ?> : [])" class="rounded border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 text-zinc-900 focus:ring-zinc-900">
-                            </th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">Category & Hierarchy</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">Health & Metrics</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">Type</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">Order</th>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-zinc-500 uppercase tracking-wider sticky right-0 bg-zinc-50 dark:bg-zinc-900/50 z-10 shadow-[-12px_0_12px_-12px_rgba(0,0,0,0.1)]">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800 bg-white dark:bg-zinc-900">
-                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $categories; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $category): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
-                            <tr class="<?php echo \Illuminate\Support\Arr::toCssClasses(['hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors', 'opacity-60 bg-zinc-50/50 dark:bg-zinc-800/20' => $category->trashed()]); ?>">
-                                <td class="pl-6 py-4">
-                                    <input type="checkbox" wire:model.live="selectedCategories" value="<?php echo e($category->id); ?>" class="rounded border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 text-zinc-900 focus:ring-zinc-900">
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="flex items-center gap-3">
-                                        
-                                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($category->parent_id): ?>
-                                            <div class="ml-4 flex items-center text-zinc-300 dark:text-zinc-700">
-                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                                            </div>
-                                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+            <div class="flex flex-col gap-4">
+                <?php
+                    $officialProductSlugs = [
+                        'energy-generation', 'energy-storage', 'power-conversion', 'mounting-systems',
+                        'electrical-components', 'lighting', 'water-solutions', 'monitoring', 'accessories'
+                    ];
+                    $officialServiceSlugs = [
+                        'installation', 'maintenance', 'repairs', 'system-design', 'energy-audit',
+                        'consultancy', 'cleaning', 'monitoring-service', 'inspection', 'training',
+                        'commissioning', 'warranty-support'
+                    ];
 
-                                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($category->image_path): ?>
-                                            <div class="flex-shrink-0 w-10 h-10 rounded-lg overflow-hidden bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">
-                                                <img src="<?php echo e(Storage::url($category->image_path)); ?>" alt="<?php echo e($category->name); ?>" class="w-full h-full object-cover">
-                                            </div>
-                                        <?php elseif($category->icon): ?>
-                                            <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-xs text-zinc-500 border border-zinc-200 dark:border-zinc-700" title="<?php echo e($category->icon); ?>">
-                                                Icon
-                                            </div>
-                                        <?php else: ?>
-                                            <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-xs text-zinc-500 border border-zinc-200 dark:border-zinc-700">
-                                                None
-                                            </div>
-                                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-                                        <div>
-                                            <div class="font-medium text-zinc-900 dark:text-zinc-200 flex items-center gap-2">
-                                                <?php echo e($category->name); ?>
+                    $solarProducts = $productCategories->filter(function($cat) use ($officialProductSlugs) {
+                        $rootSlug = $cat->parent_id ? $cat->parent->slug : $cat->slug;
+                        return in_array($rootSlug, $officialProductSlugs);
+                    })->values();
 
-                                                <button wire:click="toggleFeatured(<?php echo e($category->id); ?>)" class="focus:outline-none">
-                                                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($category->is_featured): ?>
-                                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-400 hover:bg-amber-200 dark:hover:bg-amber-500/30 transition-colors">
-                                                            Featured
-                                                        </span>
-                                                    <?php else: ?>
-                                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
-                                                            Standard
-                                                        </span>
-                                                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-                                                </button>
-                                            </div>
-                                            <div class="text-xs text-zinc-500 flex items-center gap-2">
-                                                <?php echo e($category->slug); ?>
+                    $otherProducts = $productCategories->filter(function($cat) use ($officialProductSlugs) {
+                        $rootSlug = $cat->parent_id ? $cat->parent->slug : $cat->slug;
+                        return !in_array($rootSlug, $officialProductSlugs);
+                    })->values();
 
-                                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($category->parent): ?>
-                                                    <span class="px-1.5 py-0.5 bg-zinc-100 dark:bg-zinc-800 rounded text-[9px] uppercase font-bold tracking-tight text-zinc-400">Child of <?php echo e($category->parent->name); ?></span>
-                                                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="px-6 py-4">
-                                    <div class="flex flex-wrap gap-1.5 mb-2">
-                                        
-                                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($category->status === 'active'): ?>
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400 uppercase tracking-wider border border-emerald-200/50 dark:border-emerald-500/20">Active</span>
-                                        <?php else: ?>
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold bg-zinc-100 text-zinc-800 dark:bg-zinc-500/10 dark:text-zinc-500 uppercase tracking-wider border border-zinc-200 dark:border-zinc-700">Inactive</span>
-                                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                    $energyServices = $serviceCategories->filter(function($cat) use ($officialServiceSlugs) {
+                        $rootSlug = $cat->parent_id ? $cat->parent->slug : $cat->slug;
+                        return in_array($rootSlug, $officialServiceSlugs);
+                    })->values();
 
-                                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($category->listings_count == 0): ?>
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-500/10 dark:text-amber-400 uppercase tracking-wider border border-amber-200/50 dark:border-amber-500/20">Empty</span>
-                                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                    $otherServices = $serviceCategories->filter(function($cat) use ($officialServiceSlugs) {
+                        $rootSlug = $cat->parent_id ? $cat->parent->slug : $cat->slug;
+                        return !in_array($rootSlug, $officialServiceSlugs);
+                    })->values();
 
-                                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!$category->image_path): ?>
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold bg-red-100 text-red-800 dark:bg-red-500/10 dark:text-red-400 uppercase tracking-wider border border-red-200/50 dark:border-red-500/20">No Image</span>
-                                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                    $otherCategories = collect()
+                        ->merge($legacyCategories)
+                        ->merge($otherProducts)
+                        ->merge($otherServices)
+                        ->sortBy('sort_order')
+                        ->values();
 
-                                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($category->popularity_score > 80): ?>
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-500/10 dark:text-purple-400 uppercase tracking-wider border border-purple-200/50 dark:border-purple-500/20">Trending</span>
-                                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                    $accordionGroups = [
+                        ['title' => 'Solar Products', 'icon' => '☀️', 'items' => $solarProducts, 'open' => 'true', 'theme' => 'blue'],
+                        ['title' => 'Energy Services', 'icon' => '🔧', 'items' => $energyServices, 'open' => 'true', 'theme' => 'emerald'],
+                        ['title' => 'Other', 'icon' => '📁', 'items' => $otherCategories, 'open' => 'false', 'theme' => 'zinc']
+                    ];
+                ?>
 
-                                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($category->views_count > 1000): ?>
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold bg-blue-100 text-blue-800 dark:bg-blue-500/10 dark:text-blue-400 uppercase tracking-wider border border-blue-200/50 dark:border-blue-500/20">Popular</span>
-                                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-                                    </div>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $accordionGroups; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $group): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($group['items']->count() > 0 || $group['title'] !== 'Other'): ?>
+                <div x-data="{ open: <?php echo e($group['open']); ?> }" class="border dark:border-zinc-800/50 bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden shadow-sm">
+                    <button @click="open = !open" class="w-full flex items-center justify-between p-5 bg-zinc-50 dark:bg-zinc-900/50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xl"><?php echo e($group['icon']); ?></span>
+                            <div class="text-left">
+                                <h3 class="font-bold text-zinc-900 dark:text-white"><?php echo e($group['title']); ?></h3>
+                                <p class="text-xs text-zinc-500"><?php echo e($group['items']->count()); ?> categories • <?php echo e($group['items']->sum('listings_count')); ?> total listings</p>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 text-zinc-400 transform transition-transform" :class="{'rotate-180': open}" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    
+                    <div x-show="open" class="border-t border-zinc-200 dark:border-zinc-800 divide-y divide-zinc-200 dark:divide-zinc-800" style="display: none;">
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $group['items']->whereNull('parent_id'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $parent): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
+                            
+                            <div class="p-4 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-zinc-800/30 transition-colors <?php echo e($parent->trashed() ? 'opacity-60' : ''); ?>">
+                                <div class="flex items-center gap-4 w-full lg:w-auto">
+                                    <input type="checkbox" wire:model.live="selectedCategories" value="<?php echo e($parent->id); ?>" class="rounded border-zinc-300 dark:border-zinc-700 text-zinc-900 focus:ring-zinc-900">
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center gap-2 font-bold text-zinc-900 dark:text-white">
+                                            <?php echo e($parent->name); ?>
 
-                                    <div class="flex items-center gap-4 text-xs text-zinc-500">
-                                        <div class="flex items-center gap-1" title="Listings">
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                                            <span class="font-medium text-zinc-700 dark:text-zinc-300"><?php echo e($category->listings_count); ?></span>
-                                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($category->children_count > 0): ?>
-                                                <span class="ml-1 text-[9px] text-zinc-400 italic" title="Inherited listings from subcategories">+ children</span>
+                                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($parent->is_featured): ?>
+                                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-400">Featured</span>
+                                            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($parent->status === 'active'): ?>
+                                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-400">Active</span>
+                                            <?php else: ?>
+                                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-zinc-200 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-400">Inactive</span>
                                             <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                                         </div>
-                                        <div class="flex items-center gap-1" title="Views">
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                                            <span class="font-medium text-zinc-700 dark:text-zinc-300"><?php echo e(number_format($category->views_count)); ?></span>
-                                        </div>
-                                        <div class="flex items-center gap-1" title="Popularity Score">
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                                            <span class="font-medium text-zinc-700 dark:text-zinc-300"><?php echo e(number_format($category->popularity_score)); ?></span>
+                                        <div class="flex items-center gap-3 mt-1 text-xs text-zinc-500">
+                                            <span><?php echo e($parent->slug); ?></span>
+                                            <span>•</span>
+                                            <span><?php echo e($parent->children_count); ?> children</span>
+                                            <span>•</span>
+                                            <span><?php echo e($parent->listings_count); ?> listings</span>
                                         </div>
                                     </div>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="flex flex-col gap-1">
-                                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($category->type === 'product'): ?>
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-blue-100 text-blue-800 dark:bg-blue-500/20 dark:text-blue-400 uppercase tracking-tighter">Product</span>
-                                        <?php elseif($category->type === 'service'): ?>
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-purple-100 text-purple-800 dark:bg-purple-500/20 dark:text-purple-400 uppercase tracking-tighter">Service</span>
+                                </div>
+                                
+                                <div class="flex items-center justify-between w-full lg:w-auto gap-4">
+                                    <div class="flex items-center gap-1 text-zinc-400">
+                                        <span class="text-xs">Order: <?php echo e($parent->sort_order); ?></span>
+                                        <div class="flex flex-col ml-1">
+                                            <button wire:click="moveUp(<?php echo e($parent->id); ?>)" class="hover:text-zinc-900 dark:hover:text-white"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 15l7-7 7 7"></path></svg></button>
+                                            <button wire:click="moveDown(<?php echo e($parent->id); ?>)" class="hover:text-zinc-900 dark:hover:text-white"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path></svg></button>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-sm font-bold">
+                                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($parent->trashed()): ?>
+                                            <button wire:click="restore(<?php echo e($parent->id); ?>)" class="text-emerald-600 hover:text-emerald-500">Restore</button>
                                         <?php else: ?>
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-500/20 dark:text-yellow-400 uppercase tracking-tighter">Both</span>
+                                            <button wire:click="edit(<?php echo e($parent->id); ?>)" class="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">Edit</button>
+                                            <button wire:click="delete(<?php echo e($parent->id); ?>)" wire:confirm="Delete this category?" class="text-red-600 hover:text-red-500">Delete</button>
                                         <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                                     </div>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-zinc-500">
-                                    <div class="flex items-center gap-2">
-                                        <span class="w-6 text-center"><?php echo e($category->sort_order); ?></span>
-                                        <div class="flex flex-col">
-                                            <button wire:click="moveUp(<?php echo e($category->id); ?>)" class="text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">
-                                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 15l7-7 7 7"></path></svg>
-                                            </button>
-                                            <button wire:click="moveDown(<?php echo e($category->id); ?>)" class="text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">
-                                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path></svg>
-                                            </button>
+                                </div>
+                            </div>
+
+                            
+                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $group['items']->where('parent_id', $parent->id); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $child): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
+                                <div class="p-4 pl-12 lg:pl-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-zinc-800/30 transition-colors relative <?php echo e($child->trashed() ? 'opacity-60' : ''); ?>">
+                                    <div class="absolute left-6 lg:left-8 top-0 bottom-0 w-px bg-zinc-200 dark:bg-zinc-800"></div>
+                                    <div class="absolute left-6 lg:left-8 top-1/2 w-4 h-px bg-zinc-200 dark:bg-zinc-800"></div>
+                                    
+                                    <div class="flex items-center gap-4 w-full lg:w-auto relative z-10">
+                                        <input type="checkbox" wire:model.live="selectedCategories" value="<?php echo e($child->id); ?>" class="rounded border-zinc-300 dark:border-zinc-700 text-zinc-900 focus:ring-zinc-900">
+                                        <div class="flex-1 min-w-0">
+                                            <div class="flex items-center gap-2 font-medium text-zinc-800 dark:text-zinc-200">
+                                                <?php echo e($child->name); ?>
+
+                                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($child->is_featured): ?>
+                                                    <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-400">Featured</span>
+                                                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($child->status === 'inactive'): ?>
+                                                    <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-zinc-200 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-400">Inactive</span>
+                                                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                                            </div>
+                                            <div class="flex items-center gap-3 mt-1 text-[11px] text-zinc-500">
+                                                <span><?php echo e($child->slug); ?></span>
+                                                <span>•</span>
+                                                <span><?php echo e($child->listings_count); ?> listings</span>
+                                            </div>
                                         </div>
                                     </div>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm space-x-3 sticky right-0 bg-white dark:bg-zinc-900 z-10 shadow-[-12px_0_12px_-12px_rgba(0,0,0,0.1)]">
-                                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($category->trashed()): ?>
-                                        <button wire:click="restore(<?php echo e($category->id); ?>)" class="text-emerald-600 hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-300 font-medium transition-colors">Restore</button>
-                                    <?php else: ?>
-                                        <button wire:click="edit(<?php echo e($category->id); ?>)" class="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200 font-medium transition-colors">Edit</button>
-                                        <button wire:click="delete(<?php echo e($category->id); ?>)" wire:confirm="Are you sure you want to move this category to trash?" class="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300 font-medium transition-colors">Delete</button>
-                                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-                                </td>
-                            </tr>
-                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
-                            <tr>
-                                <td colspan="5" class="px-6 py-8 text-center text-zinc-500 dark:text-zinc-400">
-                                    No categories found. Create your first marketplace category!
-                                </td>
-                            </tr>
-                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-                    </tbody>
-                </table>
-            </div>
-            
-            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($categories->hasPages()): ?>
-                <div class="px-6 py-4 border-t dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50">
-                    <?php echo e($categories->links()); ?>
+                                    
+                                    <div class="flex items-center justify-between w-full lg:w-auto gap-4 relative z-10">
+                                        <div class="flex items-center gap-1 text-zinc-400">
+                                            <span class="text-xs">Order: <?php echo e($child->sort_order); ?></span>
+                                            <div class="flex flex-col ml-1">
+                                                <button wire:click="moveUp(<?php echo e($child->id); ?>)" class="hover:text-zinc-900 dark:hover:text-white"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 15l7-7 7 7"></path></svg></button>
+                                                <button wire:click="moveDown(<?php echo e($child->id); ?>)" class="hover:text-zinc-900 dark:hover:text-white"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path></svg></button>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-3 text-sm font-bold">
+                                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($child->trashed()): ?>
+                                                <button wire:click="restore(<?php echo e($child->id); ?>)" class="text-emerald-600 hover:text-emerald-500">Restore</button>
+                                            <?php else: ?>
+                                                <button wire:click="edit(<?php echo e($child->id); ?>)" class="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">Edit</button>
+                                                <button wire:click="delete(<?php echo e($child->id); ?>)" wire:confirm="Delete this category?" class="text-red-600 hover:text-red-500">Delete</button>
+                                            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
 
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
+                            <div class="p-8 text-center text-zinc-500 dark:text-zinc-400 text-sm">
+                                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-800 mb-3">
+                                    <span class="text-2xl"><?php echo e($group['icon']); ?></span>
+                                </div>
+                                <p>No categories found in this section.</p>
+                            </div>
+                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                    </div>
                 </div>
-            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
             </div>
 
     
@@ -613,7 +616,6 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
                                             <div>
                                                 <label class="block text-sm font-medium mb-1">Type</label>
                                                 <select wire:model.live="type" class="w-full rounded-xl border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 text-sm">
-                                                    <option value="both">Both</option>
                                                     <option value="product">Product</option>
                                                     <option value="service">Service</option>
                                                 </select>
