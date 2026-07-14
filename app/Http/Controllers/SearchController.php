@@ -24,8 +24,8 @@ class SearchController extends Controller
             ]);
         }
 
-        $products = Listing::products()->search($query)->publiclyVisible()->take(8)->get();
-        $services = Listing::services()->search($query)->publiclyVisible()->take(8)->get();
+        $products = Listing::products()->search($query)->publiclyVisible()->with(['store', 'category'])->take(8)->get();
+        $services = Listing::services()->search($query)->publiclyVisible()->with(['store', 'category'])->take(8)->get();
         $stores = Store::active()->search($query)->take(6)->get();
         $categories = Category::active()->search($query)->take(6)->get();
 

@@ -37,7 +37,7 @@ class WelcomeController extends Controller
                 ->get();
         });
             
-        $latestListings = Listing::latest()->take(6)->get();
+        $latestListings = Listing::publiclyVisible()->with(['store', 'category'])->latest()->take(6)->get();
 
         return view('welcome', compact('featuredCategories', 'trendingCategories', 'latestListings'));
     }

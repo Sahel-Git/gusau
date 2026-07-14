@@ -148,74 +148,108 @@ use Illuminate\Validation\ValidationException;
                     <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 </div>
 
-                <div class="prose prose-zinc dark:prose-invert max-w-none mb-12">
-                    <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed text-lg">
-                        <?php echo e($listing->description); ?>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($listing->isProduct()): ?>
+                    <div class="mb-12">
+                        <h3 class="text-xl font-bold text-zinc-900 dark:text-white mb-4">Description</h3>
+                        <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed text-base">
+                            <?php echo e($listing->description); ?>
 
-                    </p>
-                </div>
-                
-                
-                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($listing->isService()): ?>
-                    <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
-                        <div class="p-4 rounded-2xl bg-zinc-100 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-white dark:bg-zinc-800 flex items-center justify-center text-zinc-400 shadow-sm">
-                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                            </div>
-                            <div>
-                                <p class="text-[9px] font-black text-zinc-400 uppercase tracking-widest">Service Area</p>
-                                <p class="text-sm font-bold text-zinc-900 dark:text-white"><?php echo e($listing->city ?? 'Ikeja'); ?>, <?php echo e($listing->state ?? 'Lagos'); ?></p>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-2xl bg-zinc-100 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-white dark:bg-zinc-800 flex items-center justify-center text-zinc-400 shadow-sm">
-                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                            </div>
-                            <div>
-                                <p class="text-[9px] font-black text-zinc-400 uppercase tracking-widest">Trust Level</p>
-                                <p class="text-sm font-bold text-zinc-900 dark:text-white"><?php echo e($listing->isVerified() ? 'Fully Verified' : 'Standard Provider'); ?></p>
-                            </div>
-                        </div>
-                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!empty($listing->technical_specifications['experience_level'])): ?>
-                        <div class="p-4 rounded-2xl bg-zinc-100 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-white dark:bg-zinc-800 flex items-center justify-center text-zinc-400 shadow-sm">
-                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                            </div>
-                            <div>
-                                <p class="text-[9px] font-black text-zinc-400 uppercase tracking-widest">Experience</p>
-                                <p class="text-sm font-bold text-zinc-900 dark:text-white"><?php echo e($listing->technical_specifications['experience_level']); ?></p>
-                            </div>
-                        </div>
-                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!empty($listing->technical_specifications['workmanship_warranty'])): ?>
-                        <div class="p-4 rounded-2xl bg-zinc-100 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-white dark:bg-zinc-800 flex items-center justify-center text-zinc-400 shadow-sm">
-                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            </div>
-                            <div>
-                                <p class="text-[9px] font-black text-zinc-400 uppercase tracking-widest">Warranty</p>
-                                <p class="text-sm font-bold text-zinc-900 dark:text-white"><?php echo e($listing->technical_specifications['workmanship_warranty']); ?></p>
-                            </div>
-                        </div>
-                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!empty($listing->technical_specifications['project_duration'])): ?>
-                        <div class="p-4 rounded-2xl bg-zinc-100 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-white dark:bg-zinc-800 flex items-center justify-center text-zinc-400 shadow-sm">
-                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            </div>
-                            <div>
-                                <p class="text-[9px] font-black text-zinc-400 uppercase tracking-widest">Duration</p>
-                                <p class="text-sm font-bold text-zinc-900 dark:text-white"><?php echo e($listing->technical_specifications['project_duration']); ?></p>
-                            </div>
-                        </div>
-                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                        </p>
                     </div>
-                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!empty($listing->technical_specifications['customer_notes'])): ?>
-                        <div class="mb-12 p-6 rounded-3xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800/50">
-                            <h4 class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest mb-2">Customer Preparation Notes</h4>
-                            <p class="text-sm text-zinc-700 dark:text-zinc-300"><?php echo e($listing->technical_specifications['customer_notes']); ?></p>
+
+                    <?php
+                        $groupedSpecs = $listing->displaySpecifications();
+                    ?>
+
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!empty($groupedSpecs)): ?>
+                        <div class="mb-12 border-t border-zinc-200 dark:border-zinc-800 pt-8">
+                            <h3 class="text-xl font-bold text-zinc-900 dark:text-white mb-6">Technical Specifications</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $groupedSpecs; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $sectionTitle => $fields): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
+                                    <div class="bg-zinc-50 dark:bg-zinc-900/50 rounded-2xl p-6 border border-zinc-200 dark:border-zinc-800">
+                                        <h4 class="text-sm font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest mb-4"><?php echo e($sectionTitle); ?></h4>
+                                        <div class="space-y-3">
+                                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $fields; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $label => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
+                                                <div class="flex justify-between items-center py-2 border-b border-zinc-200/50 dark:border-zinc-800/50 text-sm">
+                                                    <span class="text-zinc-500 dark:text-zinc-400 font-medium"><?php echo e($label); ?></span>
+                                                    <span class="text-zinc-900 dark:text-white font-bold"><?php echo e($value); ?></span>
+                                                </div>
+                                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
+                                        </div>
+                                    </div>
+                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
+                            </div>
                         </div>
                     <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                <?php else: ?>
+                    
+                    <div class="mb-12">
+                        <h3 class="text-xl font-bold text-zinc-900 dark:text-white mb-4">Service Overview</h3>
+                        <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed text-base">
+                            <?php echo e($listing->description); ?>
+
+                        </p>
+                    </div>
+
+                    
+                    <div class="mb-12 border-t border-zinc-200 dark:border-zinc-800 pt-8">
+                        <h3 class="text-xl font-bold text-zinc-900 dark:text-white mb-6">Service Details</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <?php
+                                $indicators = $listing->getServiceTrustIndicators();
+                                $notes = $listing->technical_specifications['customer_notes'] ?? null;
+                                $warranty = $listing->technical_specifications['workmanship_warranty'] ?? null;
+                                $duration = $listing->technical_specifications['project_duration'] ?? null;
+                            ?>
+                            
+                            <div class="bg-zinc-50 dark:bg-zinc-900/50 rounded-2xl p-6 border border-zinc-200 dark:border-zinc-800 space-y-4">
+                                <div class="flex justify-between items-center py-2 border-b border-zinc-200/50 dark:border-zinc-800/50 text-sm">
+                                    <span class="text-zinc-500 dark:text-zinc-400 font-medium">Experience Level</span>
+                                    <span class="text-zinc-900 dark:text-white font-bold"><?php echo e($indicators['experience']); ?></span>
+                                </div>
+                                <div class="flex justify-between items-center py-2 border-b border-zinc-200/50 dark:border-zinc-800/50 text-sm">
+                                    <span class="text-zinc-500 dark:text-zinc-400 font-medium">Pricing Model</span>
+                                    <span class="text-zinc-900 dark:text-white font-bold"><?php echo e($indicators['pricing_model']); ?></span>
+                                </div>
+                                <div class="flex justify-between items-center py-2 border-b border-zinc-200/50 dark:border-zinc-800/50 text-sm">
+                                    <span class="text-zinc-500 dark:text-zinc-400 font-medium">Response Time</span>
+                                    <span class="text-zinc-900 dark:text-white font-bold"><?php echo e($indicators['response_time']); ?></span>
+                                </div>
+                                <div class="flex justify-between items-center py-2 border-b border-zinc-200/50 dark:border-zinc-800/50 text-sm">
+                                    <span class="text-zinc-500 dark:text-zinc-400 font-medium">Coverage Area</span>
+                                    <span class="text-zinc-900 dark:text-white font-bold"><?php echo e($indicators['coverage']); ?></span>
+                                </div>
+                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($duration): ?>
+                                    <div class="flex justify-between items-center py-2 border-b border-zinc-200/50 dark:border-zinc-800/50 text-sm">
+                                        <span class="text-zinc-500 dark:text-zinc-400 font-medium">Project Duration</span>
+                                        <span class="text-zinc-900 dark:text-white font-bold"><?php echo e($duration); ?></span>
+                                    </div>
+                                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($warranty): ?>
+                                    <div class="flex justify-between items-center py-2 text-sm">
+                                        <span class="text-zinc-500 dark:text-zinc-400 font-medium">Workmanship Warranty</span>
+                                        <span class="text-zinc-900 dark:text-white font-bold"><?php echo e($warranty); ?></span>
+                                    </div>
+                                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                            </div>
+
+                            
+                            <div class="bg-zinc-50 dark:bg-zinc-900/50 rounded-2xl p-6 border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between">
+                                <div>
+                                    <h4 class="text-sm font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest mb-3">What This Service Covers</h4>
+                                    <p class="text-sm text-zinc-650 dark:text-zinc-400 leading-relaxed">
+                                        This certified service includes direct on-site consultation, professional installation or maintenance conforming to SahelEnergy compliance codes, and workmanship guarantee by the provider.
+                                    </p>
+                                </div>
+                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($notes): ?>
+                                    <div class="mt-6 p-4 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800/50">
+                                        <h5 class="text-xs font-bold text-indigo-700 dark:text-indigo-400 uppercase mb-1">Customer Preparation</h5>
+                                        <p class="text-xs text-zinc-600 dark:text-zinc-400"><?php echo e($notes); ?></p>
+                                    </div>
+                                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                            </div>
+                        </div>
+                    </div>
                 <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
                 

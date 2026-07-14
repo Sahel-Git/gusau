@@ -30,13 +30,25 @@
             </div>
             
             <div style="margin-top: 6px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
-                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(data_get($product, 'stock', 1) > 0 || data_get($product, 'in_stock', true)): ?>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(data_get($product, 'stock', 0) > 0): ?>
                     <span style="font-size: 0.65rem; color: #059669; background: #d1fae5; padding: 2px 6px; border-radius: 4px; font-weight: 600;">In Stock</span>
                 <?php else: ?>
-                    <span style="font-size: 0.65rem; color: #d97706; background: #fef3c7; padding: 2px 6px; border-radius: 4px; font-weight: 600;">Limited</span>
+                    <span style="font-size: 0.65rem; color: #ef4444; background: #fee2e2; padding: 2px 6px; border-radius: 4px; font-weight: 600;">Out Of Stock</span>
                 <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 
-                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(data_get($product, 'type', 'product') === 'product'): ?>
+                <?php
+                    $badges = $product->getCardBadges();
+                    $remaining = $product->getRemainingSpecsCount($badges);
+                ?>
+
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!empty($badges)): ?>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $badges; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $badge): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
+                        <span style="font-size: 0.65rem; color: #4338ca; background: #e0e7ff; padding: 2px 6px; border-radius: 4px; font-weight: 600;"><?php echo e($badge); ?></span>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($remaining > 0): ?>
+                        <span style="font-size: 0.65rem; color: #374151; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-weight: 600;">+<?php echo e($remaining); ?> More</span>
+                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                <?php else: ?>
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(data_get($product, 'condition')): ?>
                         <span style="font-size: 0.65rem; color: #4338ca; background: #e0e7ff; padding: 2px 6px; border-radius: 4px; font-weight: 600;"><?php echo e(data_get($product, 'condition')); ?></span>
                     <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>

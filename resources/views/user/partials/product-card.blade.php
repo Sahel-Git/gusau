@@ -28,13 +28,25 @@
             </div>
             
             <div style="margin-top: 6px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
-                @if(data_get($product, 'stock', 1) > 0 || data_get($product, 'in_stock', true))
+                @if(data_get($product, 'stock', 0) > 0)
                     <span style="font-size: 0.65rem; color: #059669; background: #d1fae5; padding: 2px 6px; border-radius: 4px; font-weight: 600;">In Stock</span>
                 @else
-                    <span style="font-size: 0.65rem; color: #d97706; background: #fef3c7; padding: 2px 6px; border-radius: 4px; font-weight: 600;">Limited</span>
+                    <span style="font-size: 0.65rem; color: #ef4444; background: #fee2e2; padding: 2px 6px; border-radius: 4px; font-weight: 600;">Out Of Stock</span>
                 @endif
                 
-                @if(data_get($product, 'type', 'product') === 'product')
+                @php
+                    $badges = $product->getCardBadges();
+                    $remaining = $product->getRemainingSpecsCount($badges);
+                @endphp
+
+                @if(!empty($badges))
+                    @foreach($badges as $badge)
+                        <span style="font-size: 0.65rem; color: #4338ca; background: #e0e7ff; padding: 2px 6px; border-radius: 4px; font-weight: 600;">{{ $badge }}</span>
+                    @endforeach
+                    @if($remaining > 0)
+                        <span style="font-size: 0.65rem; color: #374151; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-weight: 600;">+{{ $remaining }} More</span>
+                    @endif
+                @else
                     @if(data_get($product, 'condition'))
                         <span style="font-size: 0.65rem; color: #4338ca; background: #e0e7ff; padding: 2px 6px; border-radius: 4px; font-weight: 600;">{{ data_get($product, 'condition') }}</span>
                     @endif

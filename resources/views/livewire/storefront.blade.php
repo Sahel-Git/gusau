@@ -12,7 +12,7 @@ mount(function (Store $store) {
         abort(404, 'Store not found or suspended.');
     }
     $this->store = $store;
-    $this->listings = $store->listings()->where('listings.status', 'approved')->with('category')->latest()->get();
+    $this->listings = $store->listings()->where('listings.status', 'approved')->with(['store', 'category'])->latest()->get();
     
     $this->products = $this->listings->where('type', 'product');
     $this->services = $this->listings->where('type', 'service');
