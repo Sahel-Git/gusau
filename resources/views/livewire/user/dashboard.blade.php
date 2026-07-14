@@ -71,7 +71,7 @@ new #[Layout('user.layouts.app')] class extends Component {
             </div>
             <div>
                 <h3 class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Total Spent</h3>
-                <p class="text-2xl font-bold text-zinc-900 dark:text-white">${{ number_format($totalSpent ?? 0, 2) }}</p>
+                <p class="text-2xl font-bold text-zinc-900 dark:text-white">₦{{ number_format($totalSpent ?? 0, 2) }}</p>
             </div>
         </div>
     </div>
@@ -94,7 +94,7 @@ new #[Layout('user.layouts.app')] class extends Component {
                     </div>
                     <div class="flex justify-between items-end border-t border-zinc-100 dark:border-zinc-800 pt-3">
                         <span class="text-sm text-zinc-500">Total Amount</span>
-                        <span class="font-bold text-lg text-indigo-600 dark:text-indigo-400">${{ number_format($order->total_amount, 2) }}</span>
+                        <span class="font-bold text-lg text-indigo-600 dark:text-indigo-400">₦{{ number_format($order->total_amount, 2) }}</span>
                     </div>
                 </div>
                 @endforeach

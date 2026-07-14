@@ -122,6 +122,7 @@ Route::prefix('admin')
         Volt::route('categories', 'admin.category-manager')->name('categories');
         Volt::route('approvals', 'admin.approval-queue')->name('approvals');
         Volt::route('listings', 'admin.listings.index')->name('listings.index');
+        Volt::route('listings/{listing}/review', 'admin.listings.review')->name('listings.review');
         Volt::route('listings/{listing}', 'admin.listings.show')->name('listings.show');
         Volt::route('users', 'admin.users.index')->name('users.index');
         Volt::route('users/{user}', 'admin.users.show')->name('users.show');

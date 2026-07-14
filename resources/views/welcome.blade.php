@@ -386,7 +386,7 @@
                             
                             {{-- Price Tag --}}
                             <div class="absolute bottom-4 left-4 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm rounded-full px-3 py-1 font-bold text-zinc-900 dark:text-white shadow-lg border border-zinc-200 dark:border-zinc-700">
-                                ${{ number_format($listing->price, 2) }}
+                                ₦{{ number_format($listing->price, 2) }}
                             </div>
                         </div>
                         

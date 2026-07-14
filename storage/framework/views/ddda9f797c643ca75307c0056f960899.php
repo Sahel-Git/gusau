@@ -58,7 +58,7 @@ use Livewire\Attributes\Layout;
             </div>
             <div>
                 <h3 class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Total Spent</h3>
-                <p class="text-2xl font-bold text-zinc-900 dark:text-white">$<?php echo e(number_format($totalSpent ?? 0, 2)); ?></p>
+                <p class="text-2xl font-bold text-zinc-900 dark:text-white">₦<?php echo e(number_format($totalSpent ?? 0, 2)); ?></p>
             </div>
         </div>
     </div>
@@ -82,7 +82,7 @@ use Livewire\Attributes\Layout;
                     </div>
                     <div class="flex justify-between items-end border-t border-zinc-100 dark:border-zinc-800 pt-3">
                         <span class="text-sm text-zinc-500">Total Amount</span>
-                        <span class="font-bold text-lg text-indigo-600 dark:text-indigo-400">$<?php echo e(number_format($order->total_amount, 2)); ?></span>
+                        <span class="font-bold text-lg text-indigo-600 dark:text-indigo-400">₦<?php echo e(number_format($order->total_amount, 2)); ?></span>
                     </div>
                 </div>
                 <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>

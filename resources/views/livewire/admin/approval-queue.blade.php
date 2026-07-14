@@ -28,6 +28,18 @@ new #[Layout('admin.layouts.app')] class extends Component
         session()->flash('success', 'Listing approved successfully.');
     }
 
+    public function requestChanges($id)
+    {
+        $listing = Listing::findOrFail($id);
+        $listing->update(['status' => 'changes_requested']);
+        
+        if (function_exists('activity_log')) {
+            activity_log('Listing Revisions Requested', "Changes requested for listing {$listing->title} (ID: {$listing->id}).");
+        }
+
+        session()->flash('success', 'Changes requested. The vendor has been notified.');
+    }
+
     public function reject($id)
     {
         $listing = Listing::findOrFail($id);
@@ -97,19 +109,16 @@ new #[Layout('admin.layouts.app')] class extends Component
                                     {{ $listing->category->name ?? 'Uncategorized' }}
                                 </td>
                                 <td class="whitespace-nowrap px-3 py-4 text-sm font-semibold text-zinc-900 dark:text-zinc-200">
-                                    ${{ number_format($listing->price, 2) }}
+                                    ₦{{ number_format($listing->price, 2) }}
                                 </td>
                                 <td class="whitespace-nowrap px-3 py-4 text-sm text-zinc-500 dark:text-zinc-400">
                                     {{ $listing->vendor->name ?? 'Unknown Vendor' }}
                                     <div class="text-xs">{{ $listing->vendor->email ?? '' }}</div>
                                 </td>
                                 <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-                                    <button wire:click="approve({{ $listing->id }})" class="text-emerald-600 hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-300 mr-4 font-semibold">
-                                        Approve
-                                    </button>
-                                    <button wire:click="reject({{ $listing->id }})" wire:confirm="Are you sure you want to reject this listing? It will be permanently deleted after 24 hours if the vendor makes no changes." class="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300 font-semibold">
-                                        Reject
-                                    </button>
+                                    <a href="{{ route('admin.listings.review', $listing) }}" target="_blank" class="rounded-lg bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 shadow-sm transition-colors hover:bg-indigo-100 dark:bg-indigo-500/10 dark:text-indigo-400 dark:hover:bg-indigo-500/20">
+                                        Review Listing
+                                    </a>
                                 </td>
                             </tr>
                         @empty

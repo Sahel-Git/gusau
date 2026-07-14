@@ -83,6 +83,13 @@ class Category extends Model
         return $this->hasMany(Listing::class);
     }
 
+    public function attributes()
+    {
+        return $this->belongsToMany(Attribute::class, 'category_attribute')
+                    ->withPivot('sort_order')
+                    ->withTimestamps();
+    }
+
     public function isActive()
     {
         return $this->status === 'active';

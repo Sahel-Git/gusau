@@ -27,11 +27,20 @@
                 {{ data_get($product, 'store.name', 'Sahel Mart') }} • {{ data_get($product, 'category.name', 'Essentials') }}
             </div>
             
-            <div style="margin-top: 6px; display: flex; align-items: center; gap: 4px;">
+            <div style="margin-top: 6px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
                 @if(data_get($product, 'stock', 1) > 0 || data_get($product, 'in_stock', true))
                     <span style="font-size: 0.65rem; color: #059669; background: #d1fae5; padding: 2px 6px; border-radius: 4px; font-weight: 600;">In Stock</span>
                 @else
                     <span style="font-size: 0.65rem; color: #d97706; background: #fef3c7; padding: 2px 6px; border-radius: 4px; font-weight: 600;">Limited</span>
+                @endif
+                
+                @if(data_get($product, 'type', 'product') === 'product')
+                    @if(data_get($product, 'condition'))
+                        <span style="font-size: 0.65rem; color: #4338ca; background: #e0e7ff; padding: 2px 6px; border-radius: 4px; font-weight: 600;">{{ data_get($product, 'condition') }}</span>
+                    @endif
+                    @if(data_get($product, 'warranty') && data_get($product, 'warranty') !== 'No Warranty')
+                        <span style="font-size: 0.65rem; color: #374151; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-weight: 600;">{{ data_get($product, 'warranty') }}</span>
+                    @endif
                 @endif
             </div>
         </div>
