@@ -12,9 +12,9 @@ class HomeController extends Controller
     public function index()
     {
         // Define common columns to avoid over-fetching
-        $listingColumns = ['id', 'store_id', 'category_id', 'type', 'title', 'slug', 'price', 'images', 'rating_avg', 'reviews_count'];
+        $listingColumns = ['id', 'store_id', 'category_id', 'type', 'title', 'slug', 'price', 'images', 'rating_avg', 'reviews_count', 'technical_specifications'];
         $storeColumns = ['id', 'name', 'slug', 'logo_path', 'cover_path', 'banner_path', 'status', 'is_verified'];
-        $categoryColumns = ['id', 'name', 'slug'];
+        $categoryColumns = ['id', 'name', 'slug', 'parent_id'];
 
         $trendingProducts = Listing::select($listingColumns)
             ->publiclyVisible()

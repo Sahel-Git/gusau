@@ -200,70 +200,25 @@ $bookService = function (\App\Actions\CreateServiceBooking $createBooking) {
                     {{ $listing->description }}
                 </div>
 
-                {{-- Grid for Pricing & Logistics --}}
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {{-- 3. Pricing Model --}}
-                    <div class="bg-zinc-50 dark:bg-zinc-900/50 p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800 flex flex-col justify-center items-center text-center">
-                        <div class="text-xs font-black text-zinc-400 uppercase tracking-widest mb-2">{{ $listing->technical_specifications['pricing_model'] ?? 'Fixed Price' }}</div>
-                        <div class="text-4xl font-black text-indigo-600 dark:text-indigo-400">₦{{ number_format($listing->price, 0) }}</div>
-                    </div>
+                {{-- Dynamic Service Specifications --}}
+                @php
+                    $resolvedSpecs = $listing->resolvedSpecifications();
+                    $groupedSpecs = $resolvedSpecs->groupBy('group');
+                @endphp
 
-                    {{-- 4 & 5. Coverage & Response --}}
-                    <div class="bg-zinc-50 dark:bg-zinc-900/50 p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800 space-y-6">
-                        @php
-                            $indicators = $listing->getServiceTrustIndicators();
-                            $notes = $listing->technical_specifications['customer_notes'] ?? null;
-                            $warranty = $listing->technical_specifications['workmanship_warranty'] ?? null;
-                            $duration = $listing->technical_specifications['project_duration'] ?? null;
-                        @endphp
-                        <div>
-                            <div class="text-[10px] font-black text-zinc-400 uppercase tracking-widest mb-1">Coverage Area</div>
-                            <div class="text-lg font-bold text-zinc-900 dark:text-white">{{ $indicators['coverage'] }}</div>
-                        </div>
-                        <div>
-                            <div class="text-[10px] font-black text-zinc-400 uppercase tracking-widest mb-1">Response Time</div>
-                            <div class="text-lg font-bold text-emerald-600 dark:text-emerald-400">{{ $indicators['response_time'] }}</div>
-                        </div>
+                @if($groupedSpecs->isNotEmpty())
+                    <div class="space-y-12">
+                        @foreach($groupedSpecs as $groupName => $specs)
+                            <div>
+                                <x-decision.generic.spec-group :title="$groupName">
+                                    @foreach($specs as $spec)
+                                        <x-decision.generic.spec-card :label="$spec['label']" :value="$spec['value']" :unit="$spec['unit']" />
+                                    @endforeach
+                                </x-decision.generic.spec-group>
+                            </div>
+                        @endforeach
                     </div>
-                </div>
-
-                {{-- Trust & Engineering Details --}}
-                <div class="bg-white dark:bg-zinc-900 rounded-[2.5rem] border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-sm">
-                    <div class="p-8 border-b border-zinc-100 dark:border-zinc-800/50 grid grid-cols-2 md:grid-cols-3 gap-8">
-                        {{-- 6. Project Duration --}}
-                        @if($duration)
-                        <div>
-                            <div class="text-[10px] font-black text-zinc-400 uppercase tracking-widest mb-2">Project Duration</div>
-                            <div class="font-bold text-zinc-900 dark:text-white">{{ $duration }}</div>
-                        </div>
-                        @endif
-                        
-                        {{-- 7. Experience Level --}}
-                        <div>
-                            <div class="text-[10px] font-black text-zinc-400 uppercase tracking-widest mb-2">Experience Level</div>
-                            <div class="font-bold text-zinc-900 dark:text-white">{{ $indicators['experience'] }}</div>
-                        </div>
-
-                        {{-- 8. Workmanship Warranty --}}
-                        @if($warranty)
-                        <div>
-                            <div class="text-[10px] font-black text-zinc-400 uppercase tracking-widest mb-2">Workmanship Warranty</div>
-                            <div class="font-bold text-zinc-900 dark:text-white">{{ $warranty }}</div>
-                        </div>
-                        @endif
-                    </div>
-
-                    {{-- 9. Customer Preparation --}}
-                    @if($notes)
-                    <div class="p-8 bg-indigo-50/50 dark:bg-indigo-900/10">
-                        <h4 class="text-sm font-black text-indigo-700 dark:text-indigo-400 uppercase tracking-widest mb-3 flex items-center gap-2">
-                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            Customer Preparation
-                        </h4>
-                        <p class="text-zinc-700 dark:text-zinc-300 leading-relaxed">{{ $notes }}</p>
-                    </div>
-                    @endif
-                </div>
+                @endif
 
                 {{-- 10. Video Demonstration --}}
                 @if($listing->video_url)
@@ -335,9 +290,14 @@ $bookService = function (\App\Actions\CreateServiceBooking $createBooking) {
                             $primaryCtaText = 'Schedule Inspection';
                         }
                     @endphp
-                    <button wire:click="$set('showBookingModal', true)" class="w-full md:w-auto md:px-16 h-16 rounded-[2rem] bg-indigo-600 text-white font-black text-lg shadow-xl shadow-indigo-600/20 hover:bg-indigo-700 hover:scale-105 transition-all active:scale-95">
-                        {{ $primaryCtaText }}
-                    </button>
+                    <div class="flex items-center gap-4 w-full md:w-auto">
+                        <button x-data @click.prevent="$dispatch('add-to-compare', { id: {{ $listing->id }} })" class="w-16 h-16 rounded-[2rem] bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 transition-all shadow-sm active:scale-95 border border-zinc-200 dark:border-zinc-800" title="Compare">
+                            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        </button>
+                        <button wire:click="$set('showBookingModal', true)" class="flex-1 md:flex-none md:px-16 h-16 rounded-[2rem] bg-indigo-600 text-white font-black text-lg shadow-xl shadow-indigo-600/20 hover:bg-indigo-700 hover:scale-105 transition-all active:scale-95">
+                            {{ $primaryCtaText }}
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -441,25 +401,20 @@ $bookService = function (\App\Actions\CreateServiceBooking $createBooking) {
                     </div>
 
                     @php
-                        $groupedSpecs = $listing->displaySpecifications();
+                        $resolvedSpecs = $listing->resolvedSpecifications();
+                        $groupedSpecs = $resolvedSpecs->groupBy('group');
                     @endphp
 
-                    @if(!empty($groupedSpecs))
+                    @if($groupedSpecs->isNotEmpty())
                         <div class="mb-12 border-t border-zinc-200 dark:border-zinc-800 pt-8">
                             <h3 class="text-xl font-bold text-zinc-900 dark:text-white mb-6">Technical Specifications</h3>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                @foreach($groupedSpecs as $sectionTitle => $fields)
-                                    <div class="bg-zinc-50 dark:bg-zinc-900/50 rounded-2xl p-6 border border-zinc-200 dark:border-zinc-800">
-                                        <h4 class="text-sm font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest mb-4">{{ $sectionTitle }}</h4>
-                                        <div class="space-y-3">
-                                            @foreach($fields as $label => $value)
-                                                <div class="flex justify-between items-center py-2 border-b border-zinc-200/50 dark:border-zinc-800/50 text-sm">
-                                                    <span class="text-zinc-500 dark:text-zinc-400 font-medium">{{ $label }}</span>
-                                                    <span class="text-zinc-900 dark:text-white font-bold">{{ $value }}</span>
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    </div>
+                                @foreach($groupedSpecs as $sectionTitle => $specs)
+                                    <x-decision.generic.info-block :title="$sectionTitle">
+                                        @foreach($specs as $spec)
+                                            <x-decision.generic.attribute-row :label="$spec['label']" :value="$spec['value']" :unit="$spec['unit']" />
+                                        @endforeach
+                                    </x-decision.generic.info-block>
                                 @endforeach
                             </div>
                         </div>
@@ -481,6 +436,9 @@ $bookService = function (\App\Actions\CreateServiceBooking $createBooking) {
                             </form>
                         @endif
 
+                        <button x-data @click.prevent="$dispatch('add-to-compare', { id: {{ $listing->id }} })" class="w-16 h-16 rounded-[1.5rem] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 transition-all shadow-sm active:scale-95" title="Compare">
+                            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        </button>
                         <button class="w-16 h-16 rounded-[1.5rem] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 transition-all shadow-sm active:scale-95" title="Chat with Provider">
                             <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
                         </button>

@@ -65,21 +65,35 @@
 
         {{-- Dynamic Trust Badges --}}
         @php
-            $badges = $listing->getCardBadges();
-            $specsCount = $listing->getRemainingSpecsCount($badges);
+            $desktopData = $listing->getCardBadges(4);
+            $mobileData = $listing->getCardBadges(3);
         @endphp
         
-        @if(!empty($badges))
+        @if(!empty($desktopData['badges']))
             <div class="flex flex-wrap gap-2 mb-6">
-                @foreach($badges as $badge)
-                    <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/50 dark:border-zinc-700 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5 shadow-sm">
+                <!-- Desktop Badges -->
+                @foreach($desktopData['badges'] as $badge)
+                    <span class="hidden sm:flex px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/50 dark:border-zinc-700 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 items-center gap-1.5 shadow-sm">
                         <svg class="w-3 h-3 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         {{ $badge }}
                     </span>
                 @endforeach
-                @if($specsCount > count($badges))
-                    <span class="px-2.5 py-1 rounded-lg bg-zinc-50 dark:bg-zinc-800/50 border border-dashed border-zinc-300 dark:border-zinc-700 text-[10px] font-bold text-zinc-500">
-                        +{{ $specsCount - count($badges) }} Details
+                @if($desktopData['remaining'] > 0)
+                    <span class="hidden sm:flex px-2.5 py-1 rounded-lg bg-zinc-50 dark:bg-zinc-800/50 border border-dashed border-zinc-300 dark:border-zinc-700 text-[10px] font-bold text-zinc-500 items-center">
+                        +{{ $desktopData['remaining'] }} Details
+                    </span>
+                @endif
+
+                <!-- Mobile Badges -->
+                @foreach($mobileData['badges'] as $badge)
+                    <span class="sm:hidden flex px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/50 dark:border-zinc-700 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 items-center gap-1.5 shadow-sm">
+                        <svg class="w-3 h-3 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        {{ $badge }}
+                    </span>
+                @endforeach
+                @if($mobileData['remaining'] > 0)
+                    <span class="sm:hidden flex px-2.5 py-1 rounded-lg bg-zinc-50 dark:bg-zinc-800/50 border border-dashed border-zinc-300 dark:border-zinc-700 text-[10px] font-bold text-zinc-500 items-center">
+                        +{{ $mobileData['remaining'] }} Details
                     </span>
                 @endif
             </div>
@@ -97,10 +111,14 @@
                     </div>
                 </div>
             </div>
-            
-            <a href="{{ route('listing.show', $listing->slug) }}" class="block w-full bg-indigo-600 hover:bg-indigo-700 text-white text-center py-3.5 rounded-2xl text-xs font-bold transition-all shadow-md hover:shadow-indigo-500/25 active:scale-95">
-                {{ ($listing->technical_specifications['pricing_model'] ?? '') === 'Quote Required' ? 'Request Quote' : 'View Service' }}
-            </a>
+            <div class="flex items-center gap-2">
+                <button x-data @click.prevent="$dispatch('add-to-compare', { id: {{ $listing->id }} })" class="bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-300 rounded-2xl p-3.5 transition-colors shrink-0" title="Compare">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                </button>
+                <a href="{{ route('listing.show', $listing->slug) }}" class="flex-1 block w-full bg-indigo-600 hover:bg-indigo-700 text-white text-center py-3.5 rounded-2xl text-xs font-bold transition-all shadow-md hover:shadow-indigo-500/25 active:scale-95">
+                    {{ ($listing->technical_specifications['pricing_model'] ?? '') === 'Quote Required' ? 'Request Quote' : 'View Service' }}
+                </a>
+            </div>
         </div>
     </div>
 </div>

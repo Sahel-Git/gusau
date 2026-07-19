@@ -39,6 +39,18 @@ class Category extends Model
     {
         parent::boot();
 
+        static::saved(function ($category) {
+            \Illuminate\Support\Facades\Cache::forget("category_{$category->id}_schema");
+            if ($category->parent_id) {
+                \Illuminate\Support\Facades\Cache::forget("category_{$category->parent_id}_schema");
+            }
+            
+            // Invalidate children since their schema includes the parent's attributes
+            foreach ($category->children()->pluck('id') as $childId) {
+                \Illuminate\Support\Facades\Cache::forget("category_{$childId}_schema");
+            }
+        });
+
         static::saving(function ($category) {
             if ($category->id && $category->parent_id == $category->id) {
                 throw new \Exception('A category cannot be its own parent.');
@@ -88,6 +100,42 @@ class Category extends Model
         return $this->belongsToMany(Attribute::class, 'category_attribute')
                     ->withPivot('sort_order')
                     ->withTimestamps();
+    }
+
+    public function getAttributeSchema(): array
+    {
+        return \Illuminate\Support\Facades\Cache::remember("category_{$this->id}_schema", now()->addDay(), function () {
+            $attributes = collect();
+            
+            if ($this->parent_id) {
+                $parent = self::find($this->parent_id);
+                if ($parent) {
+                    $attributes = $attributes->concat($parent->attributes()->where('is_active', true)->get());
+                }
+            }
+            
+            $attributes = $attributes->concat($this->attributes()->where('is_active', true)->get());
+
+            return $attributes->unique('id')->mapWithKeys(function ($attr) {
+                $sortOrder = $attr->pivot->sort_order ?? $attr->sort_order ?? 99;
+                return [$attr->slug => [
+                    'id' => $attr->id,
+                    'slug' => $attr->slug,
+                    'label' => $attr->name,
+                    'unit' => $attr->unit,
+                    'type' => $attr->type,
+                    'options' => $attr->options,
+                    'is_required' => $attr->is_required,
+                    'is_filterable' => $attr->is_filterable,
+                    'is_active' => $attr->is_active,
+                    'help_text' => $attr->help_text,
+                    // Rely only on metadata that exists, fallback to sort order for card visibility
+                    'show_on_card' => $sortOrder < 10,
+                    'sort_order' => $sortOrder,
+                    'group' => 'Technical Specifications', // Gracefully degrade generic group
+                ]];
+            })->sortBy('sort_order')->toArray();
+        });
     }
 
     public function isActive()

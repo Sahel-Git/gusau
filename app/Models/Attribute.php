@@ -33,6 +33,12 @@ class Attribute extends Model
     {
         parent::boot();
 
+        static::saved(function ($attribute) {
+            foreach ($attribute->categories as $category) {
+                \Illuminate\Support\Facades\Cache::forget("category_{$category->id}_schema");
+            }
+        });
+
         static::updating(function ($attribute) {
             if ($attribute->isDirty('slug')) {
                 throw new \Exception('Attribute slugs are immutable identifiers and cannot be changed.');

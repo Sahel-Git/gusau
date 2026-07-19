@@ -35,16 +35,29 @@
                 @endif
                 
                 @php
-                    $badges = $product->getCardBadges();
-                    $remaining = $product->getRemainingSpecsCount($badges);
+                    $desktopData = $product->getCardBadges(3);
+                    $mobileData = $product->getCardBadges(2);
                 @endphp
 
-                @if(!empty($badges))
-                    @foreach($badges as $badge)
-                        <span style="font-size: 0.65rem; color: #4338ca; background: #e0e7ff; padding: 2px 6px; border-radius: 4px; font-weight: 600;">{{ $badge }}</span>
+                @if(!empty($desktopData['badges']))
+                    <!-- Desktop Badges -->
+                    @foreach($desktopData['badges'] as $badge)
+                        <span class="hidden sm:inline-block" style="font-size: 0.65rem; color: #4338ca; background: #e0e7ff; padding: 2px 6px; border-radius: 4px; font-weight: 600;">
+                            {{ $badge }}
+                        </span>
                     @endforeach
-                    @if($remaining > 0)
-                        <span style="font-size: 0.65rem; color: #374151; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-weight: 600;">+{{ $remaining }} More</span>
+                    @if($desktopData['remaining'] > 0)
+                        <span class="hidden sm:inline-block" style="font-size: 0.65rem; color: #374151; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-weight: 600;">+{{ $desktopData['remaining'] }} More</span>
+                    @endif
+
+                    <!-- Mobile Badges -->
+                    @foreach($mobileData['badges'] as $badge)
+                        <span class="sm:hidden inline-block" style="font-size: 0.65rem; color: #4338ca; background: #e0e7ff; padding: 2px 6px; border-radius: 4px; font-weight: 600;">
+                            {{ $badge }}
+                        </span>
+                    @endforeach
+                    @if($mobileData['remaining'] > 0)
+                        <span class="sm:hidden inline-block" style="font-size: 0.65rem; color: #374151; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-weight: 600;">+{{ $mobileData['remaining'] }} More</span>
                     @endif
                 @else
                     @if(data_get($product, 'condition'))
@@ -67,7 +80,10 @@
         <div style="display: flex; align-items: center; justify-content: space-between;">
             <span style="font-weight: 700; font-size: 0.875rem; color: #10b981;">₦{{ number_format((float) data_get($product, 'price', 0), 0) }}</span>
             
-            <div class="cart-action-container" style="position: relative;">
+            <div class="cart-action-container flex items-center gap-2" style="position: relative;">
+                <button x-data @click.prevent="$dispatch('add-to-compare', { id: {{ data_get($product, 'id') }} })" class="bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-300 rounded-full p-1.5 transition-colors" title="Compare">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                </button>
                 <form action="{{ route('cart.add') }}" method="POST" style="margin: 0;">
                     @csrf
                     <input type="hidden" name="listing_id" value="{{ data_get($product, 'id') }}">
