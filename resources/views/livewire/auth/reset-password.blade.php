@@ -65,8 +65,13 @@ new #[Layout('components.layouts.auth')] class extends Component {
     }
 }; ?>
 
-<div class="flex flex-col gap-6">
-    <x-auth-header title="Reset password" description="Please enter your new password below" />
+<div class="flex flex-col gap-8 w-full">
+    <div class="flex flex-col gap-3 text-center">
+        <h1 class="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">Reset Password</h1>
+        <p class="text-sm text-zinc-500 dark:text-zinc-400 px-2">
+            Please create a secure new password for your SahelEnergy account.
+        </p>
+    </div>
 
     <!-- Session Status -->
     <x-auth-session-status class="text-center" :status="session('status')" />
@@ -74,7 +79,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
     <form wire:submit="resetPassword" class="flex flex-col gap-6">
         <!-- Email Address -->
         <div class="grid gap-2">
-            <flux:input wire:model="email" id="email" label="{{ __('Email') }}" type="email" name="email" required autocomplete="email" />
+            <flux:input wire:model="email" id="email" label="{{ __('Email Address') }}" type="email" name="email" required autocomplete="email" />
         </div>
 
         <!-- Password -->
@@ -82,12 +87,13 @@ new #[Layout('components.layouts.auth')] class extends Component {
             <flux:input
                 wire:model="password"
                 id="password"
-                label="{{ __('Password') }}"
+                label="{{ __('New Password') }}"
                 type="password"
                 name="password"
                 required
                 autocomplete="new-password"
-                placeholder="Password"
+                placeholder="Create a strong password"
+                description="Use at least 8 characters with a mix of letters and numbers."
             />
         </div>
 
@@ -96,19 +102,22 @@ new #[Layout('components.layouts.auth')] class extends Component {
             <flux:input
                 wire:model="password_confirmation"
                 id="password_confirmation"
-                label="{{ __('Confirm password') }}"
+                label="{{ __('Confirm Password') }}"
                 type="password"
                 name="password_confirmation"
                 required
                 autocomplete="new-password"
-                placeholder="Confirm password"
+                placeholder="Re-enter your new password"
             />
         </div>
 
-        <div class="flex items-center justify-end">
-            <flux:button type="submit" variant="primary" class="w-full">
-                {{ __('Reset password') }}
+        <div class="flex flex-col items-center gap-4 mt-2">
+            <flux:button type="submit" variant="primary" class="w-full h-11 text-base shadow-sm">
+                {{ __('Reset secure password') }}
             </flux:button>
+            <div class="flex items-center justify-center text-xs text-zinc-500 dark:text-zinc-400 text-center px-4">
+                Secure. Reliable. Built for Northern Nigeria's energy future.
+            </div>
         </div>
     </form>
 </div>

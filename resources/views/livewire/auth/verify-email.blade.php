@@ -40,28 +40,35 @@ new #[Layout('components.layouts.auth')] class extends Component {
     }
 }; ?>
 
-<div class="mt-4 flex flex-col gap-6">
-    <div class="text-center text-sm text-gray-600">
-        {{ __('Please verify your email address by clicking on the link we just emailed to you.') }}
+<div class="flex flex-col gap-8 w-full mt-2">
+    <div class="flex flex-col gap-3 text-center">
+        <h1 class="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">Verify Your Email</h1>
+        <p class="text-sm text-zinc-500 dark:text-zinc-400 px-2">
+            Verify your email address to keep your account secure and receive important updates about your requests, orders, and energy services.
+        </p>
     </div>
 
     @if (session('status') == 'verification-link-sent')
-        <div class="font-medium text-center text-sm text-green-600">
-            {{ __('A new verification link has been sent to the email address you provided during registration.') }}
+        <div class="font-medium text-center text-sm text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 p-3 rounded-lg">
+            {{ __('A secure verification link has been sent to your email address.') }}
         </div>
     @endif
 
-    <div class="flex flex-col items-center justify-between space-y-3">
-        <flux:button wire:click="sendVerification" variant="primary" class="w-full">
-            {{ __('Resend verification email') }}
+    <div class="flex flex-col items-center justify-between gap-4 mt-2">
+        <flux:button wire:click="sendVerification" variant="primary" class="w-full h-11 text-base shadow-sm">
+            {{ __('Resend secure verification link') }}
         </flux:button>
 
         <button
             wire:click="logout"
             type="submit"
-            class="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+            class="text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 underline font-medium transition-colors"
         >
-            {{ __('Log out') }}
+            {{ __('Log out for now') }}
         </button>
+
+        <div class="flex items-center justify-center text-xs text-zinc-500 dark:text-zinc-400 text-center px-4 mt-4">
+            Secure. Reliable. Built for Northern Nigeria's energy future.
+        </div>
     </div>
 </div>

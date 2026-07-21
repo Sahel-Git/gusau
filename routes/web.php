@@ -45,10 +45,24 @@ Volt::route('category/{category:slug}', 'category-show')->name('category.show');
 Route::get('/dashboard', function () {
     $user = auth()->user();
 
+    // Onboarding & Activation intercepts apply to members only.
+    // Vendors and Admins bypass this flow entirely.
+    if ($user->role === 'user') {
+        if (is_null($user->onboarding_completed_at)) {
+            return redirect()->route('user.welcome');
+        }
+
+        // MVP TRANSITIONAL: redirect to Activation Experience until
+        // activity-based routing replaces this field (see migration 2026_07_20_105403).
+        if (is_null($user->activation_seen_at)) {
+            return redirect()->route('user.activate');
+        }
+    }
+
     return match ($user->role) {
-        'admin' => redirect()->route('admin.dashboard'),
+        'admin'  => redirect()->route('admin.dashboard'),
         'vendor' => redirect()->route('vendor.dashboard'),
-        default => redirect()->route('user.dashboard'),
+        default  => redirect()->route('user.dashboard'),
     };
 })->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -57,6 +71,10 @@ Route::prefix('user')
     ->name('user.')
     ->middleware(['auth', 'verified'])
     ->group(function () {
+        Volt::route('welcome', 'user.welcome-onboarding')->name('welcome');
+        Volt::route('activate', 'user.activation-hub')->name('activate');
+        Volt::route('vendor-centre', 'user.vendor-placeholder')->name('vendor.onboarding');
+
         Route::get('dashboard', function () {
             return view('user.dashboard');
         })->name('dashboard');

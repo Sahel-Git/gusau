@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
@@ -22,13 +23,24 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     protected $fillable = [
         'name',
+        'first_name',
+        'last_name',
         'email',
+        'phone_number',
         'password',
         'role',
         'vendor_type',
         'status',
         'last_login_at',
         'wallet_balance',
+        'customer_type',
+        'primary_interest',
+        'state',
+        'lga',
+        'terms_accepted_at',
+        'onboarding_completed_at',
+        // MVP TRANSITIONAL — see migration 2026_07_20_105403 for removal note
+        'activation_seen_at',
     ];
 
     /**
@@ -52,7 +64,39 @@ class User extends Authenticatable implements MustVerifyEmail
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'last_login_at' => 'datetime',
+            'terms_accepted_at' => 'datetime',
+            'onboarding_completed_at' => 'datetime',
+            // MVP TRANSITIONAL — see migration 2026_07_20_105403 for removal note
+            'activation_seen_at' => 'datetime',
+            'customer_type' => 'array',
+            'primary_interest' => 'array',
         ];
+    }
+
+    /**
+     * Interact with the user's first name.
+     */
+    protected function firstName(): Attribute
+    {
+        return Attribute::make(
+            set: fn (string $value, array $attributes) => [
+                'first_name' => $value,
+                'name' => trim($value . ' ' . ($attributes['last_name'] ?? '')),
+            ],
+        );
+    }
+
+    /**
+     * Interact with the user's last name.
+     */
+    protected function lastName(): Attribute
+    {
+        return Attribute::make(
+            set: fn (string $value, array $attributes) => [
+                'last_name' => $value,
+                'name' => trim(($attributes['first_name'] ?? '') . ' ' . $value),
+            ],
+        );
     }
 
     /**

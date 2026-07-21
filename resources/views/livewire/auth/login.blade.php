@@ -91,8 +91,13 @@ new #[Layout('components.layouts.auth')] class extends Component {
     }
 }; ?>
 
-<div class="flex flex-col gap-6">
-    <x-auth-header title="Log in to your account" description="Enter your email and password below to log in" />
+<div class="flex flex-col gap-8 w-full">
+    <div class="flex flex-col gap-3 text-center">
+        <h1 class="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">Welcome Back!</h1>
+        <p class="text-sm text-zinc-500 dark:text-zinc-400">
+            Sign in to continue your energy journey with SahelEnergy.
+        </p>
+    </div>
 
     <!-- Session Status -->
     <x-auth-session-status class="text-center" :status="session('status')" />
@@ -123,13 +128,16 @@ new #[Layout('components.layouts.auth')] class extends Component {
         <!-- Remember Me -->
         <flux:checkbox wire:model="remember" label="{{ __('Remember me') }}" />
 
-        <div class="flex items-center justify-end">
-            <flux:button variant="primary" type="submit" class="w-full">{{ __('Log in') }}</flux:button>
+        <div class="flex flex-col items-center gap-4 mt-2">
+            <flux:button variant="primary" type="submit" class="w-full h-11 text-base shadow-sm">{{ __('Log in') }}</flux:button>
+            <div class="flex items-center justify-center text-xs text-zinc-500 dark:text-zinc-400 text-center px-4">
+                Secure. Reliable. Built for Northern Nigeria's energy future.
+            </div>
         </div>
     </form>
 
-    <div class="space-x-1 text-center text-sm text-zinc-600 dark:text-zinc-400">
+    <div class="text-center text-sm text-zinc-600 dark:text-zinc-400 pb-2">
         Don't have an account?
-        <x-text-link href="{{ route('register') }}">Sign up</x-text-link>
+        <x-text-link href="{{ route('register') }}" class="font-semibold">Sign up for free</x-text-link>
     </div>
 </div>
