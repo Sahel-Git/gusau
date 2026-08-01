@@ -67,5 +67,57 @@
             </div>
         </div>
     </div>
+
+    {{-- Received Quotations --}}
+    <div class="mt-8 bg-white dark:bg-zinc-900 rounded-3xl shadow-sm border border-zinc-200 dark:border-zinc-800 p-8">
+        <h2 class="text-xl font-bold text-zinc-900 dark:text-white mb-6">Received Quotations</h2>
+
+        @if($quoteRequest->responses->isEmpty())
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 italic">Awaiting bids from qualified vendors...</p>
+        @else
+            <div class="space-y-6">
+                @foreach($quoteRequest->responses as $response)
+                    @php
+                        $vendorStore = $response->vendor->store ?? null;
+                    @endphp
+                    <div class="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-150 dark:border-zinc-800 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2.5 flex-wrap">
+                                @if($vendorStore)
+                                    <a href="{{ route('store.show', $vendorStore->slug) }}" class="font-extrabold text-base text-indigo-650 hover:underline">
+                                        {{ $vendorStore->name }}
+                                    </a>
+                                @else
+                                    <span class="font-extrabold text-base text-zinc-900 dark:text-white">
+                                        {{ $response->vendor->name }}
+                                    </span>
+                                @endif
+
+                                {{-- Trust Badges --}}
+                                @if($vendorStore)
+                                    @php
+                                        $tsState = app(\App\Services\BusinessTrustService::class)->getTrustState($vendorStore);
+                                        $activeBadges = $tsState['active_badges'] ?? [];
+                                    @endphp
+                                    @foreach($activeBadges as $badgeInfo)
+                                        <x-decision.marketplace.trust-badge :type="str_replace(' ', '-', strtolower($badgeInfo['badge']))" />
+                                    @endforeach
+                                @endif
+                            </div>
+
+                            <p class="text-xs text-zinc-650 dark:text-zinc-400 leading-relaxed max-w-2xl">
+                                {{ $response->details['message'] ?? $response->details['description'] ?? 'No response message provided.' }}
+                            </p>
+                        </div>
+
+                        <div class="text-left md:text-right shrink-0">
+                            <span class="block text-xs font-bold text-zinc-500 uppercase">Proposed Price</span>
+                            <span class="text-xl font-black text-emerald-600">₦{{ number_format($response->price, 0) }}</span>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+    </div>
 </div>
 @endsection

@@ -19,11 +19,14 @@
         </div>
     </div>
 
-    <div class="space-y-3 mb-6">
-        @if($store->is_verified)
-            <x-decision.marketplace.trust-badge type="verified-vendor" />
-        @endif
-        {{-- Future trust badges can go here --}}
+    <div class="flex flex-wrap gap-2 items-center mb-6">
+        @php
+            $trustState = app(\App\Services\BusinessTrustService::class)->getTrustState($store);
+            $activeBadges = $trustState['active_badges'] ?? [];
+        @endphp
+        @foreach($activeBadges as $badgeInfo)
+            <x-decision.marketplace.trust-badge :type="str_replace(' ', '-', strtolower($badgeInfo['badge']))" />
+        @endforeach
     </div>
 
     <a href="{{ route('store.show', $store->slug) }}" class="block w-full py-3 text-center rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-sm font-bold text-zinc-900 dark:text-white transition-colors">

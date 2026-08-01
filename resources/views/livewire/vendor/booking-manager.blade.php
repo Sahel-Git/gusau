@@ -4,7 +4,7 @@ use App\Models\ServiceBooking;
 use Livewire\Volt\Component;
 use Livewire\Attributes\Layout;
 
-new #[Layout('vendor.layouts.app')] class extends Component {
+new #[Layout('components.layouts.app')] class extends Component {
     
     public function getBookingsProperty()
     {

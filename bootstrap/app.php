@@ -16,6 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'vendor' => \App\Http\Middleware\EnsureIsVendor::class,
             'admin' => \App\Http\Middleware\IsAdmin::class,
             'role' => \App\Http\Middleware\RoleMiddleware::class,
+            'capability' => \App\Http\Middleware\CapabilityMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

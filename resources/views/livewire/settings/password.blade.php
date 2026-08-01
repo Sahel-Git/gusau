@@ -14,7 +14,8 @@ new class extends Component {
     public function rendering(\Illuminate\View\View $view): void
     {
         $role = auth()->user()->role ?? 'user';
-        $view->layout("{$role}.layouts.app");
+        $layout = $role === 'admin' ? 'admin.layouts.app' : 'user.layouts.workspace';
+        $view->layout($layout);
     }
 
     /**

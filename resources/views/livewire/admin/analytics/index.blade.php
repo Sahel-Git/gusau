@@ -98,16 +98,18 @@ new #[Layout('admin.layouts.app')] class extends Component {
             // Vendor Risk
             // Low trust vendors
             $lowTrustVendors = DB::table('users')
-                ->where('role', 'vendor')
-                ->where('trust_score', '<', 50)
-                ->select('id', 'name', 'trust_score')
+                ->leftJoin('stores', 'users.id', '=', 'stores.user_id')
+                ->where('users.role', 'vendor')
+                ->where('users.trust_score', '<', 50)
+                ->select('users.id', 'users.name', 'users.trust_score', 'stores.id as store_id')
                 ->take(5)
                 ->get();
 
              $flaggedVendors = DB::table('users')
-                ->where('role', 'vendor')
-                ->where('is_flagged', true)
-                ->select('id', 'name')
+                ->leftJoin('stores', 'users.id', '=', 'stores.user_id')
+                ->where('users.role', 'vendor')
+                ->where('users.is_flagged', true)
+                ->select('users.id', 'users.name', 'stores.id as store_id')
                 ->take(5)
                 ->get();
 
@@ -118,8 +120,8 @@ new #[Layout('admin.layouts.app')] class extends Component {
                 ->join('users', 'stores.user_id', '=', 'users.id')
                 ->where('refunds.created_at', '>=', $startDate)
                 ->where('refunds.status', 'approved')
-                ->select('users.id', 'users.name', DB::raw('count(refunds.id) as risk_count'))
-                ->groupBy('users.id', 'users.name')
+                ->select('users.id', 'users.name', DB::raw('count(refunds.id) as risk_count'), 'stores.id as store_id')
+                ->groupBy('users.id', 'users.name', 'stores.id')
                 ->havingRaw('count(refunds.id) >= 2')
                 ->orderByDesc('risk_count')
                 ->take(5)
@@ -131,8 +133,8 @@ new #[Layout('admin.layouts.app')] class extends Component {
                 ->join('users', 'stores.user_id', '=', 'users.id')
                 ->where('orders.is_disputed', true)
                 ->where('orders.created_at', '>=', $startDate)
-                ->select('users.id', 'users.name', DB::raw('count(distinct orders.id) as dispute_count'))
-                ->groupBy('users.id', 'users.name')
+                ->select('users.id', 'users.name', DB::raw('count(distinct orders.id) as dispute_count'), 'stores.id as store_id')
+                ->groupBy('users.id', 'users.name', 'stores.id')
                 ->havingRaw('count(distinct orders.id) >= 2')
                 ->orderByDesc('dispute_count')
                 ->take(5)
@@ -195,8 +197,8 @@ new #[Layout('admin.layouts.app')] class extends Component {
                     ->join('stores', 'order_items.store_id', '=', 'stores.id')
                     ->join('users', 'stores.user_id', '=', 'users.id')
                     ->where('orders.created_at', '>=', $startDate)
-                    ->select('users.id', 'users.name', DB::raw('sum(order_items.earnings) as total_revenue'))
-                    ->groupBy('users.id', 'users.name')
+                    ->select('users.id', 'users.name', DB::raw('sum(order_items.earnings) as total_revenue'), 'stores.id as store_id')
+                    ->groupBy('users.id', 'users.name', 'stores.id')
                     ->orderByDesc('total_revenue')
                     ->take(5)
                     ->get(),
@@ -440,28 +442,36 @@ new #[Layout('admin.layouts.app')] class extends Component {
                         <div class="space-y-2">
                             @foreach($riskyVendors as $vendor)
                                 <div class="flex items-center justify-between p-2.5 bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-100 dark:border-zinc-800 rounded-lg">
-                                    <a href="{{ route('admin.vendors.show', $vendor->id) }}" class="font-medium text-sm text-zinc-900 dark:text-zinc-100 hover:text-blue-600 transition-colors truncate max-w-[150px]">{{ $vendor->name }}</a>
+                                    @if(!empty($vendor->store_id))
+                                        <a href="{{ route('admin.stores.show', $vendor->store_id) }}" class="font-medium text-sm text-zinc-900 dark:text-zinc-100 hover:text-blue-600 transition-colors truncate max-w-[150px]">{{ $vendor->name }}</a>
+                                    @else
+                                        <span class="font-medium text-sm text-zinc-900 dark:text-zinc-100 truncate max-w-[150px]">{{ $vendor->name }}</span>
+                                    @endif
                                     <span class="text-xs font-bold text-white bg-red-500/90 py-0.5 px-2 rounded-full shadow-sm">{{ $vendor->risk_count }} Refunds</span>
                                 </div>
                             @endforeach
                         </div>
                     </div>
                     @endif
-
+ 
                     @if($disputeVendors->count() > 0)
                     <div>
                         <h3 class="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-2 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full"></span> High Dispute Threshold Met</h3>
                         <div class="space-y-2">
                             @foreach($disputeVendors as $vendor)
                                 <div class="flex items-center justify-between p-2.5 bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-100 dark:border-zinc-800 rounded-lg">
-                                    <a href="{{ route('admin.vendors.show', $vendor->id) }}" class="font-medium text-sm text-zinc-900 dark:text-zinc-100 hover:text-blue-600 transition-colors truncate max-w-[150px]">{{ $vendor->name }}</a>
+                                    @if(!empty($vendor->store_id))
+                                        <a href="{{ route('admin.stores.show', $vendor->store_id) }}" class="font-medium text-sm text-zinc-900 dark:text-zinc-100 hover:text-blue-600 transition-colors truncate max-w-[150px]">{{ $vendor->name }}</a>
+                                    @else
+                                        <span class="font-medium text-sm text-zinc-900 dark:text-zinc-100 truncate max-w-[150px]">{{ $vendor->name }}</span>
+                                    @endif
                                     <span class="text-xs font-bold text-white bg-purple-500/90 py-0.5 px-2 rounded-full shadow-sm">{{ $vendor->dispute_count }} Disputes</span>
                                 </div>
                             @endforeach
                         </div>
                     </div>
                     @endif
-
+ 
                     @if($riskyVendors->count() === 0 && $disputeVendors->count() === 0 && $flaggedVendors->count() === 0 && $lowTrustVendors->count() === 0)
                         <div class="h-32 flex flex-col items-center justify-center text-center px-4 rounded-xl bg-green-50 dark:bg-green-900/10 border border-green-100 dark:border-green-900/20">
                             <flux:icon.check-circle class="w-8 h-8 text-green-500 mb-2" />
@@ -470,11 +480,11 @@ new #[Layout('admin.layouts.app')] class extends Component {
                         </div>
                     @endif
                 </div>
-
+ 
             </div>
         </div>
     </div>
-
+ 
     <!-- Top Vendors & Stores -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
@@ -492,12 +502,21 @@ new #[Layout('admin.layouts.app')] class extends Component {
                         @forelse($topVendors as $vendor)
                             <tr class="border-b border-zinc-100 dark:border-zinc-800/50 last:border-0 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors">
                                 <td class="py-3">
-                                    <a href="{{ route('admin.vendors.show', $vendor->id) }}" class="font-medium text-zinc-900 dark:text-zinc-100 hover:text-blue-600 flex items-center gap-2">
-                                        <div class="w-8 h-8 rounded-full bg-zinc-200 dark:bg-zinc-700 flex items-center justify-center text-xs font-bold text-zinc-600 dark:text-zinc-300">
-                                            {{ substr($vendor->name, 0, 1) }}
+                                    @if(!empty($vendor->store_id))
+                                        <a href="{{ route('admin.stores.show', $vendor->store_id) }}" class="font-medium text-zinc-900 dark:text-zinc-100 hover:text-blue-600 flex items-center gap-2">
+                                            <div class="w-8 h-8 rounded-full bg-zinc-200 dark:bg-zinc-700 flex items-center justify-center text-xs font-bold text-zinc-600 dark:text-zinc-300">
+                                                {{ substr($vendor->name, 0, 1) }}
+                                            </div>
+                                            {{ $vendor->name }}
+                                        </a>
+                                    @else
+                                        <div class="font-medium text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+                                            <div class="w-8 h-8 rounded-full bg-zinc-200 dark:bg-zinc-700 flex items-center justify-center text-xs font-bold text-zinc-600 dark:text-zinc-300">
+                                                {{ substr($vendor->name, 0, 1) }}
+                                            </div>
+                                            {{ $vendor->name }}
                                         </div>
-                                        {{ $vendor->name }}
-                                    </a>
+                                    @endif
                                 </td>
                                 <td class="py-3 text-right text-green-600 font-bold">₦{{ number_format($vendor->total_revenue) }}</td>
                             </tr>

@@ -5,7 +5,7 @@ use Livewire\Attributes\Layout;
 use App\Models\VendorOrder;
 use App\Models\WalletTransaction;
 
-new #[Layout('vendor.layouts.app')] class extends Component {
+new #[Layout('components.layouts.app')] class extends Component {
     public function with(): array
     {
         $vendorId = auth()->id();

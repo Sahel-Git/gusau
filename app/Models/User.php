@@ -1,5 +1,19 @@
 <?php
 
+/*
+----------------------------------
+SETP Phase 4 — Sprint 4.1
+Purpose
+Injects the Single Member Identity Engine into the User model.
+Adds HasCapabilities trait and capabilities() relationship.
+Bridges isVendor() to the Compatibility Layer.
+Blueprint Reference
+Phase 4
+Rollback
+Remove 'use HasCapabilities', remove capabilities() method, revert isVendor().
+----------------------------------
+*/
+
 namespace App\Models;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -10,11 +24,12 @@ use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 use App\Traits\HasWallet;
+use App\Traits\HasCapabilities;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasApiTokens, HasFactory, Notifiable, HasWallet;
+    use HasApiTokens, HasFactory, Notifiable, HasWallet, HasCapabilities;
 
     /**
      * The attributes that are mass assignable.
@@ -29,6 +44,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'phone_number',
         'password',
         'role',
+        'last_workspace',
         'vendor_type',
         'status',
         'last_login_at',
@@ -135,11 +151,24 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
-     * Check if user is a vendor
+     * Check if user is a vendor.
+     *
+     * SETP Phase 4 — Compatibility Bridge.
+     * When legacy_role_fallback_enabled is true (the default during migration),
+     * this method grants vendor access if the legacy role column OR the new
+     * Business capability is present. This ensures zero disruption to all
+     * existing vendors, policies, middleware, and Blade directives.
+     *
+     * When legacy_role_fallback_enabled is false (Phase 7+), access is
+     * determined exclusively by the capability system.
      */
     public function isVendor(): bool
     {
-        return $this->role === 'vendor';
+        if (config('features.legacy_role_fallback_enabled', true)) {
+            return $this->role === 'vendor' || $this->hasCapability(\App\Constants\CapabilityName::BUSINESS);
+        }
+
+        return $this->hasCapability(\App\Constants\CapabilityName::BUSINESS);
     }
 
     /**
@@ -164,6 +193,25 @@ class User extends Authenticatable implements MustVerifyEmail
     public function isServiceProvider(): bool
     {
         return $this->isVendor() && $this->vendor_type === 'service_provider';
+    }
+
+    /**
+     * Get all capabilities belonging to this member.
+     *
+     * SETP Phase 4 — SMIA Relationship.
+     * Resolves via the member_capabilities pivot table.
+     * Note: Business capability != Store. A member may have the Business
+     * capability and own multiple stores, branches, or service teams.
+     */
+    public function capabilities()
+    {
+        return $this->belongsToMany(
+            \App\Models\Capability::class,
+            'member_capabilities',
+            'user_id',
+            'capability_id'
+        )->withPivot(['is_active', 'granted_at', 'granted_by'])
+         ->withTimestamps();
     }
 
     /**

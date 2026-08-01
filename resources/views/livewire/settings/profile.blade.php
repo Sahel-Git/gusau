@@ -13,7 +13,10 @@ new class extends Component {
     public function rendering(\Illuminate\View\View $view): void
     {
         $role = auth()->user()->role ?? 'user';
-        $view->layout("{$role}.layouts.app");
+        // Admin retains its isolated layout. All other roles render through
+        // the Workspace Layout for consistent workspace context.
+        $layout = $role === 'admin' ? 'admin.layouts.app' : 'user.layouts.workspace';
+        $view->layout($layout);
     }
 
     /**

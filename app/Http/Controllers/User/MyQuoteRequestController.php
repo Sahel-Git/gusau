@@ -25,6 +25,7 @@ class MyQuoteRequestController extends Controller
         }
 
         $quoteRequest->loadCount('responses');
+        $quoteRequest->load(['responses.vendor.store']);
 
         return view('user.quotes.show', compact('quoteRequest'));
     }

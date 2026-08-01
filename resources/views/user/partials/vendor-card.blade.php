@@ -38,11 +38,23 @@
                 {{ data_get($vendor, 'bio', 'Trusted local vendor offering top-quality products and services.') }}
             </p>
             
-            <div style="display: flex; align-items: center; margin-top: 8px; gap: 8px; font-size: 0.75rem;">
+            <div style="display: flex; align-items: center; margin-top: 8px; gap: 8px; font-size: 0.75rem; flex-wrap: wrap;">
                 <div style="display: flex; align-items: center; gap: 4px; color: #4b5563;">
                     <svg style="width: 14px; height: 14px; color: #9ca3af;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                     {{ data_get($vendor, 'city', 'Local Area') }}
                 </div>
+                
+                @if($vendor instanceof \App\Models\Store)
+                    @php
+                        $tsState = app(\App\Services\BusinessTrustService::class)->getTrustState($vendor);
+                        $activeBadges = $tsState['active_badges'] ?? [];
+                    @endphp
+                    @foreach($activeBadges as $badgeInfo)
+                        <span style="font-size: 0.6rem; color: #0d9488; background: #ccfbf1; padding: 1px 4px; border-radius: 4px; font-weight: bold; border: 1px solid #99f6e4; display: inline-block; margin-left: 4px;">
+                            {{ $badgeInfo['badge'] }}
+                        </span>
+                    @endforeach
+                @endif
             </div>
             
             <div style="display: flex; align-items: center; margin-top: 12px; padding-top: 8px; border-top: 1px solid #f3f4f6; gap: 12px; font-size: 0.7rem; color: #4b5563; font-weight: 600;">

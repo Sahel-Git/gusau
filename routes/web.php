@@ -59,12 +59,26 @@ Route::get('/dashboard', function () {
         }
     }
 
-    return match ($user->role) {
-        'admin'  => redirect()->route('admin.dashboard'),
-        'vendor' => redirect()->route('vendor.dashboard'),
-        default  => redirect()->route('user.dashboard'),
-    };
+    if ($user->role === 'admin') {
+        return redirect()->route('admin.dashboard');
+    }
+
+    // Resolve active workspace via resolver and perform single redirect to its dashboard
+    $workspaceId = app(\App\Contracts\WorkspaceResolverInterface::class)->resolveActiveWorkspace()->id;
+
+    if ($workspaceId === \App\Constants\CapabilityName::BUSINESS) {
+        return redirect()->route('business.dashboard');
+    }
+
+    return redirect()->route('user.dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+// Business Gateway (Replaces old Vendor Centre)
+Route::prefix('user')
+    ->middleware(['auth', 'verified'])
+    ->group(function () {
+        Volt::route('business-centre', 'user.vendor-placeholder')->name('business.onboarding');
+    });
 
 // User Routes
 Route::prefix('user')
@@ -73,44 +87,107 @@ Route::prefix('user')
     ->group(function () {
         Volt::route('welcome', 'user.welcome-onboarding')->name('welcome');
         Volt::route('activate', 'user.activation-hub')->name('activate');
-        Volt::route('vendor-centre', 'user.vendor-placeholder')->name('vendor.onboarding');
 
-        Route::get('dashboard', function () {
-            return view('user.dashboard');
-        })->name('dashboard');
+        Volt::route('dashboard', 'user.dashboard')->name('dashboard');
 
         Route::get('quotes', [\App\Http\Controllers\User\MyQuoteRequestController::class, 'index'])->name('quotes.index');
         Route::get('quotes/{quoteRequest}', [\App\Http\Controllers\User\MyQuoteRequestController::class, 'show'])->name('quotes.show');
+
+        Volt::route('orders', 'user.orders.index')->name('orders');
+        Volt::route('saved-items', 'user.saved-items.index')->name('saved-items');
 
         Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
         Volt::route('settings/password', 'settings.password')->name('settings.password');
         Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
     });
 
-// Vendor Routes
+// Legacy Vendor Compatibility Routes (302 redirects to Business Workspace)
 Route::prefix('vendor')
     ->name('vendor.')
     ->middleware(['auth', 'verified', 'role:vendor'])
     ->group(function () {
-        Volt::route('dashboard', 'vendor.dashboard')->name('dashboard');
-        
-        Route::get('quotes', [\App\Http\Controllers\Vendor\QuoteResponseController::class, 'index'])->name('quotes.index');
-        Route::get('quotes/{quoteRequest}/respond', [\App\Http\Controllers\Vendor\QuoteResponseController::class, 'create'])->name('quotes.respond');
-        Route::post('quotes/{quoteRequest}/respond', [\App\Http\Controllers\Vendor\QuoteResponseController::class, 'store'])->name('quotes.store');
-        Volt::route('listings', 'vendor.listing-manager')->name('listings');
-        Volt::route('orders', 'vendor.orders.index')->name('orders');
-        Volt::route('orders/{id}', 'vendor.orders.show')->name('orders.show');
-        Volt::route('wallet', 'vendor.wallet')->name('wallet');
-        Volt::route('analytics', 'vendor.analytics')->name('analytics');
-        
-        Volt::route('payout-settings', 'vendor.payout-settings')->name('payout.settings');
-        Volt::route('store-profile', 'vendor.store-profile')->name('store.profile');
-        Volt::route('settings', 'vendor.settings')->name('settings');
-        Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
-        Volt::route('settings/password', 'settings.password')->name('settings.password');
-        Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
-        Volt::route('bookings', 'vendor.booking-manager')->name('bookings');
-        Volt::route('payments', 'vendor.payments.index')->name('payments.index');
+        Route::get('dashboard', function () {
+            return redirect()->route('business.dashboard');
+        })->name('dashboard');
+
+        Route::get('quotes', function () {
+            return redirect()->route('business.quotes.index');
+        })->name('quotes.index');
+
+        Route::get('quotes/{id}/respond', function ($id) {
+            return redirect()->route('business.quotes.respond', ['id' => $id]);
+        })->name('quotes.respond');
+
+        Route::get('listings', function () {
+            return redirect()->route('business.products');
+        })->name('listings');
+
+        Route::get('orders', function () {
+            return redirect()->route('business.orders.index');
+        })->name('orders');
+
+        Route::get('orders/{id}', function ($id) {
+            return redirect()->route('business.orders.show', ['id' => $id]);
+        })->name('orders.show');
+
+        Route::get('wallet', function () {
+            return redirect()->route('business.wallet');
+        })->name('wallet');
+
+        Route::get('analytics', function () {
+            return redirect()->route('business.analytics');
+        })->name('analytics');
+
+        Route::get('payout-settings', function () {
+            return redirect()->route('business.wallet');
+        })->name('payout.settings');
+
+        Route::get('store-profile', function () {
+            return redirect()->route('business.store');
+        })->name('store.profile');
+
+        Route::get('settings', function () {
+            return redirect()->route('business.settings');
+        })->name('settings');
+
+        Route::get('settings/profile', function () {
+            return redirect()->route('business.settings');
+        })->name('settings.profile');
+
+        Route::get('settings/password', function () {
+            return redirect()->route('business.settings');
+        })->name('settings.password');
+
+        Route::get('settings/appearance', function () {
+            return redirect()->route('business.settings');
+        })->name('settings.appearance');
+
+        Route::get('bookings', function () {
+            return redirect()->route('business.dashboard');
+        })->name('bookings');
+
+        Route::get('payments', function () {
+            return redirect()->route('business.wallet');
+        })->name('payments.index');
+    });
+
+// Business Workspace Routes (SETP Phase 5)
+Route::prefix('business')
+    ->name('business.')
+    ->middleware(['auth', 'verified', 'capability:' . \App\Constants\CapabilityName::BUSINESS])
+    ->group(function () {
+        Volt::route('/', 'business.dashboard')->name('dashboard');
+        Volt::route('/products', 'business.products')->name('products');
+        Volt::route('/services', 'business.products')->name('services');
+        Volt::route('/orders', 'business.orders.index')->name('orders.index');
+        Volt::route('/orders/{id}', 'business.orders.show')->name('orders.show');
+        Volt::route('/quotes', 'business.quotes.index')->name('quotes.index');
+        Volt::route('/quotes/{id}/respond', 'business.quotes.respond')->name('quotes.respond');
+        Volt::route('/wallet', 'business.wallet')->name('wallet');
+        Volt::route('/analytics', 'business.analytics')->name('analytics');
+        Volt::route('/store', 'business.store')->name('store');
+        Volt::route('/settings', 'business.settings')->name('settings');
+        Volt::route('/verification', 'business.verification')->name('verification');
     });
 
 Route::middleware(['auth'])->group(function () {
@@ -149,17 +226,32 @@ Route::prefix('admin')
         Volt::route('orders', 'admin.orders.index')->name('orders.index');
         Volt::route('orders/{order}', 'admin.orders.show')->name('orders.show');
 
-        Volt::route('vendors', 'admin.vendors.index')->name('vendors.index');
-        Volt::route('vendors/{user}', 'admin.vendors.show')->name('vendors.show');
+        Route::get('vendors', function () {
+            return redirect()->route('admin.stores.index');
+        })->name('vendors.index');
+        Route::get('vendors/{user}', function (\App\Models\User $user) {
+            $store = $user->store;
+            if ($store) {
+                return redirect()->route('admin.stores.show', $store->id);
+            }
+            return redirect()->route('admin.stores.index');
+        })->name('vendors.show');
         
         Volt::route('stores', 'admin.stores.index')->name('stores.index');
         Volt::route('stores/{store}', 'admin.stores.show')->name('stores.show');
+
+        Volt::route('verifications', 'admin.verifications.index')->name('verifications.index');
+        Route::get('verifications/{store}/review', function (\App\Models\Store $store) {
+            return redirect()->route('admin.stores.show', $store->id);
+        })->name('verifications.review');
 
         Route::get('lead-engine', [\App\Http\Controllers\Admin\LeadEngineController::class, 'index'])->name('lead-engine.index');
 
         Volt::route('cms/pages', 'admin.cms.pages')->name('cms.pages');
         Volt::route('cms/faq', 'admin.cms.faq')->name('cms.faq');
         Volt::route('cms/contact-messages', 'admin.cms.contact-messages')->name('cms.contact-messages');
+
+        Volt::route('workspace-health', 'admin.workspace-health')->name('workspace-health');
 
         Volt::route('settings', 'admin.settings.index')->name('settings.index');
         Volt::route('settings/profile', 'settings.profile')->name('settings.profile');

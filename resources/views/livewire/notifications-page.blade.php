@@ -10,11 +10,9 @@ new class extends Component {
     public function rendering(\Illuminate\View\View $view): void
     {
         $role = Auth::user()->role ?? 'user';
-        $layout = match($role) {
-            'admin' => 'admin.layouts.app',
-            'vendor' => 'vendor.layouts.app',
-            default => 'user.layouts.app'
-        };
+        // Admin retains its isolated layout. All other roles (vendor, user, etc.)
+        // render through the Universal Layout so the Workspace Switcher is accessible.
+        $layout = $role === 'admin' ? 'admin.layouts.app' : 'components.layouts.app';
         $view->layout($layout);
     }
 

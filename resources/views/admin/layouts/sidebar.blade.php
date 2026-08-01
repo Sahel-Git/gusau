@@ -12,14 +12,6 @@
 </flux:navlist.item>
 
 <flux:navlist.item 
-    icon="users" 
-    href="{{ route('admin.vendors.index') }}" 
-    :current="request()->routeIs('admin.vendors.*')"
-    wire:navigate>
-    Vendors Management
-</flux:navlist.item>
-
-<flux:navlist.item 
     icon="building-storefront" 
     href="{{ route('admin.stores.index') }}" 
     :current="request()->routeIs('admin.stores.*')"

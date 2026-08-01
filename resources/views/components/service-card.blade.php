@@ -53,6 +53,19 @@
                     </div>
                     <span class="text-[10px] font-bold text-zinc-500">{{ $listing->dynamic_rating_avg ?: $listing->rating_avg ?: 5 }} ({{ $listing->dynamic_reviews_count ?: $listing->reviews_count ?: 0 }})</span>
                 </div>
+                @if($listing->store)
+                    <div class="flex items-center gap-1 mt-1.5 flex-wrap">
+                        @php
+                            $tsState = app(\App\Services\BusinessTrustService::class)->getTrustState($listing->store);
+                            $activeBadges = $tsState['active_badges'] ?? [];
+                        @endphp
+                        @foreach($activeBadges as $badgeInfo)
+                            <span class="inline-flex items-center gap-1 rounded bg-teal-50 dark:bg-teal-500/10 px-1.5 py-0.5 text-[8px] font-bold text-teal-800 dark:text-teal-400 border border-teal-100 dark:border-teal-900/20">
+                                {{ $badgeInfo['badge'] }}
+                            </span>
+                        @endforeach
+                    </div>
+                @endif
             </div>
             
             @if($listing->store && in_array($listing->store->availability_status, ['available_now', 'available_today']))

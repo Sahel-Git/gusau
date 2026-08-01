@@ -1,151 +1,303 @@
 <?php
 
-use App\Models\Order;
 use Livewire\Volt\Component;
 use Livewire\Attributes\Layout;
+use App\Models\QuoteRequest;
+use App\Models\Order;
 
-new #[Layout('user.layouts.app')] class extends Component {
-
-    public int $ordersCount = 0;
-    public int $savedItemsCount = 0;
-    public $totalSpent = 0;
-    public $recentOrders = [];
-
-    public function mount()
+new #[Layout('user.layouts.workspace')] class extends Component {
+    public function getQuoteRequestsCountProperty(): int
     {
-        $this->ordersCount = 0;
-        $this->savedItemsCount = 0;
-        // In a real app we'd fetch this from the authenticated user's relationships
+        return QuoteRequest::where('user_id', auth()->id())->count();
+    }
+
+    public function getRecentQuotesProperty()
+    {
+        return QuoteRequest::where('user_id', auth()->id())
+            ->withCount('responses')
+            ->latest()
+            ->take(4)
+            ->get();
+    }
+
+    public function getActiveOrdersCountProperty(): int
+    {
+        return Order::where('user_id', auth()->id())
+            ->whereIn('status', ['pending', 'processing', 'shipping'])
+            ->count();
+    }
+
+    public function getCompletedOrdersCountProperty(): int
+    {
+        return Order::where('user_id', auth()->id())
+            ->where('status', 'completed')
+            ->count();
+    }
+
+    public function getRecentOrdersProperty()
+    {
+        return Order::where('user_id', auth()->id())
+            ->latest()
+            ->take(4)
+            ->get();
     }
 }; ?>
 
-<div class="flex flex-col gap-6 w-full max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col gap-4 w-full max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
     
-    {{-- Buyer Welcome Banner --}}
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500 via-orange-500 to-amber-700 p-8 text-white shadow-lg border border-amber-400/30">
-        <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center">
+    {{-- Customer Welcome Banner --}}
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 to-indigo-800 p-5 text-white shadow-sm">
+        <div class="relative z-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-                <h1 class="text-3xl font-extrabold tracking-tight">
-                    Welcome back, {{ auth()->user()->first_name ?? 'Member' }}!
+                <h1 class="text-2xl font-extrabold tracking-tight">
+                    Welcome back, {{ explode(' ', auth()->user()->name)[0] }}
                 </h1>
-                <p class="mt-3 max-w-2xl text-amber-50 text-lg">
-                    Manage your settings, track recent orders, and continue your energy journey with SahelEnergy securely.
-                </p>
-                <div class="mt-6 flex items-center gap-4">
-                    <a href="{{ route('home') }}" class="rounded-full bg-white px-6 py-2.5 text-sm font-bold text-amber-600 shadow-sm transition-all hover:bg-amber-50 hover:scale-105">
-                        Explore Marketplace
-                    </a>
+                <div class="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-semibold backdrop-blur-md">
+                    <span>Marketplace Workspace</span>
+                    <span class="text-white/40">•</span>
+                    <span>Signed in as: 
+                        @php
+                            $identity = 'Marketplace Member';
+                            if (auth()->user()->role === 'admin') {
+                                $identity = 'Administrator';
+                            } elseif (auth()->user()->hasCapability('business') || auth()->user()->role === 'vendor') {
+                                $identity = 'Business Member';
+                            }
+                            echo $identity;
+                        @endphp
+                    </span>
                 </div>
             </div>
+            <div class="flex items-center gap-3 shrink-0">
+                <a href="{{ route('home') }}" class="rounded-xl bg-white px-4 py-2 text-xs font-bold text-indigo-600 shadow-sm transition-all hover:bg-indigo-50" wire:navigate>
+                    Back to Homepage
+                </a>
+            </div>
         </div>
-        
-        <div class="absolute -right-20 -top-24 h-96 w-96 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 left-20 h-72 w-72 rounded-full bg-orange-400/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -right-20 -top-24 h-96 w-96 rounded-full bg-white/5 blur-3xl pointer-events-none"></div>
     </div>
 
-    @if(($ordersCount ?? 0) === 0 && ($savedItemsCount ?? 0) === 0 && count($recentOrders ?? []) === 0)
-        {{-- New Member Activation Section --}}
-        <div class="bg-white dark:bg-zinc-900 rounded-3xl p-8 md:p-12 border border-zinc-200 dark:border-zinc-800 shadow-sm text-center mt-2">
-            <h2 class="text-3xl font-extrabold text-zinc-900 dark:text-white mb-4">Welcome to SahelEnergy!</h2>
-            <p class="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto mb-10">
-                Everything you need to discover trusted energy products, professional installers, and reliable energy solutions starts here.
-            </p>
+    {{-- Primary Actions --}}
+    <div>
+        <h2 class="text-xs font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-2">Primary Goals</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Action 1: Request Quote -->
+            <a href="{{ route('quote.request') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/30 transition-all min-h-[140px]" wire:navigate>
+                <div>
+                    <div class="h-9 w-9 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    </div>
+                    <h3 class="text-sm font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600">Request Quote</h3>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Get custom quotes for energy projects.</p>
+                </div>
+            </a>
+
+            <!-- Action 2: Browse Products -->
+            <a href="{{ route('products.index') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-amber-300 dark:hover:border-amber-500/30 transition-all min-h-[140px]" wire:navigate>
+                <div>
+                    <div class="h-9 w-9 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3 class="text-sm font-bold text-zinc-900 dark:text-white group-hover:text-amber-600">Browse Products</h3>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Explore solar panels, inverters, and accessories.</p>
+                </div>
+            </a>
+
+            <!-- Action 3: Browse Services -->
+            <a href="{{ route('services.index') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-emerald-300 dark:hover:border-emerald-500/30 transition-all min-h-[140px]" wire:navigate>
+                <div>
+                    <div class="h-9 w-9 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    </div>
+                    <h3 class="text-sm font-bold text-zinc-900 dark:text-white group-hover:text-emerald-600">Browse Services</h3>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Hire certified solar installers and engineers.</p>
+                </div>
+            </a>
+
+            <!-- Action 4: Business Centre (Strategic Conversion Point) -->
+            @if(auth()->user()->hasCapability('business') || auth()->user()->role === 'vendor')
+                <a href="{{ route('business.dashboard') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border-2 border-indigo-200 dark:border-indigo-900/50 shadow-sm hover:border-indigo-355 transition-all min-h-[140px]" wire:navigate>
+                    <div>
+                        <div class="h-9 w-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center mb-3 shadow-sm">
+                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                        </div>
+                        <h3 class="text-sm font-extrabold text-indigo-900 dark:text-indigo-300">Business Workspace</h3>
+                        <p class="text-xs text-indigo-700/80 dark:text-indigo-400 mt-1">Manage your business operations.</p>
+                    </div>
+                </a>
+            @else
+                <a href="{{ route('user.activate') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border-2 border-indigo-200 dark:border-indigo-900/50 shadow-sm hover:border-indigo-355 transition-all min-h-[140px]" wire:navigate>
+                    <div>
+                        <div class="h-9 w-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center mb-3 shadow-sm">
+                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h3 class="text-sm font-extrabold text-indigo-900 dark:text-indigo-300">Become a Business</h3>
+                        <p class="text-xs text-indigo-700/80 dark:text-indigo-400 mt-1">Grow your business with SahelEnergy.</p>
+                    </div>
+                </a>
+            @endif
+        </div>
+    </div>
+
+    {{-- My Activity --}}
+    <div>
+        <h2 class="text-xs font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-2">My Activity</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="{{ route('user.quotes.index') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all min-h-[120px]" wire:navigate>
+                <div>
+                    <div class="h-8 w-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 flex items-center justify-center mb-2">
+                        <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    </div>
+                    <h3 class="text-xs font-bold text-zinc-900 dark:text-white">My Quotes</h3>
+                    <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Track quote proposals.</p>
+                </div>
+            </a>
+
+            <a href="{{ route('user.orders') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all min-h-[120px]" wire:navigate>
+                <div>
+                    <div class="h-8 w-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 flex items-center justify-center mb-2">
+                        <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    </div>
+                    <h3 class="text-xs font-bold text-zinc-900 dark:text-white">My Orders</h3>
+                    <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">View your purchase history.</p>
+                </div>
+            </a>
+
+            <a href="{{ route('cart.index') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all min-h-[120px]" wire:navigate>
+                <div>
+                    <div class="h-8 w-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 flex items-center justify-center mb-2">
+                        <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    </div>
+                    <h3 class="text-xs font-bold text-zinc-900 dark:text-white">My Cart</h3>
+                    <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Manage cart items.</p>
+                </div>
+            </a>
+
+            <a href="{{ route('user.saved-items') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all min-h-[120px]" wire:navigate>
+                <div>
+                    <div class="h-8 w-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 flex items-center justify-center mb-2">
+                        <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                    </div>
+                    <h3 class="text-xs font-bold text-zinc-900 dark:text-white">Saved Items</h3>
+                    <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Products you saved for later.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    {{-- Statistics --}}
+    <div>
+        <h2 class="text-xs font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-2">Customer Progress</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="flex items-center gap-3 rounded-xl bg-white p-4 shadow-sm border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800">
+                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/30 dark:text-blue-400 shrink-0">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <div>
+                    <h3 class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Active Quote Requests</h3>
+                    <p class="text-lg font-extrabold text-zinc-900 dark:text-white leading-tight mt-0.5">{{ $this->quoteRequestsCount }}</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 rounded-xl bg-white p-4 shadow-sm border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800">
+                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-50 text-orange-600 dark:bg-orange-950/30 dark:text-orange-400 shrink-0">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                </div>
+                <div>
+                    <h3 class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Active Orders</h3>
+                    <p class="text-lg font-extrabold text-zinc-900 dark:text-white leading-tight mt-0.5">{{ $this->activeOrdersCount }}</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 rounded-xl bg-white p-4 shadow-sm border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800">
+                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-green-50 text-green-600 dark:bg-green-950/30 dark:text-green-400 shrink-0">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                    <h3 class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Completed Orders</h3>
+                    <p class="text-lg font-extrabold text-zinc-900 dark:text-white leading-tight mt-0.5">{{ $this->completedOrdersCount }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Details Sections --}}
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-2">
+        {{-- Section 5: Recent Quote Requests (2/3 width) --}}
+        <div class="lg:col-span-2">
+            <div class="flex justify-between items-center mb-3">
+                <h2 class="text-base font-bold text-zinc-900 dark:text-white">Recent Quote Requests</h2>
+                <a href="{{ route('user.quotes.index') }}" class="text-xs font-bold text-indigo-600 hover:text-indigo-500" wire:navigate>View All &rarr;</a>
+            </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-                <a href="{{ route('home') }}" class="group flex flex-col items-center p-6 bg-amber-50 dark:bg-amber-500/5 rounded-2xl border border-amber-100 dark:border-amber-500/10 hover:border-amber-300 dark:hover:border-amber-500/30 transition-colors">
-                    <div class="h-16 w-16 bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                        <svg class="size-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                    </div>
-                    <h3 class="font-bold text-lg text-zinc-900 dark:text-white mb-2">Browse Energy Products</h3>
-                    <p class="text-sm text-zinc-500 dark:text-zinc-400 text-center">Shop reliable solar kits, batteries, and accessories.</p>
-                </a>
-                
-                <a href="{{ route('home') }}" class="group flex flex-col items-center p-6 bg-blue-50 dark:bg-blue-500/5 rounded-2xl border border-blue-100 dark:border-blue-500/10 hover:border-blue-300 dark:hover:border-blue-500/30 transition-colors">
-                    <div class="h-16 w-16 bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                        <svg class="size-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    </div>
-                    <h3 class="font-bold text-lg text-zinc-900 dark:text-white mb-2">Find an Installer</h3>
-                    <p class="text-sm text-zinc-500 dark:text-zinc-400 text-center">Connect with verified local energy professionals.</p>
-                </a>
-                
-                <a href="{{ route('home') }}" class="group flex flex-col items-center p-6 bg-emerald-50 dark:bg-emerald-500/5 rounded-2xl border border-emerald-100 dark:border-emerald-500/10 hover:border-emerald-300 dark:hover:border-emerald-500/30 transition-colors">
-                    <div class="h-16 w-16 bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                        <svg class="size-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                    </div>
-                    <h3 class="font-bold text-lg text-zinc-900 dark:text-white mb-2">Request a Quote</h3>
-                    <p class="text-sm text-zinc-500 dark:text-zinc-400 text-center">Get custom pricing for your specific power needs.</p>
-                </a>
-            </div>
-        </div>
-    @else
-        {{-- Stats Grid --}}
-        <div class="grid gap-6 sm:grid-cols-3 mt-2">
-            <div class="flex items-center gap-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50">
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                </div>
-                <div>
-                    <h3 class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Total Orders</h3>
-                    <p class="text-2xl font-bold text-zinc-900 dark:text-white">{{ $ordersCount ?? 0 }}</p>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50">
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-green-100 text-green-600 dark:bg-green-500/20 dark:text-green-400">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-                </div>
-                <div>
-                    <h3 class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Saved Items</h3>
-                    <p class="text-2xl font-bold text-zinc-900 dark:text-white">{{ $savedItemsCount ?? 0 }}</p>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50">
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0-2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                </div>
-                <div>
-                    <h3 class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Total Spent</h3>
-                    <p class="text-2xl font-bold text-zinc-900 dark:text-white">₦{{ number_format($totalSpent ?? 0, 2) }}</p>
-                </div>
-            </div>
-        </div>
-
-        {{-- Recent Orders Grid --}}
-        <div class="mt-8 mb-4">
-            <h2 class="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Recent Orders</h2>
-            @if(count($recentOrders ?? []) > 0)
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    @foreach($recentOrders ?? [] as $order)
-                    <div class="bg-white dark:bg-zinc-900 rounded-xl p-5 border border-zinc-200 dark:border-zinc-800 shadow-sm flex flex-col justify-between">
+            @if(count($this->recentQuotes) > 0)
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    @foreach($this->recentQuotes as $quote)
+                    <div class="bg-white dark:bg-zinc-900 rounded-xl p-4 border border-zinc-200 dark:border-zinc-800 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
                         <div>
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="font-bold text-zinc-900 dark:text-white">Order #{{ $order->id }}</span>
-                                <span class="text-xs px-2.5 py-1 rounded-full @if($order->status == 'completed') bg-green-100 text-green-700 @elseif($order->status == 'pending') bg-yellow-100 text-yellow-700 @else bg-zinc-100 text-zinc-700 @endif font-semibold uppercase">
-                                    {{ $order->status }}
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-bold text-xs text-zinc-900 dark:text-white line-clamp-1 flex-1 pr-2">{{ $quote->title }}</h3>
+                                @php
+                                    $statusColors = [
+                                        'pending' => 'bg-yellow-100 text-yellow-800 dark:bg-yellow-500/20 dark:text-yellow-400',
+                                        'active' => 'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-400',
+                                        'closed' => 'bg-green-100 text-green-800 dark:bg-green-500/20 dark:text-green-400',
+                                        'cancelled' => 'bg-zinc-100 text-zinc-800 dark:bg-zinc-500/20 dark:text-zinc-400',
+                                        'expired' => 'bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-400',
+                                    ];
+                                    $colorClass = $statusColors[$quote->status] ?? 'bg-zinc-100 text-zinc-800';
+                                @endphp
+                                <span class="text-[10px] px-2 py-0.5 rounded-full {{ $colorClass }} font-semibold uppercase shrink-0">
+                                    {{ $quote->status }}
                                 </span>
                             </div>
-                            <div class="text-sm text-zinc-500 dark:text-zinc-400 mb-4">{{ $order->created_at->format('M d, Y H:i') }}</div>
+                            <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mb-3">{{ $quote->created_at->format('M d, Y') }} &bull; {{ $quote->location ?? 'Anywhere' }}</div>
                         </div>
-                        <div class="flex justify-between items-end border-t border-zinc-100 dark:border-zinc-800 pt-3">
-                            <span class="text-sm text-zinc-500">Total Amount</span>
-                            <span class="font-bold text-lg text-amber-600 dark:text-amber-400">₦{{ number_format($order->total_amount, 2) }}</span>
+                        <div class="flex justify-between items-center border-t border-zinc-100 dark:border-zinc-800 pt-2.5">
+                            <span class="text-[11px] text-zinc-500 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-800 px-2 py-0.5 rounded-md">
+                                {{ $quote->responses_count }} Response{{ $quote->responses_count !== 1 ? 's' : '' }}
+                            </span>
+                            <a href="{{ route('user.quotes.show', $quote) }}" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800" wire:navigate>View Details</a>
                         </div>
                     </div>
                     @endforeach
                 </div>
             @else
-                <div class="py-12 text-center bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
-                    <div class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-amber-50 text-amber-500 dark:bg-amber-500/10 mb-4">
-                        <svg class="size-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    </div>
-                    <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-2">Ready for your first order?</h3>
-                    <p class="text-zinc-500 dark:text-zinc-400 mb-6 max-w-md mx-auto">Explore the marketplace to find verified energy products and professionals for your next project.</p>
-                    <a href="{{ route('home') }}" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 font-semibold hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-colors">
-                        Browse Marketplace
-                    </a>
+                <div class="py-8 text-center text-zinc-500 bg-zinc-50 dark:bg-zinc-900/30 rounded-xl border border-zinc-200 dark:border-zinc-850 border-dashed">
+                    <h3 class="text-sm font-bold text-zinc-900 dark:text-white">No active quote requests yet.</h3>
+                    <p class="text-xs text-zinc-500 mt-1 mb-3">Get multiple bids for your next energy project.</p>
+                    <a href="{{ route('quote.request') }}" class="inline-flex items-center justify-center px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg shadow-sm" wire:navigate>Request a Quote</a>
                 </div>
             @endif
         </div>
-    @endif
+
+        {{-- Section 6: Recent Orders (1/3 width) --}}
+        <div class="lg:col-span-1">
+            <div class="flex justify-between items-center mb-3">
+                <h2 class="text-base font-bold text-zinc-900 dark:text-white">Recent Orders</h2>
+            </div>
+            
+            @if(count($this->recentOrders) > 0)
+                <div class="flex flex-col gap-3">
+                    @foreach($this->recentOrders as $order)
+                    <div class="bg-white dark:bg-zinc-900 rounded-xl p-3 border border-zinc-200 dark:border-zinc-800 shadow-sm flex justify-between items-center">
+                        <div>
+                            <div class="font-bold text-xs text-zinc-900 dark:text-white">Order #{{ $order->id }}</div>
+                            <div class="text-[10px] text-zinc-500 dark:text-zinc-400">{{ $order->created_at->format('M d, Y') }}</div>
+                        </div>
+                        <span class="text-[9px] px-2 py-0.5 rounded-full @if($order->status == 'completed') bg-green-50 text-green-700 @elseif($order->status == 'pending') bg-yellow-50 text-yellow-700 @else bg-zinc-50 text-zinc-700 @endif font-semibold uppercase">
+                            {{ $order->status }}
+                        </span>
+                    </div>
+                    @endforeach
+                </div>
+            @else
+                <div class="py-8 px-4 text-center text-zinc-500 bg-zinc-50 dark:bg-zinc-900/30 rounded-xl border border-zinc-200 dark:border-zinc-850 border-dashed">
+                    <p class="text-xs font-bold text-zinc-900 dark:text-white">No recent orders.</p>
+                    <p class="text-[11px] text-zinc-500 mt-1 mb-3">You haven't placed an order yet. Browse trusted energy products.</p>
+                    <a href="{{ route('products.index') }}" class="inline-flex items-center justify-center px-4 py-2 text-xs font-bold text-indigo-600 hover:text-indigo-500 border border-indigo-200 hover:border-indigo-300 rounded-lg bg-white dark:bg-zinc-900" wire:navigate>Browse Products</a>
+                </div>
+            @endif
+        </div>
+    </div>
 </div>

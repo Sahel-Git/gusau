@@ -26,6 +26,19 @@
             <div style="font-size: 0.7rem; color: #6b7280; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                 {{ data_get($product, 'store.name', 'Sahel Mart') }} • {{ data_get($product, 'category.name', 'Essentials') }}
             </div>
+            @if(data_get($product, 'store'))
+                <div style="display: flex; gap: 4px; align-items: center; margin-top: 4px; flex-wrap: wrap;">
+                    @php
+                        $tsState = app(\App\Services\BusinessTrustService::class)->getTrustState($product->store);
+                        $activeBadges = $tsState['active_badges'] ?? [];
+                    @endphp
+                    @foreach($activeBadges as $badgeInfo)
+                        <span style="font-size: 0.6rem; color: #0d9488; background: #ccfbf1; padding: 1px 4px; border-radius: 4px; font-weight: bold; border: 1px solid #99f6e4; display: inline-block;">
+                            {{ $badgeInfo['badge'] }}
+                        </span>
+                    @endforeach
+                </div>
+            @endif
             
             <div style="margin-top: 6px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
                 @if(data_get($product, 'stock', 0) > 0)

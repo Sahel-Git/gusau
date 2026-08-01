@@ -22,15 +22,57 @@ class Store extends Model
         'banner_path',
         'city',
         'state',
+        'lga',
+        'street_address',
+        'gps_coordinates',
+        'contact',
         'availability_status',
         'status',
         'is_verified',
         'verification_status',
+        'business_types',
+        'specializations',
+        'whatsapp_number',
+        'secondary_phone',
+        'email',
+        'preferred_contact_method',
+        'operating_hours',
+        'operating_flags',
+        'experience_years',
+        'about_business',
+        'mission',
+        'service_radius',
+        'service_coverage',
+        'social_presence',
+        'profile_completion',
+        'location_status',
+        'location_verification_method',
+        'location_proof_path',
+        'location_rejection_reason',
+        'cac_document_path',
+        'business_reg_status',
+        'supporting_business_document_path',
+        'business_reg_rejection_reason',
+        'admin_notes',
     ];
 
     protected $casts = [
         'is_verified' => 'boolean',
+        'business_types' => 'array',
+        'specializations' => 'array',
+        'operating_hours' => 'array',
+        'operating_flags' => 'array',
+        'service_coverage' => 'array',
+        'social_presence' => 'array',
     ];
+
+    protected static function booted()
+    {
+        static::saving(function (Store $store) {
+            $service = new \App\Services\BusinessProfileService();
+            $store->profile_completion = $service->calculateCompletion($store);
+        });
+    }
 
     // Strict constants for availability states
     public const AVAILABILITY_AVAILABLE_NOW = 'available_now';

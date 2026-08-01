@@ -40,11 +40,11 @@ new #[Layout('components.layouts.fullscreen')] class extends Component {
             ],
             'secondary' => [
                 [
-                    'key'   => 'vendor',
+                    'key'   => 'business',
                     'icon'  => 'building-storefront',
-                    'title' => 'Become a Vendor',
-                    'desc'  => 'List your products and services. Grow your energy business.',
-                    'route' => route('user.vendor.onboarding'),
+                    'title' => 'Open Business Workspace',
+                    'desc'  => 'Sell solar products, offer services, and grow your energy business.',
+                    'route' => route('business.onboarding'),
                     'color' => 'violet',
                     'button' => 'Get Started →',
                 ],

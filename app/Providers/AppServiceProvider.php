@@ -13,7 +13,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(\App\Contracts\WorkspaceResolverInterface::class, \App\Services\WorkspaceResolver::class);
+        $this->app->singleton(\App\Services\WorkspaceRegistry::class);
+        $this->app->singleton(\App\Services\NavigationRegistry::class);
+        $this->app->singleton(\App\Services\WorkspaceTransitionService::class);
     }
 
     /**
