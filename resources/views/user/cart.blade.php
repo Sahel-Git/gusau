@@ -21,7 +21,7 @@
             <svg style="width: 64px; height: 64px; margin: 0 auto; color: #9ca3af;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
             <h3 style="font-size: 1.5rem; font-weight: 700; color: #4b5563; margin-top: 1rem; margin-bottom: 0.5rem;">Your cart is empty</h3>
             <p style="color: #6b7280; margin-bottom: 2rem;">Browse products and add them to your cart</p>
-            <a href="{{ route('products.index') }}" style="background: #10b981; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600;">Start Shopping</a>
+            <a href="{{ route('products.index') }}" style="background: #10b981; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600;" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Start Shopping</a>
         </div>
     @else
         <div style="display: flex; flex-direction: column; gap: 2rem;">
@@ -68,7 +68,7 @@
                                         @csrf
                                         <input type="hidden" name="store_id" value="{{ $storeId }}">
                                         <input type="hidden" name="listing_id" value="{{ $listingId }}">
-                                        <button type="submit" style="background: #f3f4f6; border: none; width: 32px; height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #4b5563; font-weight: bold;">-</button>
+                                        <button type="submit" style="background: #f3f4f6; border: none; width: 32px; height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #4b5563; font-weight: bold;" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">-</button>
                                     </form>
                                     
                                     <span style="font-weight: 600; min-width: 24px; text-align: center;">{{ $item['quantity'] }}</span>
@@ -78,9 +78,9 @@
                                         <input type="hidden" name="store_id" value="{{ $storeId }}">
                                         <input type="hidden" name="listing_id" value="{{ $listingId }}">
                                         @if($item['quantity'] >= 10)
-                                            <button disabled type="button" style="background: #f3f4f6; border: none; width: 32px; height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #9ca3af; font-weight: bold; cursor: not-allowed; opacity: 0.5;">+</button>
+                                            <button disabled type="button" style="background: #f3f4f6; border: none; width: 32px; height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #9ca3af; font-weight: bold; cursor: not-allowed; opacity: 0.5;" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">+</button>
                                         @else
-                                            <button type="submit" style="background: #f3f4f6; border: none; width: 32px; height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #4b5563; font-weight: bold;">+</button>
+                                            <button type="submit" style="background: #f3f4f6; border: none; width: 32px; height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #4b5563; font-weight: bold;" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">+</button>
                                         @endif
                                     </form>
                                 </div>
@@ -92,7 +92,7 @@
                                         @csrf
                                         <input type="hidden" name="store_id" value="{{ $storeId }}">
                                         <input type="hidden" name="listing_id" value="{{ $listingId }}">
-                                        <button type="submit" style="background: none; border: none; color: #ef4444; font-size: 0.875rem; cursor: pointer; padding: 0; text-decoration: underline;">Remove</button>
+                                        <button type="submit" style="background: none; border: none; color: #ef4444; font-size: 0.875rem; cursor: pointer; padding: 0; text-decoration: underline;" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Remove</button>
                                     </form>
                                 </div>
                             </div>
@@ -109,9 +109,9 @@
                 </div>
                 
                 @guest
-                    <a href="{{ route('login') }}">
+                    <a href="{{ route('login') }}" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         <button type="button"
-                            style="width:100%; background:#f59e0b; color:white; padding:1rem; border:none; border-radius:8px; font-weight:700;">
+                            style="width:100%; background:#f59e0b; color:white; padding:1rem; border:none; border-radius:8px; font-weight:700;" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                             Login to Checkout
                         </button>
                     </a>
@@ -122,7 +122,7 @@
                         @csrf
                 
                         <button type="submit"
-                            style="width:100%; background:#10b981; color:white; padding:1rem; border:none; border-radius:8px; font-weight:700;">
+                            style="width:100%; background:#10b981; color:white; padding:1rem; border:none; border-radius:8px; font-weight:700;" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                             Pay Now
                         </button>
                     </form>

@@ -1,82 +1,157 @@
-<a href="{{ route('store.show', data_get($vendor, 'slug', 'mock-store')) }}" style="text-decoration: none; color: inherit; display: block; height: 100%;">
-<div style="width: 100%; height: 100%; background: white; border-radius: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; position: relative; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 10px 15px -3px rgba(0,0,0,0.1)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 1px 3px rgba(0,0,0,0.1)';">
-    @php
-        $status_active = data_get($vendor, 'status') === 'active' || data_get($vendor, 'is_open', true);
-    @endphp
+@php
+    $fullStore = $vendor;
+    if ($vendor instanceof \App\Models\Store && !array_key_exists('business_reg_status', $vendor->getAttributes())) {
+        // The store was queried with limited columns (e.g. from HomeController).
+        // To resolve the root cause of missing trust attributes and avoid N+1 queries, 
+        // we cache the full store model including CAC, location, and years active states.
+        $fullStore = \Illuminate\Support\Facades\Cache::remember("store_full_{$vendor->id}", 300, function() use ($vendor) {
+            return \App\Models\Store::find($vendor->id);
+        });
+    }
     
-    <div style="height: 100px; background: #d1d5db; display: flex; align-items: center; justify-content: center; position: relative;">
-        <!-- Safe banner render using the correct banner_url accessor from the Store model -->
-        <img src="{{ data_get($vendor, 'banner_url') ?? get_image_url(data_get($vendor, 'banner_path') ?? data_get($vendor, 'cover_path'), 'cover') }}" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.85;">
-        
-        <div style="position: absolute; top: 8px; right: 8px; display: flex; gap: 6px;">
-            @if(data_get($vendor, 'is_verified', false))
-                <span style="font-size: 0.625rem; font-weight: bold; padding: 2px 6px; border-radius: 4px; background: rgba(59, 130, 246, 0.9); color: white; z-index: 2; box-shadow: 0 1px 2px rgba(0,0,0,0.2); backdrop-filter: blur(4px);">
-                    Verified Seller
-                </span>
-            @endif
-            <span style="font-size: 0.625rem; font-weight: bold; padding: 2px 6px; border-radius: 4px; background: white; color: {{ $status_active ? '#059669' : '#ef4444' }}; z-index: 2; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">
-                {{ $status_active ? 'Active' : 'Closed' }}
-            </span>
-        </div>
-    </div>
+    $status_active = data_get($fullStore, 'status') === 'active' || data_get($fullStore, 'is_open', true);
+    $is_verified = data_get($fullStore, 'is_verified', false) || (method_exists($fullStore, 'isVerified') && $fullStore->isVerified());
+    $availability = data_get($fullStore, 'availability_status');
+    $experience = data_get($fullStore, 'experience_years');
     
-    <div style="padding: 0.75rem; position: relative; flex: 1; display: flex; flex-direction: column;">
-        <!-- Vendor Logo/Avatar -->
-        <div style="width: 48px; height: 48px; background: white; border-radius: 50%; position: absolute; top: -24px; left: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; border: 2px solid white; z-index: 3;">
-            <img src="{{ data_get($vendor, 'logo_url') ?? get_image_url(data_get($vendor, 'logo_path'), 'store') }}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
-        </div>
+    $city = data_get($fullStore, 'city');
+    $state = data_get($fullStore, 'state');
+    
+    // Resolve Category/Business Types
+    $types = data_get($fullStore, 'business_types');
+    $categoryName = 'Renewable Energy Partner';
+    if (is_array($types) && !empty($types)) {
+        $categoryName = implode(' & ', array_map('ucfirst', $types));
+    } elseif (is_string($types) && !empty($types)) {
+        $categoryName = ucfirst($types);
+    } elseif (data_get($fullStore, 'category.name')) {
+        $categoryName = data_get($fullStore, 'category.name');
+    }
+
+    // Resolve Specializations
+    $specs = data_get($fullStore, 'specializations');
+    $specialization = 'Solar Installation Specialist';
+    if (is_array($specs) && !empty($specs)) {
+        $specialization = implode(', ', array_map('ucfirst', $specs));
+    } elseif (is_string($specs) && !empty($specs)) {
+        $specialization = ucfirst($specs);
+    }
+@endphp
+
+<div class="group bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm hover:shadow-md hover:border-zinc-300 dark:hover:border-zinc-700 overflow-hidden flex flex-col h-full transition-all duration-300 relative">
+    
+    <!-- Energy Identity Accent Line -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-amber-500 via-sky-600 to-teal-500 shrink-0"></div>
+
+    <a href="{{ route('store.show', data_get($fullStore, 'slug', 'mock-store')) }}" class="flex flex-col flex-grow text-inherit decoration-transparent group-hover:decoration-transparent p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded-b-2xl transition-all duration-300">
         
-        <div style="margin-top: 24px; display: flex; flex-direction: column; flex: 1;">
-            <h4 style="margin: 0; font-size: 1rem; font-weight: 800; color: #1f2937; display: flex; align-items: center; gap: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                {{ data_get($vendor, 'name', 'Vendor Store') }}
-                @if(data_get($vendor, 'is_verified', false))
-                    <svg style="width: 16px; height: 16px; color: #3b82f6; flex-shrink: 0;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+        <!-- Header: Logo, Name & Category -->
+        <div class="flex items-start gap-4 mb-4">
+            <div class="relative w-20 h-20 rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 shrink-0 shadow-sm">
+                <img src="{{ data_get($fullStore, 'logo_url') ?? get_image_url(data_get($fullStore, 'logo_path'), 'store') }}" alt="{{ data_get($fullStore, 'name', 'Vendor') }}" loading="lazy" class="w-full h-full object-cover">
+                @if($is_verified)
+                    <div class="absolute -bottom-1 -right-1 w-5.5 h-5.5 bg-sky-500 rounded-full border-2 border-white dark:border-zinc-900 flex items-center justify-center shadow-sm" title="Verified Business">
+                        <svg class="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+                    </div>
                 @endif
-            </h4>
+            </div>
             
-            <p style="margin: 4px 0 0; font-size: 0.8rem; color: #6b7280; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.4;">
-                {{ data_get($vendor, 'bio', 'Trusted local vendor offering top-quality products and services.') }}
-            </p>
-            
-            <div style="display: flex; align-items: center; margin-top: 8px; gap: 8px; font-size: 0.75rem; flex-wrap: wrap;">
-                <div style="display: flex; align-items: center; gap: 4px; color: #4b5563;">
-                    <svg style="width: 14px; height: 14px; color: #9ca3af;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                    {{ data_get($vendor, 'city', 'Local Area') }}
-                </div>
+            <div class="min-w-0 flex-1">
+                <span class="text-[10px] font-black text-sky-600 dark:text-sky-400 uppercase tracking-widest block mb-0.5">
+                    {{ $categoryName }}
+                </span>
+                <h3 class="text-lg font-black text-zinc-900 dark:text-white leading-tight group-hover:text-sky-600 group-hover:underline dark:group-hover:text-sky-400 transition-colors">
+                    {{ data_get($fullStore, 'name', 'Energy Business') }}
+                </h3>
                 
-                @if($vendor instanceof \App\Models\Store)
-                    @php
-                        $tsState = app(\App\Services\BusinessTrustService::class)->getTrustState($vendor);
-                        $activeBadges = $tsState['active_badges'] ?? [];
-                    @endphp
+                <div class="flex items-center gap-2 mt-1.5">
+                    @if($status_active)
+                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-[10px] font-black uppercase tracking-widest border border-emerald-100 dark:border-emerald-800">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            @if($availability === 'available_now')
+                                Ready Now
+                            @elseif($availability === 'available_today')
+                                Ready Today
+                            @else
+                                Active
+                            @endif
+                        </span>
+                    @else
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 text-[10px] font-black uppercase tracking-widest border border-zinc-200 dark:border-zinc-700">
+                            Closed
+                        </span>
+                    @endif
+                </div>
+            </div>
+        </div>
+
+        <!-- Description / Bio -->
+        <p class="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-3 mb-4 leading-relaxed">
+            {{ data_get($fullStore, 'bio', 'Trusted renewable energy vendor serving Northern Nigeria with premium solar products, professional installation, and expert consultation.') }}
+        </p>
+
+        <!-- Technical Energy Details -->
+        <div class="border-t border-zinc-100 dark:border-zinc-800/60 py-3.5 space-y-2 text-xs text-zinc-600 dark:text-zinc-400">
+            @if($city)
+            <div class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                <span class="font-medium truncate">Operating out of {{ $city }}{{ $state ? ", {$state}" : '' }}</span>
+            </div>
+            @endif
+
+            <div class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <span class="font-medium truncate">{{ $specialization }}</span>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-teal-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"/></svg>
+                <span class="font-medium truncate">Residential & Commercial Energy Systems</span>
+            </div>
+        </div>
+
+        <!-- Trust Statistics Row -->
+        <div class="border-t border-zinc-100 dark:border-zinc-800/60 py-3.5 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+            <div class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <span class="font-bold text-zinc-700 dark:text-zinc-300">{{ number_format((float)data_get($fullStore, 'rating', 5.0), 1) }} Rating</span>
+            </div>
+            
+            @if($experience)
+            <div class="flex items-center gap-1">
+                <svg class="w-4 h-4 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                <span class="font-bold text-zinc-700 dark:text-zinc-300">{{ $experience }}+ Years Active</span>
+            </div>
+            @endif
+
+            <span class="text-[10px] font-black uppercase text-emerald-600 dark:text-emerald-400">Serving Northern Nigeria</span>
+        </div>
+
+        <!-- Trust Badges (Registered, Verified status) -->
+        <div class="mt-auto">
+            @if($fullStore instanceof \App\Models\Store)
+                @php
+                    $tsState = app(\App\Services\BusinessTrustService::class)->getTrustState($fullStore);
+                    $activeBadges = $tsState['active_badges'] ?? [];
+                @endphp
+                @if(!empty($activeBadges))
+                <div class="pt-4 border-t border-zinc-100 dark:border-zinc-800/60 flex flex-wrap gap-1.5">
                     @foreach($activeBadges as $badgeInfo)
-                        <span style="font-size: 0.6rem; color: #0d9488; background: #ccfbf1; padding: 1px 4px; border-radius: 4px; font-weight: bold; border: 1px solid #99f6e4; display: inline-block; margin-left: 4px;">
+                        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-zinc-50 dark:bg-zinc-800/50 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-700/60 shadow-sm" title="SahelEnergy Vetted Badge">
+                            <svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             {{ $badgeInfo['badge'] }}
                         </span>
                     @endforeach
-                @endif
-            </div>
-            
-            <div style="display: flex; align-items: center; margin-top: 12px; padding-top: 8px; border-top: 1px solid #f3f4f6; gap: 12px; font-size: 0.7rem; color: #4b5563; font-weight: 600;">
-                <span style="display: flex; align-items: center; gap: 4px; color: #1f2937;">
-                    <span style="color: #fbbf24; font-size: 0.85rem;">★</span>
-                    {{ data_get($vendor, 'rating', '4.9') }} Rating
-                </span>
-                <span style="color: #d1d5db;">|</span>
-                <span style="display: flex; align-items: center; gap: 4px; color: #059669;">
-                    🛍️ Products
-                </span>
-                <span style="display: flex; align-items: center; gap: 4px; color: #4f46e5;">
-                    🛠️ Services
-                </span>
-            </div>
-
-            <div style="margin-top: 12px;">
-                <div style="width: 100%; text-align: center; background: #f9fafb; color: #10b981; font-weight: 700; font-size: 0.85rem; padding: 8px 0; border-radius: 6px; border: 1px solid #ecfdf5; transition: background 0.2s;" onmouseover="this.style.background='#ecfdf5';" onmouseout="this.style.background='#f9fafb';">
-                    Visit Store
                 </div>
-            </div>
+                @endif
+            @endif
         </div>
+    </a>
+    
+    <!-- Action CTA -->
+    <div class="p-6 pt-0 mt-2 shrink-0">
+        <a href="{{ route('store.show', data_get($fullStore, 'slug', 'mock-store')) }}" class="w-full h-11 flex items-center justify-center bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm active:scale-[0.98] uppercase tracking-widest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+            Visit Business Profile
+        </a>
     </div>
 </div>
-</a>

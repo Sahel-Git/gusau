@@ -114,7 +114,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                             ];
                         @endphp
                         @foreach($types as $type => $data)
-                            <button wire:click="toggleCustomerType('{{ $type }}')" type="button" class="group flex items-start gap-4 p-4 rounded-2xl border-2 transition-all text-left {{ in_array($type, $customer_type) ? 'border-amber-500 bg-amber-50/50 dark:bg-amber-500/10 shadow-sm' : 'border-zinc-200 dark:border-zinc-800/60 bg-white/50 dark:bg-zinc-900/50 hover:border-amber-300 dark:hover:border-amber-700' }}">
+                            <button wire:click="toggleCustomerType('{{ $type }}')" type="button" class="group flex items-start gap-4 p-4 rounded-2xl border-2 transition-all text-left {{ in_array($type, $customer_type) ? 'border-amber-500 bg-amber-50/50 dark:bg-amber-500/10 shadow-sm' : 'border-zinc-200 dark:border-zinc-800/60 bg-white/50 dark:bg-zinc-900/50 hover:border-amber-300 dark:hover:border-amber-700' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                 <div class="flex-shrink-0 flex h-10 w-10 items-center justify-center rounded-full transition-colors {{ in_array($type, $customer_type) ? 'bg-amber-100 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400' : 'bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400 group-hover:bg-amber-50 group-hover:text-amber-500 dark:group-hover:bg-amber-500/10 dark:group-hover:text-amber-400' }}">
                                     <flux:icon name="{{ $data['icon'] }}" class="w-5 h-5" />
                                 </div>
@@ -144,7 +144,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                             ];
                         @endphp
                         @foreach($interests as $interest => $data)
-                            <button wire:click="togglePrimaryInterest('{{ $interest }}')" type="button" class="group flex items-start gap-4 p-4 rounded-2xl border-2 transition-all text-left {{ in_array($interest, $primary_interest) ? 'border-blue-500 bg-blue-50/50 dark:bg-blue-500/10 shadow-sm' : 'border-zinc-200 dark:border-zinc-800/60 bg-white/50 dark:bg-zinc-900/50 hover:border-blue-300 dark:hover:border-blue-700' }}">
+                            <button wire:click="togglePrimaryInterest('{{ $interest }}')" type="button" class="group flex items-start gap-4 p-4 rounded-2xl border-2 transition-all text-left {{ in_array($interest, $primary_interest) ? 'border-blue-500 bg-blue-50/50 dark:bg-blue-500/10 shadow-sm' : 'border-zinc-200 dark:border-zinc-800/60 bg-white/50 dark:bg-zinc-900/50 hover:border-blue-300 dark:hover:border-blue-700' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                 <div class="flex-shrink-0 flex h-10 w-10 items-center justify-center rounded-full transition-colors {{ in_array($interest, $primary_interest) ? 'bg-blue-100 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400' : 'bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400 group-hover:bg-blue-50 group-hover:text-blue-500 dark:group-hover:bg-blue-500/10 dark:group-hover:text-blue-400' }}">
                                     <flux:icon name="{{ $data['icon'] }}" class="w-5 h-5" />
                                 </div>
@@ -162,7 +162,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                 <flux:button wire:click="submit" variant="primary" class="w-full sm:w-auto min-w-[280px] h-14 text-lg font-bold shadow-lg" wire:loading.attr="disabled">
                     Start Exploring SahelEnergy
                 </flux:button>
-                <button wire:click="skip" type="button" class="text-sm text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200 font-medium transition-colors" wire:loading.attr="disabled">
+                <button wire:click="skip" type="button" class="text-sm text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:loading.attr="disabled">
                     Skip for now
                 </button>
             </div>

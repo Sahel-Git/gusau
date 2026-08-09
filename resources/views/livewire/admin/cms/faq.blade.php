@@ -290,10 +290,10 @@ new #[Layout('admin.layouts.app')] class extends Component {
     @endif
 
     <div class="flex gap-4 border-b border-zinc-200 dark:border-zinc-700 mb-2">
-        <button wire:click="setActiveTab('categories')" class="pb-2 px-1 text-sm font-bold border-b-2 transition-colors {{ $activeTab === 'categories' ? 'border-zinc-900 text-zinc-900 dark:border-white dark:text-white' : 'border-transparent text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300' }}">
+        <button wire:click="setActiveTab('categories')" class="pb-2 px-1 text-sm font-bold border-b-2 transition-colors {{ $activeTab === 'categories' ? 'border-zinc-900 text-zinc-900 dark:border-white dark:text-white' : 'border-transparent text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             Categories
         </button>
-        <button wire:click="setActiveTab('faqs')" class="pb-2 px-1 text-sm font-bold border-b-2 transition-colors {{ $activeTab === 'faqs' ? 'border-zinc-900 text-zinc-900 dark:border-white dark:text-white' : 'border-transparent text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300' }}">
+        <button wire:click="setActiveTab('faqs')" class="pb-2 px-1 text-sm font-bold border-b-2 transition-colors {{ $activeTab === 'faqs' ? 'border-zinc-900 text-zinc-900 dark:border-white dark:text-white' : 'border-transparent text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             FAQs
         </button>
     </div>
@@ -313,7 +313,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                     </div>
 
                     <div x-data="{ hausaOpen: false }" class="border border-zinc-200 dark:border-zinc-700 rounded-lg overflow-hidden">
-                        <button type="button" @click="hausaOpen = !hausaOpen" class="flex justify-between items-center w-full px-4 py-2 bg-zinc-50 dark:bg-zinc-800/50 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                        <button type="button" @click="hausaOpen = !hausaOpen" class="flex justify-between items-center w-full px-4 py-2 bg-zinc-50 dark:bg-zinc-800/50 text-sm font-medium text-zinc-700 dark:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                             <span>Hausa Name (Optional)</span>
                             <svg class="w-4 h-4 transform transition-transform" :class="{'rotate-180': hausaOpen}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
@@ -341,14 +341,14 @@ new #[Layout('admin.layouts.app')] class extends Component {
                     
                     <div class="flex gap-2">
                         @if($editingCategoryId)
-                            <button type="button" wire:click="cancelCategoryEdit" class="w-1/3 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-white px-4 py-2 font-bold shadow-sm hover:scale-[1.02] transition-transform">
+                            <button type="button" wire:click="cancelCategoryEdit" class="w-1/3 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-white px-4 py-2 font-bold shadow-sm hover:scale-[1.02] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                 Cancel
                             </button>
-                            <button type="submit" class="w-2/3 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-2 font-bold shadow-sm hover:scale-[1.02] transition-transform">
+                            <button type="submit" class="w-2/3 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-2 font-bold shadow-sm hover:scale-[1.02] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                 Update
                             </button>
                         @else
-                            <button type="submit" class="w-full rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-2 font-bold shadow-sm hover:scale-[1.02] transition-transform">
+                            <button type="submit" class="w-full rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-2 font-bold shadow-sm hover:scale-[1.02] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                 Create Category
                             </button>
                         @endif
@@ -359,10 +359,10 @@ new #[Layout('admin.layouts.app')] class extends Component {
             {{-- Categories List --}}
             <div class="lg:col-span-2 flex flex-col gap-4">
                 @if(count($categories) === 0)
-                    <div class="bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 rounded-2xl p-8 shadow-sm flex flex-col items-center justify-center text-center">
-                        <h3 class="text-lg font-bold text-indigo-900 dark:text-indigo-300 mb-2">Initialize Categories</h3>
-                        <p class="text-sm text-indigo-700 dark:text-indigo-400 mb-6 max-w-md">Your FAQ categories are empty. Initialize the required default categories to get started.</p>
-                        <button wire:click="initializeDefaultCategories" class="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 font-bold shadow-sm transition-colors flex items-center gap-2">
+                    <div class="bg-sky-50 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/20 rounded-2xl p-8 shadow-sm flex flex-col items-center justify-center text-center">
+                        <h3 class="text-lg font-bold text-sky-900 dark:text-sky-300 mb-2">Initialize Categories</h3>
+                        <p class="text-sm text-sky-700 dark:text-sky-400 mb-6 max-w-md">Your FAQ categories are empty. Initialize the required default categories to get started.</p>
+                        <button wire:click="initializeDefaultCategories" class="rounded-xl bg-sky-600 hover:bg-sky-700 text-white px-6 py-3 font-bold shadow-sm transition-colors flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                             Initialize Default FAQ Categories
                         </button>
                     </div>
@@ -450,7 +450,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                     </div>
                     
                     <div x-data="{ hausaOpen: false }" class="border border-zinc-200 dark:border-zinc-700 rounded-lg overflow-hidden">
-                        <button type="button" @click="hausaOpen = !hausaOpen" class="flex justify-between items-center w-full px-4 py-2 bg-zinc-50 dark:bg-zinc-800/50 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                        <button type="button" @click="hausaOpen = !hausaOpen" class="flex justify-between items-center w-full px-4 py-2 bg-zinc-50 dark:bg-zinc-800/50 text-sm font-medium text-zinc-700 dark:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                             <span>Hausa Translation (Optional)</span>
                             <svg class="w-4 h-4 transform transition-transform" :class="{'rotate-180': hausaOpen}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
@@ -486,14 +486,14 @@ new #[Layout('admin.layouts.app')] class extends Component {
                     
                     <div class="flex gap-2">
                         @if($editingFaqId)
-                            <button type="button" wire:click="cancelFaqEdit" class="w-1/3 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-white px-4 py-2 font-bold shadow-sm hover:scale-[1.02] transition-transform">
+                            <button type="button" wire:click="cancelFaqEdit" class="w-1/3 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-white px-4 py-2 font-bold shadow-sm hover:scale-[1.02] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                 Cancel
                             </button>
-                            <button type="submit" class="w-2/3 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-2 font-bold shadow-sm hover:scale-[1.02] transition-transform">
+                            <button type="submit" class="w-2/3 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-2 font-bold shadow-sm hover:scale-[1.02] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                 Update
                             </button>
                         @else
-                            <button type="submit" class="w-full rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-2 font-bold shadow-sm hover:scale-[1.02] transition-transform">
+                            <button type="submit" class="w-full rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-2 font-bold shadow-sm hover:scale-[1.02] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                 Create FAQ
                             </button>
                         @endif

@@ -80,10 +80,10 @@ new #[Layout('admin.layouts.app')] class extends Component {
         {{-- Filters & Search --}}
         <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex space-x-2 w-full sm:w-auto overflow-x-auto pb-2 sm:pb-0">
-                <button wire:click="$set('filter', 'all')" class="px-4 py-2 rounded-lg text-sm font-medium transition-colors {{ $filter === 'all' ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900' : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700' }}">All Users</button>
-                <button wire:click="$set('filter', 'buyers')" class="px-4 py-2 rounded-lg text-sm font-medium transition-colors {{ $filter === 'buyers' ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900' : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700' }}">Buyers</button>
-                <button wire:click="$set('filter', 'vendors')" class="px-4 py-2 rounded-lg text-sm font-medium transition-colors {{ $filter === 'vendors' ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900' : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700' }}">Vendors</button>
-                <button wire:click="$set('filter', 'providers')" class="px-4 py-2 rounded-lg text-sm font-medium transition-colors {{ $filter === 'providers' ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900' : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700' }}">Providers</button>
+                <button wire:click="$set('filter', 'all')" class="px-4 py-2 rounded-lg text-sm font-medium transition-colors {{ $filter === 'all' ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900' : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">All Users</button>
+                <button wire:click="$set('filter', 'buyers')" class="px-4 py-2 rounded-lg text-sm font-medium transition-colors {{ $filter === 'buyers' ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900' : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Buyers</button>
+                <button wire:click="$set('filter', 'vendors')" class="px-4 py-2 rounded-lg text-sm font-medium transition-colors {{ $filter === 'vendors' ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900' : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Vendors</button>
+                <button wire:click="$set('filter', 'providers')" class="px-4 py-2 rounded-lg text-sm font-medium transition-colors {{ $filter === 'providers' ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900' : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Providers</button>
             </div>
 
             <div class="w-full sm:w-64">
@@ -119,7 +119,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                 @if($user->isAdmin())
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-400">Admin</span>
                                 @elseif($user->role === 'vendor' && $user->vendor_type === 'service_provider')
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 dark:bg-purple-500/20 dark:text-purple-400">Provider</span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-400">Provider</span>
                                 @elseif($user->role === 'vendor')
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-500/20 dark:text-blue-400">Vendor</span>
                                 @else
@@ -143,7 +143,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                 {{ $user->created_at->format('M d, Y') }}
                             </td>
                             <td class="px-6 py-4 text-right space-x-2 flex justify-end">
-                                <a href="{{ route('admin.users.show', $user->id) }}" class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300 text-sm font-medium" wire:navigate>View</a>
+                                <a href="{{ route('admin.users.show', $user->id) }}" class="text-sky-600 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300 text-sm font-medium" wire:navigate>View</a>
                                 
                                 @if(!$user->isAdmin())
                                     <span class="text-zinc-300 dark:text-zinc-600">|</span>

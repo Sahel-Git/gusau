@@ -19,7 +19,7 @@
 
             <div>
                 <label for="customer_type" class="block text-sm font-semibold text-zinc-900 dark:text-zinc-200 mb-1">I am a...</label>
-                <select id="customer_type" name="customer_type" required class="w-full rounded-xl border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 focus:ring-indigo-500 focus:border-indigo-500">
+                <select id="customer_type" name="customer_type" required class="w-full rounded-xl border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 focus:ring-sky-500 focus:border-sky-500">
                     <option value="">Select one</option>
                     <option value="home" {{ old('customer_type') == 'home' ? 'selected' : '' }}>Homeowner</option>
                     <option value="business" {{ old('customer_type') == 'business' ? 'selected' : '' }}>Business Owner</option>
@@ -34,7 +34,7 @@
 
             <div>
                 <label for="location" class="block text-sm font-semibold text-zinc-900 dark:text-zinc-200 mb-1">Project Location</label>
-                <input type="text" id="location" name="location" value="{{ old('location') }}" required placeholder="e.g., Sokoto City" class="w-full rounded-xl border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 focus:ring-indigo-500 focus:border-indigo-500">
+                <input type="text" id="location" name="location" value="{{ old('location') }}" required placeholder="e.g., Sokoto City" class="w-full rounded-xl border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 focus:ring-sky-500 focus:border-sky-500">
                 @error('location')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                 @enderror
@@ -42,7 +42,7 @@
 
             <div>
                 <label for="need" class="block text-sm font-semibold text-zinc-900 dark:text-zinc-200 mb-1">What do you need?</label>
-                <input type="text" id="need" name="need" value="{{ old('need') }}" required placeholder="e.g., 5kW Solar Installation" class="w-full rounded-xl border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 focus:ring-indigo-500 focus:border-indigo-500">
+                <input type="text" id="need" name="need" value="{{ old('need') }}" required placeholder="e.g., 5kW Solar Installation" class="w-full rounded-xl border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 focus:ring-sky-500 focus:border-sky-500">
                 @error('need')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                 @enderror
@@ -50,7 +50,7 @@
 
             <div>
                 <label for="budget" class="block text-sm font-semibold text-zinc-900 dark:text-zinc-200 mb-1">Estimated Budget (Optional)</label>
-                <input type="text" id="budget" name="budget" value="{{ old('budget') }}" placeholder="e.g., ₦1,500,000" class="w-full rounded-xl border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 focus:ring-indigo-500 focus:border-indigo-500">
+                <input type="text" id="budget" name="budget" value="{{ old('budget') }}" placeholder="e.g., ₦1,500,000" class="w-full rounded-xl border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 focus:ring-sky-500 focus:border-sky-500">
                 @error('budget')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                 @enderror
@@ -58,14 +58,14 @@
 
             <div>
                 <label for="description" class="block text-sm font-semibold text-zinc-900 dark:text-zinc-200 mb-1">Project Description</label>
-                <textarea id="description" name="description" rows="4" required placeholder="Describe your project requirements in detail..." class="w-full rounded-xl border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 focus:ring-indigo-500 focus:border-indigo-500">{{ old('description') }}</textarea>
+                <textarea id="description" name="description" rows="4" required placeholder="Describe your project requirements in detail..." class="w-full rounded-xl border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 focus:ring-sky-500 focus:border-sky-500">{{ old('description') }}</textarea>
                 @error('description')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                 @enderror
             </div>
 
             <div class="pt-4">
-                <button type="submit" class="w-full rounded-full bg-indigo-600 px-6 py-3 text-base font-bold text-white shadow-sm transition-all hover:bg-indigo-500 hover:shadow-lg">
+                <button type="submit" class="w-full rounded-full bg-sky-600 px-6 py-3 text-base font-bold text-white shadow-sm transition-all hover:bg-sky-500 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     Submit Quote Request
                 </button>
             </div>

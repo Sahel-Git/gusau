@@ -112,7 +112,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                 <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                     <svg class="h-4 w-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </div>
-                <input wire:model.live.debounce.300ms="search" type="text" class="block w-full rounded-lg border-zinc-300 pl-10 focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white sm:text-sm" placeholder="Search vendors (name/email)...">
+                <input wire:model.live.debounce.300ms="search" type="text" class="block w-full rounded-lg border-zinc-300 pl-10 focus:border-sky-500 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white sm:text-sm" placeholder="Search vendors (name/email)...">
             </div>
         </div>
     </div>
@@ -129,14 +129,14 @@ new #[Layout('admin.layouts.app')] class extends Component {
     @endif
 
     <div class="flex gap-2">
-        <button wire:click="setFilter('all')" class="px-3 py-1.5 text-sm font-medium rounded-lg {{ $filter === 'all' ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900' : 'bg-white text-zinc-700 shadow-sm ring-1 ring-inset ring-zinc-300 hover:bg-zinc-50 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700 dark:hover:bg-zinc-700' }} transition-colors">All</button>
-        <button wire:click="setFilter('active')" class="px-3 py-1.5 text-sm font-medium rounded-lg {{ $filter === 'active' ? 'bg-emerald-600 text-white' : 'bg-white text-zinc-700 shadow-sm ring-1 ring-inset ring-zinc-300 hover:bg-zinc-50 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700 dark:hover:bg-zinc-700' }} transition-colors">Active Users</button>
-        <button wire:click="setFilter('suspended')" class="px-3 py-1.5 text-sm font-medium rounded-lg {{ $filter === 'suspended' ? 'bg-red-600 text-white' : 'bg-white text-zinc-700 shadow-sm ring-1 ring-inset ring-zinc-300 hover:bg-zinc-50 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700 dark:hover:bg-zinc-700' }} transition-colors">Suspended Users</button>
+        <button wire:click="setFilter('all')" class="px-3 py-1.5 text-sm font-medium rounded-lg {{ $filter === 'all' ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900' : 'bg-white text-zinc-700 shadow-sm ring-1 ring-inset ring-zinc-300 hover:bg-zinc-50 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700 dark:hover:bg-zinc-700' }} transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">All</button>
+        <button wire:click="setFilter('active')" class="px-3 py-1.5 text-sm font-medium rounded-lg {{ $filter === 'active' ? 'bg-emerald-600 text-white' : 'bg-white text-zinc-700 shadow-sm ring-1 ring-inset ring-zinc-300 hover:bg-zinc-50 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700 dark:hover:bg-zinc-700' }} transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Active Users</button>
+        <button wire:click="setFilter('suspended')" class="px-3 py-1.5 text-sm font-medium rounded-lg {{ $filter === 'suspended' ? 'bg-red-600 text-white' : 'bg-white text-zinc-700 shadow-sm ring-1 ring-inset ring-zinc-300 hover:bg-zinc-50 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700 dark:hover:bg-zinc-700' }} transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Suspended Users</button>
     </div>
 
     <div class="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 overflow-hidden relative">
         <div wire:loading wire:target="search, setFilter" class="absolute inset-0 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm z-10 flex items-center justify-center">
-            <div class="h-6 w-6 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+            <div class="h-6 w-6 border-2 border-sky-600 border-t-transparent rounded-full animate-spin"></div>
         </div>
 
         <div class="overflow-x-auto">
@@ -157,7 +157,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                             <td class="whitespace-nowrap py-4 pl-6 pr-3">
                                 <div class="flex items-center">
                                     <div class="h-10 w-10 flex-shrink-0">
-                                        <div class="h-10 w-10 rounded-full bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center text-indigo-700 dark:text-indigo-300 font-bold uppercase">
+                                        <div class="h-10 w-10 rounded-full bg-sky-100 dark:bg-sky-900 flex items-center justify-center text-sky-700 dark:text-sky-300 font-bold uppercase">
                                             {{ substr($vendor->name, 0, 1) }}
                                         </div>
                                     </div>
@@ -203,7 +203,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                         </a>
                                     @endif
                                     
-                                    <a wire:navigate href="{{ route('admin.vendors.show', $vendor->id) }}" class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300">Profile</a>
+                                    <a wire:navigate href="{{ route('admin.vendors.show', $vendor->id) }}" class="text-sky-600 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300">Profile</a>
                                     
                                     @if($vendor->status === 'active')
                                         <button wire:click="toggleStatus({{ $vendor->id }})" wire:confirm="Are you sure you want to suspend this user? This will instantly revoke their login capability." class="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300">Suspend</button>

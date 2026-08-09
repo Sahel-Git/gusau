@@ -132,7 +132,7 @@ new #[Layout('components.layouts.app')] class extends Component {
         
         @if($hasStore && $this->metrics)
         <div>
-            <select wire:model.live="range" class="bg-white dark:bg-zinc-800 text-sm font-medium text-zinc-700 dark:text-zinc-200 shadow-sm ring-1 ring-inset ring-zinc-300 dark:ring-zinc-700 rounded-lg px-3 py-1.5 focus:border-indigo-500 focus:ring-indigo-500 bg-transparent">
+            <select wire:model.live="range" class="bg-white dark:bg-zinc-800 text-sm font-medium text-zinc-700 dark:text-zinc-200 shadow-sm ring-1 ring-inset ring-zinc-300 dark:ring-zinc-700 rounded-lg px-3 py-1.5 focus:border-sky-500 focus:ring-sky-500 bg-transparent">
                 <option value="7days">Last 7 Days (Weekly)</option>
                 <option value="30days">Last 30 Days (Monthly)</option>
                 <option value="12months">Last 12 Months (Annual)</option>
@@ -144,7 +144,7 @@ new #[Layout('components.layouts.app')] class extends Component {
     @if(!$hasStore)
         {{-- Educational Empty State: No Store Profile Yet --}}
         <div class="rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-8 sm:p-12 text-center flex flex-col items-center shadow-sm max-w-2xl mx-auto mt-8">
-            <div class="h-20 w-20 rounded-full bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center mb-6 text-indigo-600 dark:text-indigo-400">
+            <div class="h-20 w-20 rounded-full bg-sky-50 dark:bg-sky-500/10 flex items-center justify-center mb-6 text-sky-600 dark:text-sky-400">
                 <svg class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                 </svg>
@@ -155,7 +155,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                 Create your Store Profile to begin collecting business insights. Once configured, you'll be able to monitor revenue trends, sales cycles, and top products.
             </p>
 
-            <a href="{{ route('business.store') }}" wire:navigate class="rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition-all">
+            <a href="{{ route('business.store') }}" wire:navigate class="rounded-lg bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-sky-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                 Configure Store Profile &rarr;
             </a>
         </div>
@@ -175,16 +175,16 @@ new #[Layout('components.layouts.app')] class extends Component {
                 <span class="text-[10px] text-zinc-400">All-time completed count</span>
             </div>
 
-            <div class="flex flex-col gap-2 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/10 p-6 shadow-sm border border-indigo-100 dark:border-indigo-900/30">
-                <h3 class="text-xs font-semibold text-indigo-600/80 dark:text-indigo-400/80 uppercase tracking-wider">Range Revenue</h3>
-                <p class="text-3xl font-extrabold text-indigo-700 dark:text-indigo-400 mt-1">₦{{ number_format($this->metrics->recentRevenue, 2) }}</p>
-                <span class="text-[10px] text-indigo-500/85">For selected range</span>
+            <div class="flex flex-col gap-2 rounded-2xl bg-sky-50/50 dark:bg-sky-950/10 p-6 shadow-sm border border-sky-100 dark:border-sky-900/30">
+                <h3 class="text-xs font-semibold text-sky-600/80 dark:text-sky-400/80 uppercase tracking-wider">Range Revenue</h3>
+                <p class="text-3xl font-extrabold text-sky-700 dark:text-sky-400 mt-1">₦{{ number_format($this->metrics->recentRevenue, 2) }}</p>
+                <span class="text-[10px] text-sky-500/85">For selected range</span>
             </div>
 
-            <div class="flex flex-col gap-2 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/10 p-6 shadow-sm border border-indigo-100 dark:border-indigo-900/30">
-                <h3 class="text-xs font-semibold text-indigo-600/80 dark:text-indigo-400/80 uppercase tracking-wider">Range Orders</h3>
-                <p class="text-3xl font-extrabold text-indigo-700 dark:text-indigo-400 mt-1">{{ $this->metrics->recentOrders }}</p>
-                <span class="text-[10px] text-indigo-500/85">Completed count in range</span>
+            <div class="flex flex-col gap-2 rounded-2xl bg-sky-50/50 dark:bg-sky-950/10 p-6 shadow-sm border border-sky-100 dark:border-sky-900/30">
+                <h3 class="text-xs font-semibold text-sky-600/80 dark:text-sky-400/80 uppercase tracking-wider">Range Orders</h3>
+                <p class="text-3xl font-extrabold text-sky-700 dark:text-sky-400 mt-1">{{ $this->metrics->recentOrders }}</p>
+                <span class="text-[10px] text-sky-500/85">Completed count in range</span>
             </div>
         </div>
 
@@ -214,7 +214,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                             @endphp
                             
                             <div class="flex-1 flex flex-col items-center gap-2 group">
-                                <div class="relative w-full rounded-t-lg bg-indigo-100 hover:bg-indigo-500 dark:bg-indigo-950 dark:hover:bg-indigo-500/80 transition-all cursor-pointer" style="height: {{ $heightPercentage }}%;">
+                                <div class="relative w-full rounded-t-lg bg-sky-100 hover:bg-sky-500 dark:bg-sky-950 dark:hover:bg-sky-500/80 transition-all cursor-pointer" style="height: {{ $heightPercentage }}%;">
                                     <div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 bg-zinc-900 text-white text-[10px] font-bold px-2 py-1.5 rounded-lg shadow-xl pointer-events-none transition-all whitespace-nowrap z-10 border border-zinc-700">
                                         ₦{{ number_format($saleAmount, 2) }}
                                     </div>

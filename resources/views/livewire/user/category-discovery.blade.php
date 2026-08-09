@@ -50,7 +50,7 @@ $selectCategory = function ($id) {
 ?>
 
 <div class="min-h-screen bg-zinc-50 dark:bg-zinc-950" x-data="{ selectedId: @entangle('selectedParentId') }">
-    @section('title', 'Discover Categories - Sahel DigiMart')
+    @section('title', 'Discover Categories - SahelEnergy')
 
     {{-- Mobile: Horizontal Scroll Bar --}}
     <div class="lg:hidden sticky top-[120px] z-30 bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 shadow-sm overflow-hidden">
@@ -59,7 +59,7 @@ $selectCategory = function ($id) {
                 <button 
                     wire:click="selectCategory({{ $parent->id }})"
                     @click="selectedId = {{ $parent->id }}; $el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })"
-                    class="flex-none snap-center px-4 py-2 rounded-full text-sm font-bold transition-all duration-200 {{ $selectedParentId == $parent->id ? 'bg-indigo-600 text-white shadow-md scale-105' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400' }}"
+                    class="flex-none snap-center px-4 py-2 rounded-full text-sm font-bold transition-all duration-200 {{ $selectedParentId == $parent->id ? 'bg-sky-600 text-white shadow-md scale-105' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                 >
                     {{ $parent->name }}
                 </button>
@@ -80,7 +80,7 @@ $selectCategory = function ($id) {
                         @foreach($this->categoriesData['featured'] as $featured)
                             <button 
                                 wire:click="selectCategory({{ $featured->id }})"
-                                class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl transition-all duration-200 group {{ $selectedParentId == $featured->id ? 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-bold' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800/50' }}"
+                                class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl transition-all duration-200 group {{ $selectedParentId == $featured->id ? 'bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 font-bold' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800/50' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                             >
                                 <div class="w-8 h-8 rounded-lg bg-white dark:bg-zinc-800 shadow-sm border border-zinc-100 dark:border-zinc-700 flex items-center justify-center group-hover:scale-110 transition-transform">
                                     @if($featured->icon)
@@ -103,7 +103,7 @@ $selectCategory = function ($id) {
                     @foreach($this->categoriesData['all'] as $parent)
                         <button 
                             wire:click="selectCategory({{ $parent->id }})"
-                            class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl transition-all duration-200 {{ $selectedParentId == $parent->id ? 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-bold' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800/50' }}"
+                            class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl transition-all duration-200 {{ $selectedParentId == $parent->id ? 'bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 font-bold' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800/50' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                         >
                             <span class="truncate">{{ $parent->name }}</span>
                             @if($selectedParentId == $parent->id)
@@ -122,7 +122,7 @@ $selectCategory = function ($id) {
                         @foreach($this->categoriesData['trending'] as $trend)
                             <button 
                                 wire:click="selectCategory({{ $trend->id }})"
-                                class="w-full flex items-center gap-3 px-4 py-2 text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                                class="w-full flex items-center gap-3 px-4 py-2 text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                             >
                                 <span>{{ $trend->name }}</span>
                             </button>
@@ -141,7 +141,7 @@ $selectCategory = function ($id) {
                         <h2 class="text-2xl lg:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">{{ $this->selectedParent->name }}</h2>
                         <p class="text-zinc-500 dark:text-zinc-400 mt-1">Discover {{ $this->selectedParent->children->count() }} sub-categories</p>
                     </div>
-                    <a href="{{ route('category.show', $this->selectedParent->slug) }}" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                    <a href="{{ route('category.show', $this->selectedParent->slug) }}" class="text-sm font-bold text-sky-600 dark:text-sky-400 hover:underline">
                         View All Listings &rarr;
                     </a>
                 </div>
@@ -150,10 +150,10 @@ $selectCategory = function ($id) {
                     @forelse($this->selectedParent->children as $child)
                         <a 
                             href="{{ route('category.show', $child->slug) }}" 
-                            class="group flex flex-col items-center text-center gap-3 animate-in fade-in slide-in-from-bottom-4 duration-500"
+                            class="group flex flex-col items-center text-center gap-3 animate-in fade-in slide-in-from-bottom-4 duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                             style="animation-delay: {{ $loop->index * 30 }}ms"
                         >
-                            <div class="relative w-full aspect-square rounded-[2rem] bg-white dark:bg-zinc-900 shadow-sm border border-zinc-100 dark:border-zinc-800 overflow-hidden group-hover:shadow-xl group-hover:-translate-y-2 group-hover:border-indigo-500/50 transition-all duration-300">
+                            <div class="relative w-full aspect-square rounded-[2rem] bg-white dark:bg-zinc-900 shadow-sm border border-zinc-100 dark:border-zinc-800 overflow-hidden group-hover:shadow-xl group-hover:-translate-y-2 group-hover:border-sky-500/50 transition-all duration-300">
                                 @if($child->image_path)
                                     <img src="{{ Storage::url($child->image_path) }}" alt="{{ $child->name }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                                 @else
@@ -167,9 +167,9 @@ $selectCategory = function ($id) {
                                 @endif
                                 
                                 {{-- Subtle overlay on hover --}}
-                                <div class="absolute inset-0 bg-indigo-600/0 group-hover:bg-indigo-600/5 transition-colors"></div>
+                                <div class="absolute inset-0 bg-sky-600/0 group-hover:bg-sky-600/5 transition-colors"></div>
                             </div>
-                            <span class="text-xs lg:text-sm font-bold text-zinc-700 dark:text-zinc-300 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1 px-1">
+                            <span class="text-xs lg:text-sm font-bold text-zinc-700 dark:text-zinc-300 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors line-clamp-1 px-1">
                                 {{ $child->name }}
                             </span>
                         </a>

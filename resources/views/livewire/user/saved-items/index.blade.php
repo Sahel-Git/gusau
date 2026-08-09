@@ -18,7 +18,7 @@ new #[Layout('user.layouts.workspace')] class extends Component {
         <h3 class="text-lg font-bold text-zinc-900 dark:text-white">No Saved Items</h3>
         <p class="text-sm text-zinc-500 mt-2 max-w-sm mx-auto">Click the heart icon on products or services to save them to this list.</p>
         <div class="mt-6">
-            <a href="{{ route('products.index') }}" class="rounded-full bg-indigo-600 px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-indigo-500" wire:navigate>
+            <a href="{{ route('products.index') }}" class="rounded-full bg-sky-600 px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-sky-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300" wire:navigate>
                 Explore Marketplace
             </a>
         </div>

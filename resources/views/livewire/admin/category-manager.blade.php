@@ -482,7 +482,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                     <label class="block text-sm font-medium mb-1">Category Name</label>
                     <input type="text" name="name" wire:model.live="name" placeholder="e.g. Appliance Repair" class="w-full rounded-lg border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 text-sm">
                     @if($namingWarning)
-                        <div class="mt-2 p-3 bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 rounded-xl text-[11px] text-indigo-700 dark:text-indigo-400 font-medium leading-relaxed">
+                        <div class="mt-2 p-3 bg-sky-50 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/20 rounded-xl text-[11px] text-sky-700 dark:text-sky-400 font-medium leading-relaxed">
                             {{ $namingWarning }}
                         </div>
                     @endif
@@ -557,7 +557,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                 </div>
 
                 <div x-data="{ seoOpen: false }" class="border border-zinc-200 dark:border-zinc-700 rounded-lg overflow-hidden">
-                    <button type="button" @click="seoOpen = !seoOpen" class="flex justify-between items-center w-full px-4 py-2 bg-zinc-50 dark:bg-zinc-800/50 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                    <button type="button" @click="seoOpen = !seoOpen" class="flex justify-between items-center w-full px-4 py-2 bg-zinc-50 dark:bg-zinc-800/50 text-sm font-medium text-zinc-700 dark:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         <span>SEO Settings</span>
                         <svg class="w-4 h-4 transform transition-transform" :class="{'rotate-180': seoOpen}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </button>
@@ -570,7 +570,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                         <div>
                             <div class="flex justify-between items-center mb-1">
                                 <label class="block text-sm font-medium">URL Slug</label>
-                                <button type="button" wire:click="regenerateSlug" class="text-[10px] font-bold uppercase text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors">Regenerate</button>
+                                <button type="button" wire:click="regenerateSlug" class="text-[10px] font-bold uppercase text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Regenerate</button>
                             </div>
                             <div class="relative">
                                 <span class="absolute left-3 top-2 text-zinc-400 text-[10px] uppercase font-bold tracking-tight">/categories/</span>
@@ -600,7 +600,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                     </div>
                 </div>
                 
-                <button type="submit" class="w-full rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-2 font-bold shadow-sm hover:scale-[1.02] transition-transform">
+                <button type="submit" class="w-full rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-2 font-bold shadow-sm hover:scale-[1.02] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     Create Category
                 </button>
             </form>
@@ -615,14 +615,14 @@ new #[Layout('admin.layouts.app')] class extends Component {
                     <span class="text-xs font-bold uppercase tracking-widest">{{ count($selectedCategories) }} Selected</span>
                     <div class="h-4 w-px bg-zinc-700 dark:bg-zinc-200"></div>
                     <div class="flex items-center gap-4">
-                        <button wire:click="bulkActivate" class="text-xs font-bold uppercase hover:text-emerald-400 transition-colors">Activate</button>
-                        <button wire:click="bulkDeactivate" class="text-xs font-bold uppercase hover:text-zinc-400 transition-colors">Deactivate</button>
-                        <button wire:click="bulkFeature" class="text-xs font-bold uppercase hover:text-amber-400 transition-colors">Feature</button>
+                        <button wire:click="bulkActivate" class="text-xs font-bold uppercase hover:text-emerald-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Activate</button>
+                        <button wire:click="bulkDeactivate" class="text-xs font-bold uppercase hover:text-zinc-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Deactivate</button>
+                        <button wire:click="bulkFeature" class="text-xs font-bold uppercase hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Feature</button>
                         @if($filterTrash)
-                            <button wire:click="bulkRestore" class="text-xs font-bold uppercase hover:text-blue-400 transition-colors">Restore</button>
+                            <button wire:click="bulkRestore" class="text-xs font-bold uppercase hover:text-blue-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Restore</button>
                         @endif
                     </div>
-                    <button @click="$wire.set('selectedCategories', [])" class="ml-auto text-zinc-400 hover:text-white dark:hover:text-zinc-900 transition-colors">
+                    <button @click="$wire.set('selectedCategories', [])" class="ml-auto text-zinc-400 hover:text-white dark:hover:text-zinc-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     </button>
                 </div>
@@ -711,7 +711,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                 @foreach($accordionGroups as $group)
                 @if($group['items']->count() > 0 || $group['title'] !== 'Other')
                 <div x-data="{ open: {{ $group['open'] }} }" class="border dark:border-zinc-800/50 bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden shadow-sm">
-                    <button @click="open = !open" class="w-full flex items-center justify-between p-5 bg-zinc-50 dark:bg-zinc-900/50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                    <button @click="open = !open" class="w-full flex items-center justify-between p-5 bg-zinc-50 dark:bg-zinc-900/50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         <div class="flex items-center gap-3">
                             <span class="text-xl">{{ $group['icon'] }}</span>
                             <div class="text-left">
@@ -869,7 +869,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                 </h3>
                                 <p class="text-sm text-zinc-500 mt-1">Update category details and marketplace settings.</p>
                             </div>
-                            <button wire:click="closeEditModal" class="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 transition-colors">
+                            <button wire:click="closeEditModal" class="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                                 </svg>
@@ -976,7 +976,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                 </div>
 
                                 <div x-data="{ seoExpanded: false }" class="border dark:border-zinc-800 rounded-2xl overflow-hidden">
-                                    <button type="button" @click="seoExpanded = !seoExpanded" class="flex justify-between items-center w-full px-5 py-4 bg-zinc-50 dark:bg-zinc-800/30 text-xs font-bold text-zinc-500">
+                                    <button type="button" @click="seoExpanded = !seoExpanded" class="flex justify-between items-center w-full px-5 py-4 bg-zinc-50 dark:bg-zinc-800/30 text-xs font-bold text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                         <span class="flex items-center gap-2">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                                             SEO SETTINGS
@@ -999,13 +999,13 @@ new #[Layout('admin.layouts.app')] class extends Component {
                             </div>
 
                             <div class="flex gap-4 pt-4">
-                                <button type="button" wire:click="closeEditModal" class="flex-1 px-6 py-3 border border-zinc-200 dark:border-zinc-700 rounded-xl text-sm font-bold hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
+                                <button type="button" wire:click="closeEditModal" class="flex-1 px-6 py-3 border border-zinc-200 dark:border-zinc-700 rounded-xl text-sm font-bold hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                     Discard Changes
                                 </button>
                                 <button type="submit" 
                                         wire:loading.attr="disabled"
                                         wire:target="update"
-                                        class="flex-1 px-6 py-3 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-xl text-sm font-bold shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                                        class="flex-1 px-6 py-3 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-xl text-sm font-bold shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                     <span wire:loading.remove wire:target="update">Update Category</span>
                                     <span wire:loading wire:target="update">Updating...</span>
                                 </button>

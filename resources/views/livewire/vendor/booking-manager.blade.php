@@ -74,7 +74,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                         </td>
                         <td class="px-8 py-6">
                             <p class="text-sm font-bold text-zinc-900 dark:text-white">{{ $booking->listing->title }}</p>
-                            <p class="text-xs text-indigo-600 dark:text-indigo-400 font-black">₦{{ number_format($booking->total_price, 0) }}</p>
+                            <p class="text-xs text-sky-600 dark:text-sky-400 font-black">₦{{ number_format($booking->total_price, 0) }}</p>
                         </td>
                         <td class="px-8 py-6">
                             <p class="text-sm font-bold text-zinc-900 dark:text-white">{{ $booking->booking_date->format('M d, Y') }}</p>
@@ -85,7 +85,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                                 $statusClasses = [
                                     'pending' => 'bg-amber-50 text-amber-700 border-amber-100 dark:bg-amber-950/30 dark:text-amber-400 dark:border-amber-900/50',
                                     'confirmed' => 'bg-blue-50 text-blue-700 border-blue-100 dark:bg-blue-950/30 dark:text-blue-400 dark:border-blue-900/50',
-                                    'in_progress' => 'bg-indigo-50 text-indigo-700 border-indigo-100 dark:bg-indigo-950/30 dark:text-indigo-400 dark:border-indigo-900/50',
+                                    'in_progress' => 'bg-sky-50 text-sky-700 border-sky-100 dark:bg-sky-950/30 dark:text-sky-400 dark:border-sky-900/50',
                                     'completed' => 'bg-emerald-50 text-emerald-700 border-emerald-100 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-900/50',
                                     'cancelled' => 'bg-red-50 text-red-700 border-red-100 dark:bg-red-950/30 dark:text-red-400 dark:border-red-900/50',
                                 ];
@@ -97,12 +97,12 @@ new #[Layout('components.layouts.app')] class extends Component {
                         <td class="px-8 py-6 text-right">
                             <div class="flex items-center justify-end gap-2">
                                 @if($booking->status === 'pending')
-                                    <button wire:click="updateStatus({{ $booking->id }}, 'confirmed')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-black hover:bg-indigo-700 transition-all active:scale-95">Confirm</button>
-                                    <button wire:click="updateStatus({{ $booking->id }}, 'cancelled')" class="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white text-xs font-black border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all active:scale-95">Decline</button>
+                                    <button wire:click="updateStatus({{ $booking->id }}, 'confirmed')" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-black hover:bg-sky-700 transition-all active:scale-[0.98]">Confirm</button>
+                                    <button wire:click="updateStatus({{ $booking->id }}, 'cancelled')" class="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white text-xs font-black border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all active:scale-[0.98]">Decline</button>
                                 @elseif($booking->status === 'confirmed')
-                                    <button wire:click="updateStatus({{ $booking->id }}, 'in_progress')" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-black hover:bg-blue-700 transition-all active:scale-95">Start Service</button>
+                                    <button wire:click="updateStatus({{ $booking->id }}, 'in_progress')" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-black hover:bg-blue-700 transition-all active:scale-[0.98]">Start Service</button>
                                 @elseif($booking->status === 'in_progress')
-                                    <button wire:click="updateStatus({{ $booking->id }}, 'completed')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black hover:bg-emerald-700 transition-all active:scale-95">Mark Completed</button>
+                                    <button wire:click="updateStatus({{ $booking->id }}, 'completed')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black hover:bg-emerald-700 transition-all active:scale-[0.98]">Mark Completed</button>
                                 @endif
                             </div>
                         </td>

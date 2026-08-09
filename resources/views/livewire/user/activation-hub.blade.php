@@ -113,7 +113,7 @@ new #[Layout('components.layouts.fullscreen')] class extends Component {
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-4 mb-12 sm:mb-16 lg:mb-4 max-w-6xl mx-auto w-full">
             @foreach($this->cards()['primary'] as $index => $card)
             <button wire:click="go('{{ $card['route'] }}')" wire:loading.attr="disabled" type="button" 
-                class="group flex flex-col text-left h-full bg-white/5 hover:bg-white/10 backdrop-blur-xl border border-white/10 hover:border-white/20 rounded-[2rem] lg:rounded-3xl p-6 lg:p-5 transition-all duration-300 shadow-2xl hover:shadow-[0_0_40px_rgba(255,255,255,0.05)] hover:-translate-y-1 animate-in fade-in slide-in-from-bottom-12" style="animation-delay: {{ $index * 150 }}ms; animation-fill-mode: both;">
+                class="group flex flex-col text-left h-full bg-white/5 hover:bg-white/10 backdrop-blur-xl border border-white/10 hover:border-white/20 rounded-[2rem] lg:rounded-3xl p-6 lg:p-5 transition-all duration-300 shadow-2xl hover:shadow-[0_0_40px_rgba(255,255,255,0.05)] hover:-translate-y-1 animate-in fade-in slide-in-from-bottom-12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" style="animation-delay: {{ $index * 150 }}ms; animation-fill-mode: both;" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                 
                 <div class="flex items-center justify-center w-12 h-12 lg:w-10 lg:h-10 rounded-2xl lg:rounded-[14px] mb-6 lg:mb-3 transition-colors duration-300 shadow-inner border border-white/5
                     @if($card['color'] == 'amber') bg-amber-500/20 text-amber-400 group-hover:bg-amber-400 group-hover:text-amber-950 group-hover:shadow-amber-400/50
@@ -148,7 +148,7 @@ new #[Layout('components.layouts.fullscreen')] class extends Component {
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-4">
                     @foreach($this->cards()['secondary'] as $card)
                     <button wire:click="go('{{ $card['route'] }}')" wire:loading.attr="disabled" type="button" 
-                        class="group flex flex-col sm:flex-row items-start sm:items-center text-left bg-white/5 hover:bg-white/10 backdrop-blur-xl border border-white/10 hover:border-white/20 rounded-2xl p-5 lg:p-4 transition-all duration-300 shadow-xl hover:-translate-y-1 gap-4 lg:gap-4">
+                        class="group flex flex-col sm:flex-row items-start sm:items-center text-left bg-white/5 hover:bg-white/10 backdrop-blur-xl border border-white/10 hover:border-white/20 rounded-2xl p-5 lg:p-4 transition-all duration-300 shadow-xl hover:-translate-y-1 gap-4 lg:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         
                         <div class="flex-shrink-0 flex items-center justify-center w-12 h-12 lg:w-9 lg:h-9 rounded-xl lg:rounded-lg transition-colors duration-300 border border-white/5
                             @if($card['color'] == 'violet') bg-violet-500/20 text-violet-400 group-hover:bg-violet-400 group-hover:text-violet-950

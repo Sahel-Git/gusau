@@ -120,9 +120,9 @@ new #[Layout('components.layouts.app')] class extends Component {
 
     {{-- Business Identity Header --}}
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800/50 p-6 shadow-sm relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-r from-indigo-500/10 to-transparent pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-sky-500/10 to-transparent pointer-events-none"></div>
         <div class="relative z-10 flex items-center gap-4">
-            <div class="h-16 w-16 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-2xl font-bold shadow-indigo-500/30 shadow-lg">
+            <div class="h-16 w-16 rounded-xl bg-sky-600 text-white flex items-center justify-center text-2xl font-bold shadow-sky-500/30 shadow-lg">
                 {{ substr(Auth::user()->name, 0, 1) }}
             </div>
             <div>
@@ -147,7 +147,7 @@ new #[Layout('components.layouts.app')] class extends Component {
         </div>
         @if(!$state->hasStore)
             <a href="{{ route('business.store') }}" wire:navigate
-               class="relative z-10 flex-shrink-0 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition-all">
+               class="relative z-10 flex-shrink-0 rounded-lg bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-sky-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                 Create Store &rarr;
             </a>
         @endif
@@ -160,11 +160,11 @@ new #[Layout('components.layouts.app')] class extends Component {
             <h2 class="text-lg font-bold text-zinc-900 dark:text-white mb-6">Get Started — Business Setup</h2>
             <ol class="relative border-l border-zinc-200 dark:border-zinc-700 space-y-8 ml-3">
                 <li class="ml-6">
-                    <span class="absolute flex items-center justify-center w-8 h-8 rounded-full -left-4 ring-4 ring-white dark:ring-zinc-900 bg-indigo-600 text-white font-bold text-sm">1</span>
+                    <span class="absolute flex items-center justify-center w-8 h-8 rounded-full -left-4 ring-4 ring-white dark:ring-zinc-900 bg-sky-600 text-white font-bold text-sm">1</span>
                     <div class="pl-3">
                         <h3 class="font-semibold text-zinc-900 dark:text-white">Create your Store Profile</h3>
                         <p class="text-sm text-zinc-500 mt-1">Add your store name, bio, logo and contact information. This is how customers will find you.</p>
-                        <a href="{{ route('business.store') }}" wire:navigate class="inline-flex items-center gap-1 mt-3 text-sm font-semibold text-indigo-600 hover:text-indigo-500 transition-colors">
+                        <a href="{{ route('business.store') }}" wire:navigate class="inline-flex items-center gap-1 mt-3 text-sm font-semibold text-sky-600 hover:text-sky-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                             Set Up Store <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                         </a>
                     </div>
@@ -194,9 +194,9 @@ new #[Layout('components.layouts.app')] class extends Component {
         </div>
 
         <div class="flex flex-col gap-4">
-            <div class="rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 p-6">
-                <h3 class="text-sm font-bold text-indigo-900 dark:text-indigo-300 mb-2">Business on SahelEnergy</h3>
-                <p class="text-sm text-indigo-700 dark:text-indigo-400">Your Business Workspace is ready. Once your Store is set up and verified, you will unlock the full suite of commerce and analytics tools.</p>
+            <div class="rounded-2xl bg-sky-50 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/20 p-6">
+                <h3 class="text-sm font-bold text-sky-900 dark:text-sky-300 mb-2">Business on SahelEnergy</h3>
+                <p class="text-sm text-sky-700 dark:text-sky-400">Your Business Workspace is ready. Once your Store is set up and verified, you will unlock the full suite of commerce and analytics tools.</p>
             </div>
         </div>
     </div>
@@ -216,11 +216,11 @@ new #[Layout('components.layouts.app')] class extends Component {
             <x-slot name="icon"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></x-slot>
         </x-business.stat>
 
-        <x-business.stat title="Open Quotes" value="{{ $metrics['openQuotes'] }}" iconColor="purple" subtitle="Available opportunities">
+        <x-business.stat title="Open Quotes" value="{{ $metrics['openQuotes'] }}" iconColor="sky" subtitle="Available opportunities">
             <x-slot name="icon"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></x-slot>
         </x-business.stat>
 
-        <x-business.stat title="Won Projects" value="{{ $metrics['wonProjects'] }}" iconColor="indigo" subtitle="Accepted by customers">
+        <x-business.stat title="Won Projects" value="{{ $metrics['wonProjects'] }}" iconColor="sky" subtitle="Accepted by customers">
             <x-slot name="icon"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></x-slot>
         </x-business.stat>
 
@@ -234,7 +234,7 @@ new #[Layout('components.layouts.app')] class extends Component {
         <div class="lg:col-span-2 rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 overflow-hidden">
             <div class="border-b border-zinc-200 px-6 py-5 dark:border-zinc-800 flex justify-between items-center bg-zinc-50 dark:bg-zinc-900/50">
                 <h2 class="text-lg font-bold text-zinc-900 dark:text-white">Recent Sales</h2>
-                <a href="{{ route('business.orders.index') }}" wire:navigate class="text-sm font-semibold text-indigo-600 hover:text-indigo-500 transition-colors">View all &rarr;</a>
+                <a href="{{ route('business.orders.index') }}" wire:navigate class="text-sm font-semibold text-sky-600 hover:text-sky-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">View all &rarr;</a>
             </div>
             @if($metrics['recentSales']->isEmpty())
                 <div class="p-12 flex flex-col items-center justify-center text-center">
@@ -289,7 +289,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                 </div>
                 <div class="flex justify-between items-center pb-4 border-b border-zinc-100 dark:border-zinc-800">
                     <span class="text-sm text-zinc-600 dark:text-zinc-400">Accepted Quotes</span>
-                    <span class="font-bold text-indigo-600 dark:text-indigo-400">{{ $metrics['wonProjects'] }}</span>
+                    <span class="font-bold text-sky-600 dark:text-sky-400">{{ $metrics['wonProjects'] }}</span>
                 </div>
                 <div class="flex justify-between items-center">
                     <span class="text-sm text-zinc-600 dark:text-zinc-400">Expiring Soon</span>
@@ -297,7 +297,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                 </div>
             </div>
             <div class="p-6 pt-0 mt-auto">
-                <a wire:navigate href="{{ route('business.quotes.index') }}" class="w-full flex items-center justify-center gap-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-4 py-2.5 text-sm font-semibold text-white dark:text-zinc-900 shadow-sm hover:bg-zinc-800 dark:hover:bg-white transition-all">
+                <a wire:navigate href="{{ route('business.quotes.index') }}" class="w-full flex items-center justify-center gap-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-4 py-2.5 text-sm font-semibold text-white dark:text-zinc-900 shadow-sm hover:bg-zinc-800 dark:hover:bg-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     View Quotes &rarr;
                 </a>
             </div>

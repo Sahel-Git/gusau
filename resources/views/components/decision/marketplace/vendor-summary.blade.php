@@ -2,7 +2,7 @@
 
 <div class="bg-white dark:bg-zinc-900 rounded-3xl p-6 border border-zinc-200 dark:border-zinc-800 shadow-sm">
     <div class="flex items-center gap-4 mb-6">
-        <div class="w-16 h-16 shrink-0 rounded-2xl overflow-hidden bg-indigo-50 dark:bg-indigo-900/30 border border-indigo-100 dark:border-indigo-800 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-black text-2xl">
+        <div class="w-16 h-16 shrink-0 rounded-2xl overflow-hidden bg-sky-50 dark:bg-sky-900/30 border border-sky-100 dark:border-sky-800 flex items-center justify-center text-sky-600 dark:text-sky-400 font-black text-2xl">
             @if($store->logo_path)
                 <img src="{{ Storage::url($store->logo_path) }}" alt="{{ $store->name }}" class="w-full h-full object-cover">
             @else

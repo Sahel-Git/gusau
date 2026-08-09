@@ -297,7 +297,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                     @endif
                     {{-- Trust badge from BusinessTrustService only --}}
                     @if($trustState['current_level'] >= 4)
-                        <span class="inline-flex items-center rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-medium text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-400">✓ Location Verified</span>
+                        <span class="inline-flex items-center rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-medium text-sky-800 dark:bg-sky-500/20 dark:text-sky-400">✓ Location Verified</span>
                     @elseif($trustState['current_level'] >= 3)
                         <span class="inline-flex items-center rounded-full bg-violet-100 px-2.5 py-0.5 text-xs font-medium text-violet-800 dark:bg-violet-500/20 dark:text-violet-400">✓ Registered Business</span>
                     @elseif($trustState['current_level'] >= 2)
@@ -317,7 +317,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                 Public Page
                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
-            <a wire:navigate href="{{ route('admin.stores.index') }}" class="rounded-lg bg-zinc-100 dark:bg-zinc-800 px-4 py-2 text-sm font-semibold text-zinc-900 dark:text-zinc-200 shadow-sm hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all">
+            <a wire:navigate href="{{ route('admin.stores.index') }}" class="rounded-lg bg-zinc-100 dark:bg-zinc-800 px-4 py-2 text-sm font-semibold text-zinc-900 dark:text-zinc-200 shadow-sm hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                 &larr; Back
             </a>
         </div>
@@ -335,7 +335,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div class="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 p-5 text-center">
             <p class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1">Trust Level</p>
-            <p class="text-2xl font-bold text-indigo-700 dark:text-indigo-400">{{ $trustState['current_level'] }} / 4</p>
+            <p class="text-2xl font-bold text-sky-700 dark:text-sky-400">{{ $trustState['current_level'] }} / 4</p>
         </div>
         <div class="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 p-5 text-center">
             <p class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1">Trust Score</p>
@@ -363,8 +363,8 @@ new #[Layout('admin.layouts.app')] class extends Component {
             ] as $tab)
                 <button
                     wire:click="$set('activeTab', '{{ $tab['key'] }}')"
-                    class="flex items-center gap-2 whitespace-nowrap pb-3 pt-1 px-3 text-sm font-medium border-b-2 transition-colors {{ $activeTab === $tab['key'] ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-400' : 'border-transparent text-zinc-500 hover:text-zinc-700 hover:border-zinc-300 dark:text-zinc-400 dark:hover:text-zinc-200' }}"
-                >
+                    class="flex items-center gap-2 whitespace-nowrap pb-3 pt-1 px-3 text-sm font-medium border-b-2 transition-colors {{ $activeTab === $tab['key'] ? 'border-sky-600 text-sky-600 dark:text-sky-400 dark:border-sky-400' : 'border-transparent text-zinc-500 hover:text-zinc-700 hover:border-zinc-300 dark:text-zinc-400 dark:hover:text-zinc-200' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                 class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $tab['icon'] }}"/></svg>
                     {{ $tab['label'] }}
                 </button>
@@ -383,7 +383,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
             <div class="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 p-6">
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-lg font-bold text-zinc-900 dark:text-white">Store Information</h2>
-                    <button wire:click="toggleEdit" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 transition-colors">
+                    <button wire:click="toggleEdit" class="text-sm font-semibold text-sky-600 dark:text-sky-400 hover:text-sky-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         {{ $isEditing ? 'Cancel' : 'Edit' }}
                     </button>
                 </div>
@@ -392,15 +392,15 @@ new #[Layout('admin.layouts.app')] class extends Component {
                     <form wire:submit="saveStore" class="space-y-4">
                         <div>
                             <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Store Name</label>
-                            <input type="text" wire:model="editName" class="mt-1 block w-full rounded-md border-zinc-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white sm:text-sm">
+                            <input type="text" wire:model="editName" class="mt-1 block w-full rounded-md border-zinc-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white sm:text-sm">
                             @error('editName') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Bio / Description</label>
-                            <textarea wire:model="editBio" rows="3" class="mt-1 block w-full rounded-md border-zinc-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white sm:text-sm"></textarea>
+                            <textarea wire:model="editBio" rows="3" class="mt-1 block w-full rounded-md border-zinc-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white sm:text-sm"></textarea>
                             @error('editBio') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
                         </div>
-                        <button type="submit" class="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-indigo-500 transition-all">Save Changes</button>
+                        <button type="submit" class="w-full rounded-lg bg-sky-600 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-sky-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Save Changes</button>
                     </form>
                 @else
                     <div class="space-y-4">
@@ -433,18 +433,18 @@ new #[Layout('admin.layouts.app')] class extends Component {
                 {{-- Status actions --}}
                 <div class="mt-6 pt-6 border-t border-zinc-100 dark:border-zinc-800/50 flex flex-col gap-3">
                     @if($store->status === 'pending')
-                        <button wire:click="approveStore" wire:confirm="Approve this store? Its listings will become public." class="w-full flex justify-center items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-emerald-500 transition-all">
+                        <button wire:click="approveStore" wire:confirm="Approve this store? Its listings will become public." class="w-full flex justify-center items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-emerald-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             Approve Store
                         </button>
                     @endif
                     @if($store->status === 'active')
-                        <button wire:click="suspendStore" wire:confirm="Suspend this store? All listings will be hidden immediately." class="w-full flex justify-center items-center gap-2 rounded-lg bg-white dark:bg-zinc-800 border border-red-200 dark:border-red-500/30 px-4 py-2 text-sm font-bold text-red-600 dark:text-red-400 shadow-sm hover:bg-red-50 dark:hover:bg-red-500/10 transition-all">
+                        <button wire:click="suspendStore" wire:confirm="Suspend this store? All listings will be hidden immediately." class="w-full flex justify-center items-center gap-2 rounded-lg bg-white dark:bg-zinc-800 border border-red-200 dark:border-red-500/30 px-4 py-2 text-sm font-bold text-red-600 dark:text-red-400 shadow-sm hover:bg-red-50 dark:hover:bg-red-500/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                             Suspend Store
                         </button>
                     @endif
                     @if($store->status === 'suspended')
-                        <button wire:click="reinstateStore" wire:confirm="Reinstate this store?" class="w-full flex justify-center items-center gap-2 rounded-lg bg-zinc-900 dark:bg-white px-4 py-2 text-sm font-bold text-white dark:text-zinc-900 shadow-sm hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-all">
+                        <button wire:click="reinstateStore" wire:confirm="Reinstate this store?" class="w-full flex justify-center items-center gap-2 rounded-lg bg-zinc-900 dark:bg-white px-4 py-2 text-sm font-bold text-white dark:text-zinc-900 shadow-sm hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                             Reinstate Store
                         </button>
                     @endif
@@ -478,7 +478,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                         <span class="text-zinc-500">Business Types</span>
                         <div class="flex flex-wrap gap-1 mt-1">
                             @foreach($store->business_types as $type)
-                                <span class="inline-flex rounded-full bg-indigo-50 dark:bg-indigo-500/10 px-2 py-0.5 text-xs font-medium text-indigo-700 dark:text-indigo-400">{{ ucfirst(str_replace('_', ' ', $type)) }}</span>
+                                <span class="inline-flex rounded-full bg-sky-50 dark:bg-sky-500/10 px-2 py-0.5 text-xs font-medium text-sky-700 dark:text-sky-400">{{ ucfirst(str_replace('_', ' ', $type)) }}</span>
                             @endforeach
                         </div>
                     </div>
@@ -494,10 +494,10 @@ new #[Layout('admin.layouts.app')] class extends Component {
             <div class="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 p-6">
                 <div class="flex items-center justify-between mb-3">
                     <h2 class="text-lg font-bold text-zinc-900 dark:text-white">Trust Progress</h2>
-                    <span class="text-2xl font-black text-indigo-600 dark:text-indigo-400">{{ $trustState['percentage'] }}%</span>
+                    <span class="text-2xl font-black text-sky-600 dark:text-sky-400">{{ $trustState['percentage'] }}%</span>
                 </div>
                 <div class="w-full bg-zinc-200 dark:bg-zinc-800 rounded-full h-3 overflow-hidden mb-6">
-                    <div class="h-3 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-700" style="width: {{ $trustState['percentage'] }}%"></div>
+                    <div class="h-3 rounded-full bg-gradient-to-r from-sky-500 to-violet-500 transition-all duration-700" style="width: {{ $trustState['percentage'] }}%"></div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -517,7 +517,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                 @elseif($level['status'] === 'rejected')
                                     <span class="text-[10px] font-bold text-red-600 dark:text-red-400">✕ Rejected</span>
                                 @elseif($level['status'] === 'ready')
-                                    <span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400">→ Ready</span>
+                                    <span class="text-[10px] font-bold text-sky-600 dark:text-sky-400">→ Ready</span>
                                 @else
                                     <span class="text-[10px] font-bold text-zinc-400">🔒 Locked</span>
                                 @endif
@@ -608,9 +608,9 @@ new #[Layout('admin.layouts.app')] class extends Component {
                 </div>
 
                 @if($trustState['next_step'])
-                    <div class="mt-4 p-3 bg-indigo-50 dark:bg-indigo-500/10 rounded-xl border border-indigo-100 dark:border-indigo-500/20">
-                        <p class="text-xs font-bold text-indigo-700 dark:text-indigo-400">Next Step (for vendor)</p>
-                        <p class="text-xs text-indigo-600 dark:text-indigo-300 mt-1">{{ $trustState['next_step']['action'] }}</p>
+                    <div class="mt-4 p-3 bg-sky-50 dark:bg-sky-500/10 rounded-xl border border-sky-100 dark:border-sky-500/20">
+                        <p class="text-xs font-bold text-sky-700 dark:text-sky-400">Next Step (for vendor)</p>
+                        <p class="text-xs text-sky-600 dark:text-sky-300 mt-1">{{ $trustState['next_step']['action'] }}</p>
                     </div>
                 @endif
             </div>
@@ -641,8 +641,8 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                 <p class="text-sm font-bold text-emerald-800 dark:text-emerald-400">Confirm: Approve Business Registration</p>
                                 <p class="text-xs text-emerald-700 dark:text-emerald-300">This will mark the registration as verified and upgrade the trust level via BusinessTrustService.</p>
                                 <div class="flex gap-3">
-                                    <button wire:click="approveRegistration" class="flex-1 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-500 transition-all">Yes, Approve</button>
-                                    <button wire:click="cancelConfirmation" class="flex-1 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 transition-all">Cancel</button>
+                                    <button wire:click="approveRegistration" class="flex-1 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Yes, Approve</button>
+                                    <button wire:click="cancelConfirmation" class="flex-1 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Cancel</button>
                                 </div>
                             </div>
                         @elseif($confirmingAction === 'reject_registration')
@@ -651,8 +651,8 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                 <textarea wire:model="rejectionReason" rows="3" placeholder="State the reason for rejection (required, minimum 10 characters)..." class="block w-full rounded-md border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-sm focus:border-red-500 focus:ring-red-500"></textarea>
                                 @error('rejectionReason') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
                                 <div class="flex gap-3">
-                                    <button wire:click="rejectRegistration" class="flex-1 rounded-lg bg-red-600 px-4 py-2 text-sm font-bold text-white hover:bg-red-500 transition-all">Confirm Rejection</button>
-                                    <button wire:click="cancelConfirmation" class="flex-1 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 transition-all">Cancel</button>
+                                    <button wire:click="rejectRegistration" class="flex-1 rounded-lg bg-red-600 px-4 py-2 text-sm font-bold text-white hover:bg-red-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Confirm Rejection</button>
+                                    <button wire:click="cancelConfirmation" class="flex-1 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Cancel</button>
                                 </div>
                             </div>
                         @elseif($confirmingAction === 'info_registration')
@@ -661,15 +661,15 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                 <textarea wire:model="moreInfoMessage" rows="3" placeholder="Describe what additional information or documents are needed..." class="block w-full rounded-md border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-sm focus:border-orange-500 focus:ring-orange-500"></textarea>
                                 @error('moreInfoMessage') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
                                 <div class="flex gap-3">
-                                    <button wire:click="requestMoreInfoRegistration" class="flex-1 rounded-lg bg-orange-600 px-4 py-2 text-sm font-bold text-white hover:bg-orange-500 transition-all">Send Request</button>
-                                    <button wire:click="cancelConfirmation" class="flex-1 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 transition-all">Cancel</button>
+                                    <button wire:click="requestMoreInfoRegistration" class="flex-1 rounded-lg bg-orange-600 px-4 py-2 text-sm font-bold text-white hover:bg-orange-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Send Request</button>
+                                    <button wire:click="cancelConfirmation" class="flex-1 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Cancel</button>
                                 </div>
                             </div>
                         @else
                             <div class="flex flex-wrap gap-3">
-                                <button wire:click="confirmAction('approve_registration')" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-500 transition-all">Approve Registration</button>
-                                <button wire:click="confirmAction('reject_registration')" class="rounded-lg bg-red-600 px-4 py-2 text-sm font-bold text-white hover:bg-red-500 transition-all">Reject</button>
-                                <button wire:click="confirmAction('info_registration')" class="rounded-lg bg-orange-100 dark:bg-orange-500/10 px-4 py-2 text-sm font-bold text-orange-700 dark:text-orange-400 hover:bg-orange-200 transition-all border border-orange-200 dark:border-orange-500/20">Request More Info</button>
+                                <button wire:click="confirmAction('approve_registration')" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Approve Registration</button>
+                                <button wire:click="confirmAction('reject_registration')" class="rounded-lg bg-red-600 px-4 py-2 text-sm font-bold text-white hover:bg-red-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Reject</button>
+                                <button wire:click="confirmAction('info_registration')" class="rounded-lg bg-orange-100 dark:bg-orange-500/10 px-4 py-2 text-sm font-bold text-orange-700 dark:text-orange-400 hover:bg-orange-200 transition-all border border-orange-200 dark:border-orange-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Request More Info</button>
                             </div>
                         @endif
 
@@ -714,8 +714,8 @@ new #[Layout('admin.layouts.app')] class extends Component {
                             <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 space-y-3">
                                 <p class="text-sm font-bold text-emerald-800 dark:text-emerald-400">Confirm: Approve Location Verification</p>
                                 <div class="flex gap-3">
-                                    <button wire:click="approveLocation" class="flex-1 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-500 transition-all">Yes, Verify Location</button>
-                                    <button wire:click="cancelConfirmation" class="flex-1 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 transition-all">Cancel</button>
+                                    <button wire:click="approveLocation" class="flex-1 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Yes, Verify Location</button>
+                                    <button wire:click="cancelConfirmation" class="flex-1 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Cancel</button>
                                 </div>
                             </div>
                         @elseif($confirmingAction === 'reject_location')
@@ -724,8 +724,8 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                 <textarea wire:model="rejectionReason" rows="3" placeholder="State reason for rejection..." class="block w-full rounded-md border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-sm focus:border-red-500 focus:ring-red-500"></textarea>
                                 @error('rejectionReason') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
                                 <div class="flex gap-3">
-                                    <button wire:click="rejectLocation" class="flex-1 rounded-lg bg-red-600 px-4 py-2 text-sm font-bold text-white hover:bg-red-500 transition-all">Confirm Rejection</button>
-                                    <button wire:click="cancelConfirmation" class="flex-1 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 transition-all">Cancel</button>
+                                    <button wire:click="rejectLocation" class="flex-1 rounded-lg bg-red-600 px-4 py-2 text-sm font-bold text-white hover:bg-red-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Confirm Rejection</button>
+                                    <button wire:click="cancelConfirmation" class="flex-1 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Cancel</button>
                                 </div>
                             </div>
                         @elseif($confirmingAction === 'info_location')
@@ -734,15 +734,15 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                 <textarea wire:model="moreInfoMessage" rows="3" placeholder="Describe what is needed..." class="block w-full rounded-md border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-sm focus:border-orange-500 focus:ring-orange-500"></textarea>
                                 @error('moreInfoMessage') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
                                 <div class="flex gap-3">
-                                    <button wire:click="requestMoreInfoLocation" class="flex-1 rounded-lg bg-orange-600 px-4 py-2 text-sm font-bold text-white hover:bg-orange-500 transition-all">Send Request</button>
-                                    <button wire:click="cancelConfirmation" class="flex-1 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 transition-all">Cancel</button>
+                                    <button wire:click="requestMoreInfoLocation" class="flex-1 rounded-lg bg-orange-600 px-4 py-2 text-sm font-bold text-white hover:bg-orange-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Send Request</button>
+                                    <button wire:click="cancelConfirmation" class="flex-1 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Cancel</button>
                                 </div>
                             </div>
                         @else
                             <div class="flex flex-wrap gap-3">
-                                <button wire:click="confirmAction('approve_location')" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-500 transition-all">Approve Location</button>
-                                <button wire:click="confirmAction('reject_location')" class="rounded-lg bg-red-600 px-4 py-2 text-sm font-bold text-white hover:bg-red-500 transition-all">Reject</button>
-                                <button wire:click="confirmAction('info_location')" class="rounded-lg bg-orange-100 dark:bg-orange-500/10 px-4 py-2 text-sm font-bold text-orange-700 dark:text-orange-400 hover:bg-orange-200 transition-all border border-orange-200 dark:border-orange-500/20">Request More Info</button>
+                                <button wire:click="confirmAction('approve_location')" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Approve Location</button>
+                                <button wire:click="confirmAction('reject_location')" class="rounded-lg bg-red-600 px-4 py-2 text-sm font-bold text-white hover:bg-red-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Reject</button>
+                                <button wire:click="confirmAction('info_location')" class="rounded-lg bg-orange-100 dark:bg-orange-500/10 px-4 py-2 text-sm font-bold text-orange-700 dark:text-orange-400 hover:bg-orange-200 transition-all border border-orange-200 dark:border-orange-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Request More Info</button>
                             </div>
                         @endif
 
@@ -867,12 +867,12 @@ new #[Layout('admin.layouts.app')] class extends Component {
                             <img src="{{ Storage::url($cacPath) }}" class="max-h-48 object-contain rounded-lg shadow" alt="CAC Document">
                         @else
                             <div class="text-center">
-                                <svg class="h-12 w-12 text-indigo-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                <svg class="h-12 w-12 text-sky-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                 <p class="text-xs text-zinc-600 dark:text-zinc-300 mb-2">{{ strtoupper($ext) }} Document</p>
                             </div>
                         @endif
                     </div>
-                    <a href="{{ Storage::url($cacPath) }}" target="_blank" class="w-full flex justify-center items-center gap-2 rounded-lg border border-indigo-200 dark:border-indigo-500/30 bg-indigo-50 dark:bg-indigo-500/10 px-4 py-2 text-sm font-bold text-indigo-700 dark:text-indigo-400 hover:bg-indigo-100 transition-all">
+                    <a href="{{ Storage::url($cacPath) }}" target="_blank" class="w-full flex justify-center items-center gap-2 rounded-lg border border-sky-200 dark:border-sky-500/30 bg-sky-50 dark:bg-sky-500/10 px-4 py-2 text-sm font-bold text-sky-700 dark:text-sky-400 hover:bg-sky-100 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                         Open Document
                     </a>
@@ -902,7 +902,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                             </div>
                         @endif
                     </div>
-                    <a href="{{ Storage::url($supportingPath) }}" target="_blank" class="w-full flex justify-center items-center gap-2 rounded-lg border border-violet-200 dark:border-violet-500/30 bg-violet-50 dark:bg-violet-500/10 px-4 py-2 text-sm font-bold text-violet-700 dark:text-violet-400 hover:bg-violet-100 transition-all">
+                    <a href="{{ Storage::url($supportingPath) }}" target="_blank" class="w-full flex justify-center items-center gap-2 rounded-lg border border-violet-200 dark:border-violet-500/30 bg-violet-50 dark:bg-violet-500/10 px-4 py-2 text-sm font-bold text-violet-700 dark:text-violet-400 hover:bg-violet-100 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                         Open Document
                     </a>
@@ -931,7 +931,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                             </div>
                         @endif
                     </div>
-                    <a href="{{ Storage::url($locationPath) }}" target="_blank" class="w-full flex justify-center items-center gap-2 rounded-lg border border-teal-200 dark:border-teal-500/30 bg-teal-50 dark:bg-teal-500/10 px-4 py-2 text-sm font-bold text-teal-700 dark:text-teal-400 hover:bg-teal-100 transition-all">
+                    <a href="{{ Storage::url($locationPath) }}" target="_blank" class="w-full flex justify-center items-center gap-2 rounded-lg border border-teal-200 dark:border-teal-500/30 bg-teal-50 dark:bg-teal-500/10 px-4 py-2 text-sm font-bold text-teal-700 dark:text-teal-400 hover:bg-teal-100 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                         Open Document
                     </a>

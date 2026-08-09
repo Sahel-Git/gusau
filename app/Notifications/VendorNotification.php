@@ -7,7 +7,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class VendorNotification extends Notification
+class VendorNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 
@@ -45,7 +45,7 @@ class VendorNotification extends Notification
             $message->action($this->data['action_text'], $this->data['action_url']);
         }
 
-        return $message->line('Thank you for selling on Sahel DigiMart!');
+        return $message->line('Thank you for selling on SahelEnergy!');
     }
 
     /**
@@ -59,6 +59,8 @@ class VendorNotification extends Notification
             'title' => $this->data['title'] ?? 'Vendor Notification',
             'message' => $this->data['message'] ?? '',
             'action_url' => $this->data['action_url'] ?? null,
+            'category' => $this->data['category'] ?? 'store',
+            'priority' => $this->data['priority'] ?? 'medium',
             'type' => $this->data['type'] ?? 'vendor_alert'
         ];
     }

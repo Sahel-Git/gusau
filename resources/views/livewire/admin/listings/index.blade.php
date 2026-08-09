@@ -85,8 +85,8 @@ new #[Layout('admin.layouts.app')] class extends Component {
             @foreach(['all' => 'All', 'products' => 'Products', 'services' => 'Services', 'pending' => 'Pending', 'approved' => 'Approved'] as $key => $label)
                 <button 
                     wire:click="setTab('{{ $key }}')" 
-                    class="px-4 py-2 rounded-lg text-sm font-medium transition-colors {{ $tab === $key ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}"
-                >
+                    class="px-4 py-2 rounded-lg text-sm font-medium transition-colors {{ $tab === $key ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                 class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     {{ $label }}
                 </button>
             @endforeach
@@ -125,7 +125,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                 <div class="text-sm font-medium text-gray-900">{{ $listing->title }}</div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $listing->type === 'product' ? 'bg-blue-100 text-blue-800' : 'bg-purple-100 text-purple-800' }}">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $listing->type === 'product' ? 'bg-blue-100 text-blue-800' : 'bg-sky-100 text-sky-800' }}">
                                     {{ ucfirst($listing->type) }}
                                 </span>
                             </td>
@@ -155,7 +155,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                 {{ $listing->created_at->format('M d, Y') }}
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
-                                <a href="{{ route('admin.listings.show', $listing) }}" class="text-blue-600 hover:text-blue-900 font-medium">View</a>
+                                <a href="{{ route('admin.listings.show', $listing) }}" class="text-blue-600 hover:text-blue-900 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">View</a>
                                 
                                 @if($listing->status !== 'approved')
                                     <button wire:click="approve({{ $listing->id }})" class="text-green-600 hover:text-green-900 font-medium">Approve</button>
@@ -168,7 +168,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                 <button 
                                     wire:click="delete({{ $listing->id }})" 
                                     wire:confirm="Are you sure you want to delete this listing safely?" 
-                                    class="text-red-600 hover:text-red-900 font-medium"
+                                    class="text-red-600 hover:text-red-900 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                                 >
                                     Delete
                                 </button>

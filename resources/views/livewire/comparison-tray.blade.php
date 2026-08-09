@@ -48,7 +48,7 @@ on(['add-to-compare' => function ($id) {
         {{-- Floating Action Button (when closed) --}}
         <div x-show="!isOpen" x-transition.opacity
              class="fixed bottom-6 right-6 z-50">
-            <button wire:click="toggle" class="relative bg-indigo-600 text-white p-4 rounded-full shadow-lg shadow-indigo-600/30 hover:bg-indigo-700 hover:scale-105 transition-all flex items-center justify-center">
+            <button wire:click="toggle" class="relative bg-sky-600 text-white p-4 rounded-full shadow-lg shadow-sky-600/30 hover:bg-sky-700 hover:scale-105 transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                 <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                 <span class="absolute -top-2 -right-2 bg-emerald-500 text-white text-[10px] font-black w-6 h-6 rounded-full flex items-center justify-center border-2 border-white dark:border-zinc-900 shadow-sm">
                     {{ $this->listings->count() }}
@@ -74,8 +74,8 @@ on(['add-to-compare' => function ($id) {
                         <span class="text-xs font-bold text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-full">{{ $this->listings->count() }} / 4</span>
                     </div>
                     <div class="flex items-center gap-4">
-                        <button wire:click="clear" class="text-sm font-bold text-zinc-500 hover:text-red-500 transition-colors">Clear All</button>
-                        <button wire:click="toggle" class="p-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
+                        <button wire:click="clear" class="text-sm font-bold text-zinc-500 hover:text-red-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Clear All</button>
+                        <button wire:click="toggle" class="p-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                         </button>
                     </div>
@@ -113,7 +113,7 @@ on(['add-to-compare' => function ($id) {
 
                 @if($this->listings->count() >= 2)
                 <div class="mt-4 flex justify-end">
-                    <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-xl text-sm font-bold shadow-lg shadow-indigo-600/20 transition-all flex items-center gap-2">
+                    <button class="bg-sky-600 hover:bg-sky-700 text-white px-6 py-2 rounded-xl text-sm font-bold shadow-lg shadow-sky-600/20 transition-all flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         <span>Compare {{ $this->listings->count() }} Items</span>
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </button>

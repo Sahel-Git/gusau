@@ -86,6 +86,15 @@
     >
         Business Settings
     </flux:navlist.item>
+    
+    <flux:navlist.item 
+        icon="heart" 
+        href="/admin/operational-monitor" 
+        :current="request()->is('admin/operational-monitor')"
+        wire:navigate
+    >
+        Operational Monitor
+    </flux:navlist.item>
 
     <flux:navlist.item 
         icon="clipboard-document-list" 

@@ -50,7 +50,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                     You can browse the open quote requests below, but you must complete your Store Profile before you can respond with proposals.
                 </p>
                 <div class="mt-3">
-                    <a href="{{ route('business.store') }}" wire:navigate class="text-xs font-semibold text-amber-900 dark:text-amber-200 underline hover:no-underline">
+                    <a href="{{ route('business.store') }}" wire:navigate class="text-xs font-semibold text-amber-900 dark:text-amber-200 underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">
                         Set up Store Profile &rarr;
                     </a>
                 </div>
@@ -118,7 +118,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-semibold">
                                     @if($hasStore)
-                                        <a wire:navigate href="{{ route($routePrefix . '.respond', $request->id) }}" class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300">
+                                        <a wire:navigate href="{{ route($routePrefix . '.respond', $request->id) }}" class="text-sky-600 dark:text-sky-400 hover:text-sky-500 dark:hover:text-sky-300">
                                             Respond
                                         </a>
                                     @else

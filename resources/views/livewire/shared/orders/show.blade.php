@@ -62,8 +62,8 @@ new class extends Component {
     @if(!$hasStore)
     {{-- Educational Empty State — Business Lifecycle: No Store Yet --}}
     <div class="mt-8 rounded-2xl bg-white dark:bg-zinc-900 shadow-sm ring-1 ring-zinc-200 dark:ring-zinc-800 p-8 sm:p-12 text-center flex flex-col items-center max-w-3xl mx-auto">
-        <div class="h-20 w-20 rounded-full bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center mb-6">
-            <svg class="h-10 w-10 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div class="h-20 w-20 rounded-full bg-sky-50 dark:bg-sky-500/10 flex items-center justify-center mb-6">
+            <svg class="h-10 w-10 text-sky-600 dark:text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
             </svg>
         </div>
@@ -95,7 +95,7 @@ new class extends Component {
             </li>
         </ul>
 
-        <a href="{{ route('business.store') }}" wire:navigate class="rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition-all">
+        <a href="{{ route('business.store') }}" wire:navigate class="rounded-lg bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-sky-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             Set Up Store &rarr;
         </a>
     </div>
@@ -103,7 +103,7 @@ new class extends Component {
     @else
     {{-- Order Detail — Active store exists --}}
     <div class="flex items-center gap-4 mt-4">
-        <a wire:navigate href="{{ route($routePrefix) }}" class="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300">
+        <a wire:navigate href="{{ route($routePrefix) }}" class="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">
             <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
         </a>
         <div>
@@ -189,7 +189,7 @@ new class extends Component {
                     @if($order->status === 'completed')
                         <span class="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-400">Completed</span>
                     @elseif($order->status === 'processing')
-                        <span class="inline-flex items-center rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-medium text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-400">Processing</span>
+                        <span class="inline-flex items-center rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-medium text-sky-800 dark:bg-sky-500/20 dark:text-sky-400">Processing</span>
                     @elseif($order->status === 'pending')
                         <span class="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-500/20 dark:text-amber-400">Pending</span>
                     @elseif($order->status === 'cancelled')
@@ -203,19 +203,19 @@ new class extends Component {
                     <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-2">Update status (Affects global MVP order):</p>
 
                     @if($order->status !== 'processing' && $order->status !== 'completed' && $order->status !== 'cancelled')
-                        <button wire:click="updateOrderStatus('processing')" class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                        <button wire:click="updateOrderStatus('processing')" class="w-full rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-sky-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">
                             Mark as Processing
                         </button>
                     @endif
 
                     @if($order->status !== 'completed' && $order->status !== 'cancelled')
-                        <button wire:click="updateOrderStatus('completed')" class="w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+                        <button wire:click="updateOrderStatus('completed')" class="w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">
                             Mark as Completed
                         </button>
                     @endif
 
                     @if($order->status !== 'cancelled' && $order->status !== 'completed')
-                        <button wire:click="updateOrderStatus('cancelled')" wire:confirm="Are you sure you want to cancel this order?" class="w-full mt-2 rounded-lg bg-white dark:bg-zinc-800 px-4 py-2.5 text-sm font-semibold text-red-600 dark:text-red-400 shadow-sm ring-1 ring-inset ring-red-300 dark:ring-red-900/50 hover:bg-red-50 dark:hover:bg-red-900/10">
+                        <button wire:click="updateOrderStatus('cancelled')" wire:confirm="Are you sure you want to cancel this order?" class="w-full mt-2 rounded-lg bg-white dark:bg-zinc-800 px-4 py-2.5 text-sm font-semibold text-red-600 dark:text-red-400 shadow-sm ring-1 ring-inset ring-red-300 dark:ring-red-900/50 hover:bg-red-50 dark:hover:bg-red-900/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">
                             Cancel Order
                         </button>
                     @endif

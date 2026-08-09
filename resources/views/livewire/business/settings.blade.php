@@ -116,14 +116,14 @@ new #[Layout('components.layouts.app')] class extends Component {
             <h1 class="text-2xl font-bold text-zinc-900 dark:text-white">Store Settings</h1>
             <p class="text-sm text-zinc-500 mt-1">Manage your configuration and operational controls.</p>
         </div>
-        <a wire:navigate href="{{ route($backRoute) }}" class="text-sm font-medium text-teal-600 hover:text-teal-500 whitespace-nowrap">&larr; Back to Dashboard</a>
+        <a wire:navigate href="{{ route($backRoute) }}" class="text-sm font-medium text-teal-600 hover:text-teal-500 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">&larr; Back to Dashboard</a>
     </div>
 
     @if(!$hasStore)
         {{-- Educational Empty State for Settings --}}
         <div class="mt-8 rounded-2xl bg-white dark:bg-zinc-900 shadow-sm ring-1 ring-zinc-200 dark:ring-zinc-800 p-8 sm:p-12 text-center flex flex-col items-center max-w-3xl mx-auto">
-            <div class="h-20 w-20 rounded-full bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center mb-6">
-                <svg class="h-10 w-10 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div class="h-20 w-20 rounded-full bg-sky-50 dark:bg-sky-500/10 flex items-center justify-center mb-6">
+                <svg class="h-10 w-10 text-sky-600 dark:text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
@@ -134,7 +134,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                 Operational controls, payouts, and notification preferences will be available here after you create your Store Profile.
             </p>
 
-            <a href="{{ route('business.store') }}" wire:navigate class="rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition-all">
+            <a href="{{ route('business.store') }}" wire:navigate class="rounded-lg bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-sky-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                 Set Up Store Profile &rarr;
             </a>
         </div>
@@ -147,7 +147,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                         <h2 class="text-lg font-bold text-zinc-900 dark:text-white">Bank Details</h2>
                         <p class="text-sm text-zinc-500 mt-1">Configure your bank details to receive payments.</p>
                     </div>
-                    <button wire:click="toggleEditPayout" class="text-sm font-semibold text-teal-600 hover:text-teal-500 transition-colors">
+                    <button wire:click="toggleEditPayout" class="text-sm font-semibold text-teal-600 hover:text-teal-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         {{ $isEditingPayout ? 'Cancel' : 'Edit' }}
                     </button>
                 </div>
@@ -197,10 +197,10 @@ new #[Layout('components.layouts.app')] class extends Component {
                             </div>
                             
                             <div class="mt-4 flex justify-end gap-3">
-                                <button type="button" wire:click="toggleEditPayout" class="rounded-lg px-6 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all">
+                                <button type="button" wire:click="toggleEditPayout" class="rounded-lg px-6 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                     Cancel
                                 </button>
-                                <button type="submit" class="rounded-lg bg-teal-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-500 transition-all">
+                                <button type="submit" class="rounded-lg bg-teal-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                     Save Details
                                 </button>
                             </div>
@@ -216,7 +216,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                         <h2 class="text-lg font-bold text-zinc-900 dark:text-white">Store Controls</h2>
                         <p class="text-sm text-zinc-500 mt-1">Manage operational status and notification preferences.</p>
                     </div>
-                    <button wire:click="toggleEditControls" class="text-sm font-semibold text-teal-600 hover:text-teal-500 transition-colors">
+                    <button wire:click="toggleEditControls" class="text-sm font-semibold text-teal-600 hover:text-teal-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         {{ $isEditingControls ? 'Cancel' : 'Edit' }}
                     </button>
                 </div>
@@ -276,10 +276,10 @@ new #[Layout('components.layouts.app')] class extends Component {
                             </div>
 
                             <div class="mt-4 flex justify-end gap-3">
-                                <button type="button" wire:click="toggleEditControls" class="rounded-lg px-6 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all">
+                                <button type="button" wire:click="toggleEditControls" class="rounded-lg px-6 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                     Cancel
                                 </button>
-                                <button type="submit" class="rounded-lg bg-teal-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-500 transition-all">
+                                <button type="submit" class="rounded-lg bg-teal-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                     Save Controls
                                 </button>
                             </div>

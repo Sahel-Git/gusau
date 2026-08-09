@@ -115,7 +115,7 @@ new #[Layout('components.layouts.app')] class extends Component {
     @if(!$hasStore)
         {{-- Educational Empty State: No Store Profile Yet --}}
         <div class="rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-8 sm:p-12 text-center flex flex-col items-center shadow-sm max-w-2xl mx-auto mt-8">
-            <div class="h-20 w-20 rounded-full bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center mb-6 text-indigo-600 dark:text-indigo-400">
+            <div class="h-20 w-20 rounded-full bg-sky-50 dark:bg-sky-500/10 flex items-center justify-center mb-6 text-sky-600 dark:text-sky-400">
                 <svg class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                 </svg>
@@ -126,7 +126,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                 Complete your Store Profile to open your business wallet. Once open, you can receive cleared payments, review outstanding payouts, and request secure withdrawals.
             </p>
 
-            <a href="{{ route('business.store') }}" wire:navigate class="rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition-all">
+            <a href="{{ route('business.store') }}" wire:navigate class="rounded-lg bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-sky-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                 Complete Store Profile &rarr;
             </a>
         </div>
@@ -181,7 +181,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                             @enderror
                         </div>
 
-                        <button type="submit" class="w-full rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-500 transition-all">
+                        <button type="submit" class="w-full rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                             Submit Request
                         </button>
                         

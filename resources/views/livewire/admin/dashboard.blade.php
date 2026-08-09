@@ -64,7 +64,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
 
                 {{-- Stat 3 --}}
                 <div class="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-100 text-purple-600 dark:bg-purple-500/20 dark:text-purple-400">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-sky-600 dark:bg-sky-500/20 dark:text-sky-400">
                         <flux:icon.tag class="h-6 w-6" />
                     </div>
                     <div>
@@ -87,7 +87,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
 
                 {{-- Stat 5 --}}
                 <div class="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-400">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-sky-600 dark:bg-sky-500/20 dark:text-sky-400">
                         <flux:icon.shopping-bag class="h-6 w-6" />
                     </div>
                     <div>
@@ -134,7 +134,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                 <p class="text-sm text-amber-700 dark:text-amber-400/80">There are {{ $pendingApprovals }} listings waiting for review.</p>
                             </div>
                         </div>
-                        <a href="{{ route('admin.approvals') }}" class="mt-4 sm:mt-0 rounded-lg bg-amber-500 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-amber-600 transition-colors">
+                        <a href="{{ route('admin.approvals') }}" class="mt-4 sm:mt-0 rounded-lg bg-amber-500 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-amber-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                             Review Now
                         </a>
                     </div>

@@ -143,7 +143,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                             {{ $order->created_at->format('M d, Y') }}
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                            <a href="{{ route('admin.orders.show', $order) }}" class="text-blue-600 hover:text-blue-900 font-medium">View</a>
+                            <a href="{{ route('admin.orders.show', $order) }}" class="text-blue-600 hover:text-blue-900 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">View</a>
                         </td>
                     </tr>
                 @empty

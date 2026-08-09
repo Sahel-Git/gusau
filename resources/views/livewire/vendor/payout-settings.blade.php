@@ -63,7 +63,7 @@ new #[Layout('components.layouts.app')] class extends Component {
             <h2 class="text-lg font-bold text-zinc-900 dark:text-white">Bank Details</h2>
             <p class="text-sm text-zinc-500 mt-1">Configure your bank details to receive payments.</p>
         </div>
-        <button wire:click="toggleEdit" class="text-sm font-semibold text-teal-600 hover:text-teal-500 transition-colors">
+        <button wire:click="toggleEdit" class="text-sm font-semibold text-teal-600 hover:text-teal-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             {{ $isEditing ? 'Cancel' : 'Edit' }}
         </button>
     </div>
@@ -113,10 +113,10 @@ new #[Layout('components.layouts.app')] class extends Component {
                 </div>
                 
                 <div class="mt-4 flex justify-end gap-3">
-                    <button type="button" wire:click="toggleEdit" class="rounded-lg px-6 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all">
+                    <button type="button" wire:click="toggleEdit" class="rounded-lg px-6 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         Cancel
                     </button>
-                    <button type="submit" class="rounded-lg bg-teal-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-500 transition-all">
+                    <button type="submit" class="rounded-lg bg-teal-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         Save Details
                     </button>
                 </div>

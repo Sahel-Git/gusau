@@ -46,7 +46,7 @@ new #[Layout('user.layouts.workspace')] class extends Component {
 <div class="flex flex-col gap-4 w-full max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
     
     {{-- Customer Welcome Banner --}}
-    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 to-indigo-800 p-5 text-white shadow-sm">
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-sky-600 to-sky-800 p-5 text-white shadow-sm">
         <div class="relative z-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
                 <h1 class="text-2xl font-extrabold tracking-tight">
@@ -69,7 +69,7 @@ new #[Layout('user.layouts.workspace')] class extends Component {
                 </div>
             </div>
             <div class="flex items-center gap-3 shrink-0">
-                <a href="{{ route('home') }}" class="rounded-xl bg-white px-4 py-2 text-xs font-bold text-indigo-600 shadow-sm transition-all hover:bg-indigo-50" wire:navigate>
+                <a href="{{ route('home') }}" class="rounded-xl bg-white px-4 py-2 text-xs font-bold text-sky-600 shadow-sm transition-all hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:navigate>
                     Back to Homepage
                 </a>
             </div>
@@ -82,18 +82,18 @@ new #[Layout('user.layouts.workspace')] class extends Component {
         <h2 class="text-xs font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-2">Primary Goals</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- Action 1: Request Quote -->
-            <a href="{{ route('quote.request') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/30 transition-all min-h-[140px]" wire:navigate>
+            <a href="{{ route('quote.request') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-sky-300 dark:hover:border-sky-500/30 transition-all min-h-[140px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:navigate>
                 <div>
-                    <div class="h-9 w-9 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
+                    <div class="h-9 w-9 rounded-lg bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-3">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                     </div>
-                    <h3 class="text-sm font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600">Request Quote</h3>
+                    <h3 class="text-sm font-bold text-zinc-900 dark:text-white group-hover:text-sky-600">Request Quote</h3>
                     <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Get custom quotes for energy projects.</p>
                 </div>
             </a>
 
             <!-- Action 2: Browse Products -->
-            <a href="{{ route('products.index') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-amber-300 dark:hover:border-amber-500/30 transition-all min-h-[140px]" wire:navigate>
+            <a href="{{ route('products.index') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-amber-300 dark:hover:border-amber-500/30 transition-all min-h-[140px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:navigate>
                 <div>
                     <div class="h-9 w-9 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
@@ -104,7 +104,7 @@ new #[Layout('user.layouts.workspace')] class extends Component {
             </a>
 
             <!-- Action 3: Browse Services -->
-            <a href="{{ route('services.index') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-emerald-300 dark:hover:border-emerald-500/30 transition-all min-h-[140px]" wire:navigate>
+            <a href="{{ route('services.index') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-emerald-300 dark:hover:border-emerald-500/30 transition-all min-h-[140px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:navigate>
                 <div>
                     <div class="h-9 w-9 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
@@ -116,23 +116,23 @@ new #[Layout('user.layouts.workspace')] class extends Component {
 
             <!-- Action 4: Business Centre (Strategic Conversion Point) -->
             @if(auth()->user()->hasCapability('business') || auth()->user()->role === 'vendor')
-                <a href="{{ route('business.dashboard') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border-2 border-indigo-200 dark:border-indigo-900/50 shadow-sm hover:border-indigo-355 transition-all min-h-[140px]" wire:navigate>
+                <a href="{{ route('business.dashboard') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-sky-50/50 dark:bg-sky-950/20 border-2 border-sky-200 dark:border-sky-900/50 shadow-sm hover:border-sky-355 transition-all min-h-[140px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:navigate>
                     <div>
-                        <div class="h-9 w-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center mb-3 shadow-sm">
+                        <div class="h-9 w-9 rounded-lg bg-sky-600 text-white flex items-center justify-center mb-3 shadow-sm">
                             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
                         </div>
-                        <h3 class="text-sm font-extrabold text-indigo-900 dark:text-indigo-300">Business Workspace</h3>
-                        <p class="text-xs text-indigo-700/80 dark:text-indigo-400 mt-1">Manage your business operations.</p>
+                        <h3 class="text-sm font-extrabold text-sky-900 dark:text-sky-300">Business Workspace</h3>
+                        <p class="text-xs text-sky-700/80 dark:text-sky-400 mt-1">Manage your business operations.</p>
                     </div>
                 </a>
             @else
-                <a href="{{ route('user.activate') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border-2 border-indigo-200 dark:border-indigo-900/50 shadow-sm hover:border-indigo-355 transition-all min-h-[140px]" wire:navigate>
+                <a href="{{ route('user.activate') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-sky-50/50 dark:bg-sky-950/20 border-2 border-sky-200 dark:border-sky-900/50 shadow-sm hover:border-sky-355 transition-all min-h-[140px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:navigate>
                     <div>
-                        <div class="h-9 w-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center mb-3 shadow-sm">
+                        <div class="h-9 w-9 rounded-lg bg-sky-600 text-white flex items-center justify-center mb-3 shadow-sm">
                             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         </div>
-                        <h3 class="text-sm font-extrabold text-indigo-900 dark:text-indigo-300">Become a Business</h3>
-                        <p class="text-xs text-indigo-700/80 dark:text-indigo-400 mt-1">Grow your business with SahelEnergy.</p>
+                        <h3 class="text-sm font-extrabold text-sky-900 dark:text-sky-300">Become a Business</h3>
+                        <p class="text-xs text-sky-700/80 dark:text-sky-400 mt-1">Grow your business with SahelEnergy.</p>
                     </div>
                 </a>
             @endif
@@ -143,7 +143,7 @@ new #[Layout('user.layouts.workspace')] class extends Component {
     <div>
         <h2 class="text-xs font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-2">My Activity</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <a href="{{ route('user.quotes.index') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all min-h-[120px]" wire:navigate>
+            <a href="{{ route('user.quotes.index') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all min-h-[120px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:navigate>
                 <div>
                     <div class="h-8 w-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 flex items-center justify-center mb-2">
                         <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
@@ -153,7 +153,7 @@ new #[Layout('user.layouts.workspace')] class extends Component {
                 </div>
             </a>
 
-            <a href="{{ route('user.orders') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all min-h-[120px]" wire:navigate>
+            <a href="{{ route('user.orders') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all min-h-[120px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:navigate>
                 <div>
                     <div class="h-8 w-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 flex items-center justify-center mb-2">
                         <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
@@ -163,7 +163,7 @@ new #[Layout('user.layouts.workspace')] class extends Component {
                 </div>
             </a>
 
-            <a href="{{ route('cart.index') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all min-h-[120px]" wire:navigate>
+            <a href="{{ route('cart.index') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all min-h-[120px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:navigate>
                 <div>
                     <div class="h-8 w-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 flex items-center justify-center mb-2">
                         <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
@@ -173,7 +173,7 @@ new #[Layout('user.layouts.workspace')] class extends Component {
                 </div>
             </a>
 
-            <a href="{{ route('user.saved-items') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all min-h-[120px]" wire:navigate>
+            <a href="{{ route('user.saved-items') }}" class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all min-h-[120px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:navigate>
                 <div>
                     <div class="h-8 w-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 flex items-center justify-center mb-2">
                         <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
@@ -227,7 +227,7 @@ new #[Layout('user.layouts.workspace')] class extends Component {
         <div class="lg:col-span-2">
             <div class="flex justify-between items-center mb-3">
                 <h2 class="text-base font-bold text-zinc-900 dark:text-white">Recent Quote Requests</h2>
-                <a href="{{ route('user.quotes.index') }}" class="text-xs font-bold text-indigo-600 hover:text-indigo-500" wire:navigate>View All &rarr;</a>
+                <a href="{{ route('user.quotes.index') }}" class="text-xs font-bold text-sky-600 hover:text-sky-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300" wire:navigate>View All &rarr;</a>
             </div>
             
             @if(count($this->recentQuotes) > 0)
@@ -240,7 +240,7 @@ new #[Layout('user.layouts.workspace')] class extends Component {
                                 @php
                                     $statusColors = [
                                         'pending' => 'bg-yellow-100 text-yellow-800 dark:bg-yellow-500/20 dark:text-yellow-400',
-                                        'active' => 'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-400',
+                                        'active' => 'bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-400',
                                         'closed' => 'bg-green-100 text-green-800 dark:bg-green-500/20 dark:text-green-400',
                                         'cancelled' => 'bg-zinc-100 text-zinc-800 dark:bg-zinc-500/20 dark:text-zinc-400',
                                         'expired' => 'bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-400',
@@ -257,7 +257,7 @@ new #[Layout('user.layouts.workspace')] class extends Component {
                             <span class="text-[11px] text-zinc-500 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-800 px-2 py-0.5 rounded-md">
                                 {{ $quote->responses_count }} Response{{ $quote->responses_count !== 1 ? 's' : '' }}
                             </span>
-                            <a href="{{ route('user.quotes.show', $quote) }}" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800" wire:navigate>View Details</a>
+                            <a href="{{ route('user.quotes.show', $quote) }}" class="text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:text-sky-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300" wire:navigate>View Details</a>
                         </div>
                     </div>
                     @endforeach
@@ -266,7 +266,7 @@ new #[Layout('user.layouts.workspace')] class extends Component {
                 <div class="py-8 text-center text-zinc-500 bg-zinc-50 dark:bg-zinc-900/30 rounded-xl border border-zinc-200 dark:border-zinc-850 border-dashed">
                     <h3 class="text-sm font-bold text-zinc-900 dark:text-white">No active quote requests yet.</h3>
                     <p class="text-xs text-zinc-500 mt-1 mb-3">Get multiple bids for your next energy project.</p>
-                    <a href="{{ route('quote.request') }}" class="inline-flex items-center justify-center px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg shadow-sm" wire:navigate>Request a Quote</a>
+                    <a href="{{ route('quote.request') }}" class="inline-flex items-center justify-center px-4 py-2 text-xs font-bold text-white bg-sky-600 hover:bg-sky-500 rounded-lg shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300" wire:navigate>Request a Quote</a>
                 </div>
             @endif
         </div>
@@ -295,7 +295,7 @@ new #[Layout('user.layouts.workspace')] class extends Component {
                 <div class="py-8 px-4 text-center text-zinc-500 bg-zinc-50 dark:bg-zinc-900/30 rounded-xl border border-zinc-200 dark:border-zinc-850 border-dashed">
                     <p class="text-xs font-bold text-zinc-900 dark:text-white">No recent orders.</p>
                     <p class="text-[11px] text-zinc-500 mt-1 mb-3">You haven't placed an order yet. Browse trusted energy products.</p>
-                    <a href="{{ route('products.index') }}" class="inline-flex items-center justify-center px-4 py-2 text-xs font-bold text-indigo-600 hover:text-indigo-500 border border-indigo-200 hover:border-indigo-300 rounded-lg bg-white dark:bg-zinc-900" wire:navigate>Browse Products</a>
+                    <a href="{{ route('products.index') }}" class="inline-flex items-center justify-center px-4 py-2 text-xs font-bold text-sky-600 hover:text-sky-500 border border-sky-200 hover:border-sky-300 rounded-lg bg-white dark:bg-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300" wire:navigate>Browse Products</a>
                 </div>
             @endif
         </div>

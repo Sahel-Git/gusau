@@ -61,7 +61,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
     {{-- Header --}}
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-            <a href="{{ route('admin.users.index') }}" class="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white" wire:navigate>
+            <a href="{{ route('admin.users.index') }}" class="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300" wire:navigate>
                 <flux:icon.arrow-left class="h-5 w-5" />
             </a>
             <h1 class="text-2xl font-bold text-zinc-900 dark:text-white">User Profile</h1>
@@ -69,7 +69,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
         
         <div class="flex items-center gap-3">
             @if(!$user->isAdmin())
-                <button wire:click="toggleSuspend" wire:confirm="Are you sure you want to change this user's status?" class="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-colors shadow-sm {{ $user->status === 'active' ? 'bg-red-50 text-red-700 hover:bg-red-100 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/20 border border-red-200 dark:border-red-500/20' : 'bg-green-50 text-green-700 hover:bg-green-100 dark:bg-green-500/10 dark:text-green-400 dark:hover:bg-green-500/20 border border-green-200 dark:border-green-500/20' }}">
+                <button wire:click="toggleSuspend" wire:confirm="Are you sure you want to change this user's status?" class="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-colors shadow-sm {{ $user->status === 'active' ? 'bg-red-50 text-red-700 hover:bg-red-100 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/20 border border-red-200 dark:border-red-500/20' : 'bg-green-50 text-green-700 hover:bg-green-100 dark:bg-green-500/10 dark:text-green-400 dark:hover:bg-green-500/20 border border-green-200 dark:border-green-500/20' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     <flux:icon.shield-exclamation class="h-4 w-4 mr-2" />
                     {{ $user->status === 'active' ? 'Suspend Account' : 'Activate Account' }}
                 </button>
@@ -78,7 +78,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
     </div>
 
     @if (session()->has('status'))
-        <div class="mb-6 p-4 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/20">
+        <div class="mb-6 p-4 rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-400 border border-sky-200 dark:border-sky-500/20">
             {{ session('status') }}
         </div>
     @endif
@@ -99,7 +99,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
         <div class="md:col-span-2 space-y-6">
             <div class="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm ring-1 ring-zinc-200 dark:border dark:border-zinc-800/50 p-6 object-cover relative overflow-hidden">
                 <div class="flex items-start gap-6">
-                    <div class="h-24 w-24 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center dark:bg-indigo-900/30 dark:text-indigo-400 flex-shrink-0 text-3xl font-bold border-4 border-white dark:border-zinc-900 shadow-sm">
+                    <div class="h-24 w-24 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center dark:bg-sky-900/30 dark:text-sky-400 flex-shrink-0 text-3xl font-bold border-4 border-white dark:border-zinc-900 shadow-sm">
                         {{ $user->initials() }}
                     </div>
                     
@@ -120,7 +120,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                 @if($user->isAdmin())
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-400 border border-red-200 dark:border-red-500/30">Admin</span>
                                 @elseif($user->role === 'vendor' && $user->vendor_type === 'service_provider')
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 dark:bg-purple-500/20 dark:text-purple-400 border border-purple-200 dark:border-purple-500/30">Provider</span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-400 border border-sky-200 dark:border-sky-500/30">Provider</span>
                                 @elseif($user->role === 'vendor')
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-500/20 dark:text-blue-400 border border-blue-200 dark:border-blue-500/30">Vendor</span>
                                 @else
@@ -144,7 +144,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
             @if($user->isVendor() || ($user->role === 'vendor'))
                 <div class="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm ring-1 ring-zinc-200 dark:border dark:border-zinc-800/50 p-6">
                     <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
-                        <flux:icon.building-storefront class="h-5 w-5 text-indigo-500" />
+                        <flux:icon.building-storefront class="h-5 w-5 text-sky-500" />
                         Vendor Information
                     </h3>
                     
@@ -172,7 +172,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                         </div>
                         
                         <div class="mt-6 flex justify-end">
-                            <a href="{{ route('store.show', $store->slug) }}" target="_blank" class="text-sm text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300 font-medium inline-flex items-center">
+                            <a href="{{ route('store.show', $store->slug) }}" target="_blank" class="text-sm text-sky-600 hover:text-sky-800 dark:text-sky-400 dark:hover:text-sky-300 font-medium inline-flex items-center">
                                 View Storefront <flux:icon.arrow-top-right-on-square class="h-4 w-4 ml-1.5" />
                             </a>
                         </div>
@@ -227,7 +227,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                     </div>
 
                     <div class="pt-2">
-                        <button wire:click="sendPasswordResetLink" wire:loading.attr="disabled" class="w-full inline-flex items-center justify-center rounded-lg bg-zinc-900 dark:bg-white px-4 py-2 text-sm font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-100 shadow-sm transition-colors disabled:opacity-50">
+                        <button wire:click="sendPasswordResetLink" wire:loading.attr="disabled" class="w-full inline-flex items-center justify-center rounded-lg bg-zinc-900 dark:bg-white px-4 py-2 text-sm font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-100 shadow-sm transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                             <flux:icon.key class="h-4 w-4 mr-2" />
                             Send Password Reset Link
                         </button>

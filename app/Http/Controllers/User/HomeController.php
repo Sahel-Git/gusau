@@ -11,12 +11,12 @@ class HomeController extends Controller
 {
     public function index()
     {
-        // Define common columns to avoid over-fetching
-        $listingColumns = ['id', 'store_id', 'category_id', 'type', 'title', 'slug', 'price', 'images', 'rating_avg', 'reviews_count', 'technical_specifications'];
-        $storeColumns = ['id', 'name', 'slug', 'logo_path', 'cover_path', 'banner_path', 'status', 'is_verified'];
+        $listingColumns = ['id', 'store_id', 'category_id', 'type', 'title', 'slug', 'price', 'images', 'rating_avg', 'reviews_count', 'technical_specifications', 'stock', 'availability'];
+        $storeColumns = ['id', 'name', 'slug', 'logo_path', 'cover_path', 'banner_path', 'status', 'is_verified', 'availability_status'];
         $categoryColumns = ['id', 'name', 'slug', 'parent_id'];
 
         $trendingProducts = Listing::select($listingColumns)
+            ->products()
             ->publiclyVisible()
             ->with([
                 'store' => fn($q) => $q->select($storeColumns),
@@ -27,6 +27,7 @@ class HomeController extends Controller
             ->get();
 
         $fastDeliveryProducts = Listing::select($listingColumns)
+            ->products()
             ->publiclyVisible()
             ->with([
                 'store' => fn($q) => $q->select($storeColumns),
@@ -36,6 +37,7 @@ class HomeController extends Controller
             ->get();
 
         $recommendedProducts = Listing::select($listingColumns)
+            ->products()
             ->publiclyVisible()
             ->with([
                 'store' => fn($q) => $q->select($storeColumns),

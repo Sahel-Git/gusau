@@ -4,7 +4,7 @@
 <div class="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-3xl font-extrabold text-zinc-900 dark:text-white">My Quote Requests</h1>
-        <a href="{{ route('quote.request') }}" class="rounded-full bg-indigo-600 px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-indigo-500">
+        <a href="{{ route('quote.request') }}" class="rounded-full bg-sky-600 px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-sky-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             New Request
         </a>
     </div>
@@ -36,7 +36,7 @@
                                 @php
                                     $statusColors = [
                                         'pending' => 'bg-yellow-100 text-yellow-800 dark:bg-yellow-500/20 dark:text-yellow-400',
-                                        'active' => 'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-400',
+                                        'active' => 'bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-400',
                                         'closed' => 'bg-green-100 text-green-800 dark:bg-green-500/20 dark:text-green-400',
                                         'cancelled' => 'bg-zinc-100 text-zinc-800 dark:bg-zinc-500/20 dark:text-zinc-400',
                                         'expired' => 'bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-400',
@@ -49,7 +49,7 @@
                                 <span class="font-bold text-zinc-900 dark:text-white">{{ $request->responses_count }}</span> responses
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                <a href="{{ route('user.quotes.show', $request) }}" class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300 font-bold">View</a>
+                                <a href="{{ route('user.quotes.show', $request) }}" class="text-sky-600 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">View</a>
                             </td>
                         </tr>
                     @endforeach

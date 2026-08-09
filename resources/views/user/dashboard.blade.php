@@ -22,51 +22,51 @@ $recentOrders = [];
 <div class="flex flex-col gap-6 w-full max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
     
     {{-- Customer Welcome Banner --}}
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-500 via-purple-600 to-indigo-700 p-8 text-white shadow-lg">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-500 via-sky-600 to-sky-700 p-8 text-white shadow-lg">
         <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center">
             <div>
                 <h1 class="text-3xl font-extrabold tracking-tight">
                     Welcome back, {{ explode(' ', $user->name)[0] }}
                 </h1>
-                <p class="mt-3 max-w-2xl text-indigo-100 text-lg">
+                <p class="mt-3 max-w-2xl text-sky-100 text-lg">
                     Manage your energy projects, track active quotes, and oversee your solar installations securely.
                 </p>
             </div>
             <div class="mt-6 md:mt-0 flex items-center gap-4">
-                <a href="{{ route('home') }}" class="rounded-full bg-white px-6 py-2.5 text-sm font-bold text-indigo-600 shadow-sm transition-all hover:bg-indigo-50 hover:scale-105">
+                <a href="{{ route('home') }}" class="rounded-full bg-white px-6 py-2.5 text-sm font-bold text-sky-600 shadow-sm transition-all hover:bg-sky-50 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     Back to Homepage
                 </a>
             </div>
         </div>
         
         <div class="absolute -right-20 -top-24 h-96 w-96 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 left-20 h-72 w-72 rounded-full bg-purple-400/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 left-20 h-72 w-72 rounded-full bg-sky-400/20 blur-3xl pointer-events-none"></div>
     </div>
 
     {{-- Quick Actions --}}
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2">
-        <a href="{{ route('quote.request') }}" class="group flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/30 transition-all text-center">
-            <div class="h-10 w-10 mb-2 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+        <a href="{{ route('quote.request') }}" class="group flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-sky-300 dark:hover:border-sky-500/30 transition-all text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+            <div class="h-10 w-10 mb-2 rounded-full bg-sky-100 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
             </div>
-            <span class="text-sm font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600">Request Quote</span>
+            <span class="text-sm font-bold text-zinc-900 dark:text-white group-hover:text-sky-600">Request Quote</span>
         </a>
         
-        <a href="{{ route('products.index') }}" class="group flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-amber-300 dark:hover:border-amber-500/30 transition-all text-center">
+        <a href="{{ route('products.index') }}" class="group flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-amber-300 dark:hover:border-amber-500/30 transition-all text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             <div class="h-10 w-10 mb-2 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             </div>
             <span class="text-sm font-bold text-zinc-900 dark:text-white group-hover:text-amber-600">Browse Products</span>
         </a>
 
-        <a href="{{ route('services.index') }}" class="group flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-emerald-300 dark:hover:border-emerald-500/30 transition-all text-center">
+        <a href="{{ route('services.index') }}" class="group flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-emerald-300 dark:hover:border-emerald-500/30 transition-all text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             <div class="h-10 w-10 mb-2 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
             </div>
             <span class="text-sm font-bold text-zinc-900 dark:text-white group-hover:text-emerald-600">Browse Services</span>
         </a>
 
-        <a href="{{ route('user.quotes.index') }}" class="group flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-blue-300 dark:hover:border-blue-500/30 transition-all text-center">
+        <a href="{{ route('user.quotes.index') }}" class="group flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-blue-300 dark:hover:border-blue-500/30 transition-all text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             <div class="h-10 w-10 mb-2 rounded-full bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             </div>
@@ -112,7 +112,7 @@ $recentOrders = [];
         <div class="lg:col-span-2">
             <div class="flex justify-between items-center mb-6">
                 <h2 class="text-2xl font-bold text-zinc-900 dark:text-white">Recent Quote Requests</h2>
-                <a href="{{ route('user.quotes.index') }}" class="text-sm font-bold text-indigo-600 hover:text-indigo-500">View All &rarr;</a>
+                <a href="{{ route('user.quotes.index') }}" class="text-sm font-bold text-sky-600 hover:text-sky-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">View All &rarr;</a>
             </div>
             
             @if(count($recentQuotes ?? []) > 0)
@@ -125,7 +125,7 @@ $recentOrders = [];
                                 @php
                                     $statusColors = [
                                         'pending' => 'bg-yellow-100 text-yellow-800 dark:bg-yellow-500/20 dark:text-yellow-400',
-                                        'active' => 'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-400',
+                                        'active' => 'bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-400',
                                         'closed' => 'bg-green-100 text-green-800 dark:bg-green-500/20 dark:text-green-400',
                                         'cancelled' => 'bg-zinc-100 text-zinc-800 dark:bg-zinc-500/20 dark:text-zinc-400',
                                         'expired' => 'bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-400',
@@ -142,7 +142,7 @@ $recentOrders = [];
                             <span class="text-sm font-medium text-zinc-600 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-800 px-3 py-1 rounded-full">
                                 {{ $quote->responses_count }} Response{{ $quote->responses_count !== 1 ? 's' : '' }}
                             </span>
-                            <a href="{{ route('user.quotes.show', $quote) }}" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800">View Details</a>
+                            <a href="{{ route('user.quotes.show', $quote) }}" class="text-sm font-bold text-sky-600 dark:text-sky-400 hover:text-sky-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">View Details</a>
                         </div>
                     </div>
                     @endforeach
@@ -154,7 +154,7 @@ $recentOrders = [];
                     </div>
                     <p class="font-medium text-zinc-900 dark:text-white">No active quotes</p>
                     <p class="text-sm mt-1 mb-4 text-zinc-500">Get multiple bids for your next energy project.</p>
-                    <a href="{{ route('quote.request') }}" class="text-sm font-bold text-indigo-600 hover:text-indigo-500">Request a Quote</a>
+                    <a href="{{ route('quote.request') }}" class="text-sm font-bold text-sky-600 hover:text-sky-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">Request a Quote</a>
                 </div>
             @endif
         </div>

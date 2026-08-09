@@ -114,7 +114,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
 <div class="flex flex-col gap-6 w-full max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between mt-4">
         <div class="flex items-center gap-4">
-            <div class="h-14 w-14 rounded-full bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center text-indigo-700 dark:text-indigo-300 text-xl font-bold uppercase shadow-sm">
+            <div class="h-14 w-14 rounded-full bg-sky-100 dark:bg-sky-900 flex items-center justify-center text-sky-700 dark:text-sky-300 text-xl font-bold uppercase shadow-sm">
                 {{ substr($vendor->name, 0, 1) }}
             </div>
             <div>
@@ -137,7 +137,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
             </div>
         </div>
         
-        <a wire:navigate href="{{ route('admin.vendors.index') }}" class="rounded-lg bg-zinc-100 dark:bg-zinc-800 px-4 py-2 text-sm font-semibold text-zinc-900 dark:text-zinc-200 shadow-sm hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all focus:outline-none focus:ring-2 focus:ring-zinc-500 focus:ring-offset-2 dark:focus:ring-offset-zinc-900">
+        <a wire:navigate href="{{ route('admin.vendors.index') }}" class="rounded-lg bg-zinc-100 dark:bg-zinc-800 px-4 py-2 text-sm font-semibold text-zinc-900 dark:text-zinc-200 shadow-sm hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all focus:outline-none focus:ring-2 focus:ring-zinc-500 focus:ring-offset-2 dark:focus:ring-offset-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             &larr; Back to Vendors
         </a>
     </div>
@@ -177,11 +177,11 @@ new #[Layout('admin.layouts.app')] class extends Component {
                 </div>
 
                 <div class="mt-6 flex flex-col gap-3 pt-6 border-t border-zinc-100 dark:border-zinc-800/50">
-                    <button wire:click="toggleStatus" wire:confirm="Are you sure?" class="w-full rounded-lg px-4 py-2 text-sm font-bold shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 {{ $vendor->status === 'active' ? 'bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/20 focus:ring-red-500 dark:focus:ring-offset-zinc-900' : 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:text-emerald-400 dark:hover:bg-emerald-500/20 focus:ring-emerald-500 dark:focus:ring-offset-zinc-900' }}">
+                    <button wire:click="toggleStatus" wire:confirm="Are you sure?" class="w-full rounded-lg px-4 py-2 text-sm font-bold shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 {{ $vendor->status === 'active' ? 'bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/20 focus:ring-red-500 dark:focus:ring-offset-zinc-900' : 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:text-emerald-400 dark:hover:bg-emerald-500/20 focus:ring-emerald-500 dark:focus:ring-offset-zinc-900' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         {{ $vendor->status === 'active' ? 'Suspend Vendor Identity' : 'Activate Vendor Identity' }}
                     </button>
                     
-                    <button wire:click="sendResetLink" wire:confirm="Send a password reset link to this vendor's email?" class="w-full flex items-center justify-center gap-2 rounded-lg bg-zinc-50 dark:bg-zinc-800/50 px-4 py-2 text-sm font-semibold text-zinc-700 dark:text-zinc-300 shadow-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all border border-zinc-200 dark:border-zinc-700/50">
+                    <button wire:click="sendResetLink" wire:confirm="Send a password reset link to this vendor's email?" class="w-full flex items-center justify-center gap-2 rounded-lg bg-zinc-50 dark:bg-zinc-800/50 px-4 py-2 text-sm font-semibold text-zinc-700 dark:text-zinc-300 shadow-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all border border-zinc-200 dark:border-zinc-700/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
                         Send Password Reset
                     </button>
@@ -215,7 +215,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                 </div>
 
                 @if($vendor->store)
-                    <a wire:navigate href="{{ route('admin.stores.show', $vendor->store->id) }}" class="w-full flex items-center justify-center gap-2 rounded-lg border border-indigo-200 dark:border-indigo-500/30 bg-indigo-50 dark:bg-indigo-500/10 px-4 py-2 text-sm font-bold text-indigo-700 dark:text-indigo-400 shadow-sm hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition-all mt-4">
+                    <a wire:navigate href="{{ route('admin.stores.show', $vendor->store->id) }}" class="w-full flex items-center justify-center gap-2 rounded-lg border border-sky-200 dark:border-sky-500/30 bg-sky-50 dark:bg-sky-500/10 px-4 py-2 text-sm font-bold text-sky-700 dark:text-sky-400 shadow-sm hover:bg-sky-100 dark:hover:bg-sky-500/20 transition-all mt-4">
                         Manage Store Entity
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </a>
@@ -272,12 +272,12 @@ new #[Layout('admin.layouts.app')] class extends Component {
             {{-- Financial Overview --}}
             <div class="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 p-6">
                 <h2 class="text-lg font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
-                    <svg class="h-5 w-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <svg class="h-5 w-5 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     Financial Overview
                 </h2>
                 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <div class="pt-4 border-t-2 border-indigo-500">
+                    <div class="pt-4 border-t-2 border-sky-500">
                         <p class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Available Wallet Balance</p>
                         <p class="text-xl font-bold text-zinc-900 dark:text-white mt-1">₦{{ number_format($metrics['walletBalance'], 2) }}</p>
                         <p class="text-xs text-zinc-400 mt-1">Vendor's ledger balance</p>

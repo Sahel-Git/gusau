@@ -174,9 +174,9 @@ new #[Layout('components.layouts.auth')] class extends Component {
             </div>
             <label for="terms" class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed cursor-pointer">
                 By creating your account, you agree to our 
-                <a href="{{ route('cms.terms-and-conditions') }}" target="_blank" class="text-amber-600 hover:underline font-medium dark:text-amber-400">Terms of Service</a> 
+                <a href="{{ route('cms.terms-and-conditions') }}" target="_blank" class="text-amber-600 hover:underline font-medium dark:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">Terms of Service</a> 
                 and 
-                <a href="{{ route('cms.privacy-policy') }}" target="_blank" class="text-amber-600 hover:underline font-medium dark:text-amber-400">Privacy Policy</a>.
+                <a href="{{ route('cms.privacy-policy') }}" target="_blank" class="text-amber-600 hover:underline font-medium dark:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">Privacy Policy</a>.
             </label>
         </div>
 

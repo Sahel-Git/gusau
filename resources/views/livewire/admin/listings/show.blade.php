@@ -16,7 +16,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
 <div class="space-y-6 max-w-4xl mx-auto">
     <div class="flex justify-between items-center">
         <h1 class="text-2xl font-bold text-gray-800">Listing Details</h1>
-        <a href="{{ route('admin.listings.index') }}" wire:navigate class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">&larr; Back to Listings</a>
+        <a href="{{ route('admin.listings.index') }}" wire:navigate class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">&larr; Back to Listings</a>
     </div>
 
     <!-- Details Card -->
@@ -25,7 +25,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
             <div>
                 <h2 class="text-xl font-bold text-gray-900">{{ $listing->title }}</h2>
                 <div class="mt-2 flex items-center space-x-4">
-                    <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full {{ $listing->type === 'product' ? 'bg-blue-100 text-blue-800' : 'bg-purple-100 text-purple-800' }}">
+                    <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full {{ $listing->type === 'product' ? 'bg-blue-100 text-blue-800' : 'bg-sky-100 text-sky-800' }}">
                         {{ ucfirst($listing->type) }}
                     </span>
                     <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full 
@@ -58,7 +58,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                     @if($listing->type === 'product')
                         <p class="font-medium text-gray-900">Stock Available: <span class="text-blue-600">{{ $listing->stock ?? 0 }}</span></p>
                     @else
-                        <p class="font-medium text-gray-900">Duration: <span class="text-purple-600">{{ $listing->duration ? $listing->duration . ' mins' : 'Not specified' }}</span></p>
+                        <p class="font-medium text-gray-900">Duration: <span class="text-sky-600">{{ $listing->duration ? $listing->duration . ' mins' : 'Not specified' }}</span></p>
                     @endif
                     <p class="text-sm text-gray-500 mt-1">Created: {{ $listing->created_at->format('F j, Y, g:i a') }}</p>
                 </div>

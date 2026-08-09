@@ -15,23 +15,23 @@
     <!-- Sidebar -->
     <flux:sidebar x-show="sidebarOpen" x-transition
         class="border-r {{ $sidebarBgClass }}">
-        <button class="lg:hidden" @click="sidebarOpen = false">
+        <button class="lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" @click="sidebarOpen = false">
             <flux:icon name="x-mark" class="w-6 h-6" />
         </button>
 
         @auth
             <a href="{{ route('dashboard') }}"
-                class="ml-1 flex items-center space-x-2 mb-4" wire:navigate>
+                class="ml-1 flex items-center space-x-2 mb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:navigate class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
         @else
-                <a href="{{ route('home') }}" class="ml-1 flex items-center space-x-2 mb-4" wire:navigate>
+                <a href="{{ route('home') }}" class="ml-1 flex items-center space-x-2 mb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:navigate>
             @endauth
 
                 <div
-                    class="h-8 w-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-black text-xl shadow-md">
+                    class="h-8 w-8 rounded-lg bg-sky-600 flex items-center justify-center text-white font-black text-xl shadow-md">
                 </div>
 
                 <span class="font-extrabold text-xl tracking-tight text-zinc-900 dark:text-white hidden lg:block">
-                    Sahel <span class="text-indigo-600 dark:text-indigo-400">DigiMart</span>
+                    Sahel <span class="text-sky-600 dark:text-sky-400">DigiMart</span>
                 </span>
             </a>
 

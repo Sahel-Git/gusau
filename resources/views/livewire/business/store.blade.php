@@ -371,7 +371,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                 </div>
                 
                 <div class="w-full bg-zinc-150 dark:bg-zinc-800 h-2.5 rounded-full overflow-hidden">
-                    <div class="bg-gradient-to-r from-teal-500 via-emerald-500 to-indigo-600 h-full rounded-full transition-all duration-300 ease-out" style="width: {{ $profile_completion }}%"></div>
+                    <div class="bg-gradient-to-r from-teal-500 via-emerald-500 to-sky-600 h-full rounded-full transition-all duration-300 ease-out" style="width: {{ $profile_completion }}%"></div>
                 </div>
 
                 @php
@@ -380,7 +380,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                 @if($recommendation)
                     <div class="text-xs text-zinc-500 leading-normal">
                         Next recommended step: 
-                        <button wire:click="selectStep({{ $recommendation['step'] }})" class="font-bold text-teal-600 dark:text-teal-400 hover:underline">
+                        <button wire:click="selectStep({{ $recommendation['step'] }})" class="font-bold text-teal-600 dark:text-teal-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">
                             {{ $recommendation['action'] }} ({{ $recommendation['points'] }})
                         </button>
                     </div>
@@ -426,7 +426,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                         7 => ['title' => 'Trust Overview', 'desc' => 'Trust unlocks roadmap'],
                     ] as $stepNum => $stepData)
                         <button wire:click="selectStep({{ $stepNum }})" 
-                            class="w-full text-left px-3.5 py-3 rounded-lg transition-all duration-150 flex items-center gap-3 border {{ $currentStep === $stepNum ? 'bg-teal-50 border-teal-200 text-teal-800 dark:bg-teal-900/10 dark:border-teal-500/20 dark:text-teal-400 font-bold' : 'border-transparent text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/50 dark:hover:text-white' }}">
+                            class="w-full text-left px-3.5 py-3 rounded-lg transition-all duration-150 flex items-center gap-3 border {{ $currentStep === $stepNum ? 'bg-teal-50 border-teal-200 text-teal-800 dark:bg-teal-900/10 dark:border-teal-500/20 dark:text-teal-400 font-bold' : 'border-transparent text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/50 dark:hover:text-white' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                             <div class="h-6 w-6 rounded-full flex items-center justify-center text-xs {{ $currentStep === $stepNum ? 'bg-teal-600 text-white font-bold' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500' }}">
                                 {{ $stepNum }}
                             </div>
@@ -670,7 +670,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                                         <input type="text" wire:model.blur="gps_coordinates" placeholder="e.g. 12.1234, 6.1234" class="block w-full h-11 px-3.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 sm:text-sm transition-colors duration-150">
                                         <button type="button" 
                                             onclick="navigator.geolocation.getCurrentPosition(
-                                                (pos) => {
+                                                (pos) = class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"> {
                                                     @this.set('gps_coordinates', pos.coords.latitude.toFixed(6) + ', ' + pos.coords.longitude.toFixed(6));
                                                     document.getElementById('gps_notice').innerText = 'Location loaded!';
                                                     @this.autoSave();
@@ -941,20 +941,20 @@ new #[Layout('components.layouts.app')] class extends Component {
                     <button type="button" 
                         wire:click="prevStep" 
                         @if($currentStep === 1) disabled @endif
-                        class="rounded-lg border border-zinc-300 dark:border-zinc-700 px-4.5 py-2.5 text-xs sm:text-sm font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-45 disabled:cursor-not-allowed transition-all duration-150 h-11 flex items-center justify-center leading-none">
+                        class="rounded-lg border border-zinc-300 dark:border-zinc-700 px-4.5 py-2.5 text-xs sm:text-sm font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-45 disabled:cursor-not-allowed transition-all duration-150 h-11 flex items-center justify-center leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         ← Previous
                     </button>
                     
                     @if($currentStep < 7)
                         <button type="button" 
                             wire:click="nextStep" 
-                            class="rounded-lg bg-teal-600 hover:bg-teal-500 text-white px-5 py-2.5 text-xs sm:text-sm font-bold shadow-sm transition-all duration-150 h-11 flex items-center justify-center leading-none">
+                            class="rounded-lg bg-teal-600 hover:bg-teal-500 text-white px-5 py-2.5 text-xs sm:text-sm font-bold shadow-sm transition-all duration-150 h-11 flex items-center justify-center leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                             Continue →
                         </button>
                     @else
                         <div class="flex items-center gap-3">
                             <span class="text-xs text-zinc-500 font-semibold hidden sm:inline">All drafts auto-saved.</span>
-                            <a href="{{ route('dashboard') }}" class="rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-2.5 text-xs sm:text-sm font-bold shadow-sm transition-all duration-150 h-11 flex items-center justify-center leading-none" wire:navigate>
+                            <a href="{{ route('dashboard') }}" class="rounded-lg bg-sky-600 hover:bg-sky-500 text-white px-6 py-2.5 text-xs sm:text-sm font-bold shadow-sm transition-all duration-150 h-11 flex items-center justify-center leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:navigate>
                                 Return to Dashboard
                             </a>
                         </div>

@@ -53,7 +53,7 @@ new class extends Component {
                                 <span class="px-2 py-1 text-xs rounded-full bg-yellow-100 text-yellow-800 dark:bg-yellow-500/20 dark:text-yellow-400 capitalize">{{ $request->status }}</span>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                <a wire:navigate href="{{ route($routePrefix . '.respond', $request->id) }}" class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300 font-bold">Respond</a>
+                                <a wire:navigate href="{{ route($routePrefix . '.respond', $request->id) }}" class="text-sky-600 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300 font-bold">Respond</a>
                             </td>
                         </tr>
                     @endforeach

@@ -111,7 +111,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                 <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                     <svg class="h-4 w-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </div>
-                <input wire:model.live.debounce.300ms="search" type="text" class="block w-full rounded-lg border-zinc-300 pl-10 focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white sm:text-sm" placeholder="Search stores (name/owner)...">
+                <input wire:model.live.debounce.300ms="search" type="text" class="block w-full rounded-lg border-zinc-300 pl-10 focus:border-sky-500 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white sm:text-sm" placeholder="Search stores (name/owner)...">
             </div>
         </div>
     </div>
@@ -128,15 +128,15 @@ new #[Layout('admin.layouts.app')] class extends Component {
     @endif
 
     <div class="flex gap-2 flex-wrap">
-        <button wire:click="setFilter('all')" class="px-3 py-1.5 text-sm font-medium rounded-lg {{ $filter === 'all' ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900' : 'bg-white text-zinc-700 shadow-sm ring-1 ring-inset ring-zinc-300 hover:bg-zinc-50 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700 dark:hover:bg-zinc-700' }} transition-colors">All Stores</button>
-        <button wire:click="setFilter('pending')" class="px-3 py-1.5 text-sm font-medium rounded-lg {{ $filter === 'pending' ? 'bg-amber-600 text-white' : 'bg-white text-zinc-700 shadow-sm ring-1 ring-inset ring-zinc-300 hover:bg-zinc-50 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700 dark:hover:bg-zinc-700' }} transition-colors">Pending Review</button>
-        <button wire:click="setFilter('active')" class="px-3 py-1.5 text-sm font-medium rounded-lg {{ $filter === 'active' ? 'bg-emerald-600 text-white' : 'bg-white text-zinc-700 shadow-sm ring-1 ring-inset ring-zinc-300 hover:bg-zinc-50 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700 dark:hover:bg-zinc-700' }} transition-colors">Active</button>
-        <button wire:click="setFilter('suspended')" class="px-3 py-1.5 text-sm font-medium rounded-lg {{ $filter === 'suspended' ? 'bg-red-600 text-white' : 'bg-white text-zinc-700 shadow-sm ring-1 ring-inset ring-zinc-300 hover:bg-zinc-50 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700 dark:hover:bg-zinc-700' }} transition-colors">Suspended</button>
+        <button wire:click="setFilter('all')" class="px-3 py-1.5 text-sm font-medium rounded-lg {{ $filter === 'all' ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900' : 'bg-white text-zinc-700 shadow-sm ring-1 ring-inset ring-zinc-300 hover:bg-zinc-50 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700 dark:hover:bg-zinc-700' }} transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">All Stores</button>
+        <button wire:click="setFilter('pending')" class="px-3 py-1.5 text-sm font-medium rounded-lg {{ $filter === 'pending' ? 'bg-amber-600 text-white' : 'bg-white text-zinc-700 shadow-sm ring-1 ring-inset ring-zinc-300 hover:bg-zinc-50 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700 dark:hover:bg-zinc-700' }} transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Pending Review</button>
+        <button wire:click="setFilter('active')" class="px-3 py-1.5 text-sm font-medium rounded-lg {{ $filter === 'active' ? 'bg-emerald-600 text-white' : 'bg-white text-zinc-700 shadow-sm ring-1 ring-inset ring-zinc-300 hover:bg-zinc-50 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700 dark:hover:bg-zinc-700' }} transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Active</button>
+        <button wire:click="setFilter('suspended')" class="px-3 py-1.5 text-sm font-medium rounded-lg {{ $filter === 'suspended' ? 'bg-red-600 text-white' : 'bg-white text-zinc-700 shadow-sm ring-1 ring-inset ring-zinc-300 hover:bg-zinc-50 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700 dark:hover:bg-zinc-700' }} transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Suspended</button>
     </div>
 
     <div class="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 overflow-hidden relative">
         <div wire:loading wire:target="search, setFilter" class="absolute inset-0 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm z-10 flex items-center justify-center">
-            <div class="h-6 w-6 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+            <div class="h-6 w-6 border-2 border-sky-600 border-t-transparent rounded-full animate-spin"></div>
         </div>
 
         <div class="overflow-x-auto">
@@ -161,7 +161,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                         @if($store->logo_path)
                                             <img src="{{ Storage::url($store->logo_path) }}" class="h-10 w-10 rounded-lg object-cover bg-zinc-100 dark:bg-zinc-800" alt="">
                                         @else
-                                            <div class="h-10 w-10 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center text-indigo-700 dark:text-indigo-300 font-bold uppercase shadow-sm">
+                                            <div class="h-10 w-10 rounded-lg bg-sky-100 dark:bg-sky-900/50 flex items-center justify-center text-sky-700 dark:text-sky-300 font-bold uppercase shadow-sm">
                                                 {{ substr($store->name, 0, 1) }}
                                             </div>
                                         @endif
@@ -169,7 +169,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                     <div class="ml-4">
                                         <div class="font-medium text-zinc-900 dark:text-white">{{ $store->name }}</div>
                                         <div class="flex items-center gap-1 text-xs text-zinc-500">
-                                            <a href="{{ route('store.show', $store->slug) }}" target="_blank" class="hover:text-indigo-600 transition-colors break-all">/store/{{ $store->slug }}</a>
+                                            <a href="{{ route('store.show', $store->slug) }}" target="_blank" class="hover:text-sky-600 transition-colors break-all">/store/{{ $store->slug }}</a>
                                         </div>
                                     </div>
                                 </div>
@@ -198,7 +198,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                             </td>
                             <td class="relative whitespace-nowrap py-4 pl-3 pr-6 text-right text-sm font-medium">
                                 <div class="flex items-center justify-end gap-3">
-                                    <a wire:navigate href="{{ route('admin.stores.show', $store->id) }}" class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300 font-semibold">Manage</a>
+                                    <a wire:navigate href="{{ route('admin.stores.show', $store->id) }}" class="text-sky-600 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300 font-semibold">Manage</a>
                                 </div>
                             </td>
                         </tr>

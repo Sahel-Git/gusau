@@ -3,7 +3,7 @@
 @section('content')
 <div class="max-w-4xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
     <div class="mb-6 flex items-center justify-between">
-        <a href="{{ route('user.quotes.index') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300 flex items-center gap-1">
+        <a href="{{ route('user.quotes.index') }}" class="text-sm font-medium text-sky-600 hover:text-sky-500 dark:text-sky-400 dark:hover:text-sky-300 flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
             Back to Requests
         </a>
@@ -24,7 +24,7 @@
                 @php
                     $statusColors = [
                         'pending' => 'bg-yellow-100 text-yellow-800 dark:bg-yellow-500/20 dark:text-yellow-400',
-                        'active' => 'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-400',
+                        'active' => 'bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-400',
                         'closed' => 'bg-green-100 text-green-800 dark:bg-green-500/20 dark:text-green-400',
                         'cancelled' => 'bg-zinc-100 text-zinc-800 dark:bg-zinc-500/20 dark:text-zinc-400',
                         'expired' => 'bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-400',
@@ -84,7 +84,7 @@
                         <div class="space-y-2">
                             <div class="flex items-center gap-2.5 flex-wrap">
                                 @if($vendorStore)
-                                    <a href="{{ route('store.show', $vendorStore->slug) }}" class="font-extrabold text-base text-indigo-650 hover:underline">
+                                    <a href="{{ route('store.show', $vendorStore->slug) }}" class="font-extrabold text-base text-sky-650 hover:underline">
                                         {{ $vendorStore->name }}
                                     </a>
                                 @else

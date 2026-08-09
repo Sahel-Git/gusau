@@ -7,7 +7,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class UserNotification extends Notification
+class UserNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 
@@ -37,7 +37,7 @@ class UserNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         $message = (new MailMessage)
-            ->subject($this->data['title'] ?? 'Notification from Sahel DigiMart')
+            ->subject($this->data['title'] ?? 'Notification from SahelEnergy')
             ->greeting('Hello ' . ($notifiable->name ?? 'User') . ',')
             ->line($this->data['message'] ?? '');
 
@@ -45,7 +45,7 @@ class UserNotification extends Notification
             $message->action($this->data['action_text'], $this->data['action_url']);
         }
 
-        return $message->line('Thank you for shopping at Sahel DigiMart!');
+        return $message->line('Thank you for shopping at SahelEnergy!');
     }
 
     /**
@@ -59,6 +59,8 @@ class UserNotification extends Notification
             'title' => $this->data['title'] ?? 'Notification',
             'message' => $this->data['message'] ?? '',
             'action_url' => $this->data['action_url'] ?? null,
+            'category' => $this->data['category'] ?? 'marketplace',
+            'priority' => $this->data['priority'] ?? 'medium',
             'type' => $this->data['type'] ?? 'user_alert'
         ];
     }

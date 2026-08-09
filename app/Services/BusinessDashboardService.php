@@ -50,15 +50,14 @@ class BusinessDashboardService
         }
 
         if ($state->canPublish) {
-            // Note: Avoids reliance on potentially unstable store relationships for now
-            $activeProducts = \App\Models\Listing::where('user_id', $this->user->id)
-                ->where('type', 'product')
-                ->where('status', 'approved')
+            $activeProducts = $this->user->listings()
+                ->where('listings.type', 'product')
+                ->where('listings.status', 'approved')
                 ->count();
                 
-            $activeServices = \App\Models\Listing::where('user_id', $this->user->id)
-                ->where('type', 'service')
-                ->where('status', 'approved')
+            $activeServices = $this->user->listings()
+                ->where('listings.type', 'service')
+                ->where('listings.status', 'approved')
                 ->count();
         }
 

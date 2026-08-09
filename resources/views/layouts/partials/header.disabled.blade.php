@@ -17,14 +17,14 @@
         class="hidden lg:flex items-center gap-4 px-6 border-b border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900">
 
         <!-- Sidebar Toggle (3 lines) -->
-        <button @click="sidebarOpen = !sidebarOpen">
+        <button @click="sidebarOpen = !sidebarOpen" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             <flux:icon name="bars-3" class="w-6 h-6" />
         </button>
 
         <!-- Search Bar -->
         <div class="flex-1 max-w-md">
             <input type="text" placeholder="Search..."
-                class="w-full px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                class="w-full px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
         </div>
 
         <!-- Icons Section -->
@@ -34,9 +34,9 @@
             <livewire:notifications-dropdown />
 
             <!-- Messages -->
-            <button class="relative">
+            <button class="relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                 <flux:icon name="chat-bubble-left-right" class="w-5 h-5 text-zinc-600 dark:text-zinc-300" />
-                <span class="absolute -top-1 -right-1 bg-indigo-500 text-white text-xs rounded-full px-1">
+                <span class="absolute -top-1 -right-1 bg-sky-500 text-white text-xs rounded-full px-1">
                     7
                 </span>
             </button>

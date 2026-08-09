@@ -94,7 +94,7 @@
         @if($products->count() > 0)
             @php $hasResults = true; @endphp
             @include('user.partials.section-title', ['title' => 'Products'])
-            <div class="u-grid-layout">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 px-4 pb-4">
                 @foreach($products as $product)
                     @include('user.partials.product-card', ['product' => $product])
                 @endforeach
@@ -105,7 +105,7 @@
         @if($services->count() > 0)
             @php $hasResults = true; @endphp
             @include('user.partials.section-title', ['title' => 'Services'])
-            <div class="u-grid-layout">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 px-4 pb-4">
                 @foreach($services as $service)
                     <x-service-card :listing="$service" />
                 @endforeach
@@ -116,7 +116,7 @@
         @if($stores->count() > 0)
             @php $hasResults = true; @endphp
             @include('user.partials.section-title', ['title' => 'Stores'])
-            <div class="u-grid-layout">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 px-4 pb-4">
                 @foreach($stores as $store)
                     @include('user.partials.vendor-card', ['vendor' => $store])
                 @endforeach

@@ -32,7 +32,7 @@ new class extends Component {
             <flux:heading size="sm" class="mb-2">Migration Progress</flux:heading>
             <div class="text-3xl font-bold text-zinc-900 dark:text-white">{{ $this->migrationProgress }}%</div>
             <div class="w-full bg-zinc-200 dark:bg-zinc-700 rounded-full h-2 mt-4">
-                <div class="bg-indigo-600 h-2 rounded-full" style="width: {{ $this->migrationProgress }}%"></div>
+                <div class="bg-sky-600 h-2 rounded-full" style="width: {{ $this->migrationProgress }}%"></div>
             </div>
         </flux:card>
 

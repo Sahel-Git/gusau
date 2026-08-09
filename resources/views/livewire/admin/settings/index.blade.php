@@ -211,7 +211,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
         <!-- Save -->
         <div class="flex justify-end">
             <button wire:click="save"
-                class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 font-bold rounded-lg transition-colors shadow-sm">
+                class="bg-sky-600 hover:bg-sky-700 text-white px-6 py-2.5 font-bold rounded-lg transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                 Save All Settings
             </button>
         </div>

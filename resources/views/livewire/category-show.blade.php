@@ -132,16 +132,16 @@ $recentlyViewedCategories = computed(function () {
     {{-- Breadcrumbs --}}
     <div class="bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800">
         <div class="max-w-7xl mx-auto px-6 py-4 flex items-center text-sm font-medium text-zinc-500 dark:text-zinc-400">
-            <a href="{{ route('home') }}" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Home</a>
+            <a href="{{ route('home') }}" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Home</a>
             <svg class="h-4 w-4 mx-2 text-zinc-300 dark:text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             @if($category->type === 'product')
-                <a href="{{ route('products.index') }}" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Products</a>
+                <a href="{{ route('products.index') }}" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Products</a>
             @else
-                <a href="{{ route('services.index') }}" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Services</a>
+                <a href="{{ route('services.index') }}" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Services</a>
             @endif
             <svg class="h-4 w-4 mx-2 text-zinc-300 dark:text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             @if($category->parent)
-                <a href="{{ route('category.show', $category->parent->slug) }}" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors truncate max-w-[120px]">{{ $category->parent->name }}</a>
+                <a href="{{ route('category.show', $category->parent->slug) }}" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors truncate max-w-[120px]">{{ $category->parent->name }}</a>
                 <svg class="h-4 w-4 mx-2 text-zinc-300 dark:text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             @endif
             <span class="text-zinc-900 dark:text-zinc-100 truncate max-w-[120px] sm:max-w-xs">{{ $category->name }}</span>
@@ -167,7 +167,7 @@ $recentlyViewedCategories = computed(function () {
                 @endif
                 
                 @if($category->is_featured)
-                    <span class="inline-flex items-center gap-1.5 py-1 px-3 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400 ring-1 ring-inset ring-indigo-500/20">
+                    <span class="inline-flex items-center gap-1.5 py-1 px-3 rounded-full text-xs font-bold bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-400 ring-1 ring-inset ring-sky-500/20">
                         Featured
                     </span>
                 @endif
@@ -195,23 +195,23 @@ $recentlyViewedCategories = computed(function () {
         {{-- Filters and Sorting --}}
         <div class="flex flex-col sm:flex-row items-center justify-between gap-6 mb-8 pb-6 border-b border-zinc-200 dark:border-zinc-800">
             <div class="flex items-center gap-2 w-full sm:w-auto overflow-x-auto pb-2 sm:pb-0 -mx-6 px-6 sm:mx-0 sm:px-0">
-                <button wire:click="$set('filter', 'all')" class="flex-none px-4 py-2 rounded-full text-sm font-semibold transition-colors {{ $filter === 'all' ? 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800' }}">
+                <button wire:click="$set('filter', 'all')" class="flex-none px-4 py-2 rounded-full text-sm font-semibold transition-colors {{ $filter === 'all' ? 'bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     All
                 </button>
-                <button wire:click="$set('filter', 'product')" class="flex-none px-4 py-2 rounded-full text-sm font-semibold transition-colors {{ $filter === 'product' ? 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800' }}">
+                <button wire:click="$set('filter', 'product')" class="flex-none px-4 py-2 rounded-full text-sm font-semibold transition-colors {{ $filter === 'product' ? 'bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     Products
                 </button>
-                <button wire:click="$set('filter', 'service')" class="flex-none px-4 py-2 rounded-full text-sm font-semibold transition-colors {{ $filter === 'service' ? 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800' }}">
+                <button wire:click="$set('filter', 'service')" class="flex-none px-4 py-2 rounded-full text-sm font-semibold transition-colors {{ $filter === 'service' ? 'bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     Services
                 </button>
-                <button wire:click="$set('filter', 'featured')" class="flex-none px-4 py-2 rounded-full text-sm font-semibold transition-colors {{ $filter === 'featured' ? 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800' }}">
+                <button wire:click="$set('filter', 'featured')" class="flex-none px-4 py-2 rounded-full text-sm font-semibold transition-colors {{ $filter === 'featured' ? 'bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800' }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     Featured
                 </button>
             </div>
 
             <div class="flex items-center gap-4 w-full sm:w-auto">
                 <span class="text-sm text-zinc-500 dark:text-zinc-400 whitespace-nowrap">{{ $this->totalListings }} results</span>
-                <select wire:model.live="sort" class="w-full sm:w-auto bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block px-3 py-2">
+                <select wire:model.live="sort" class="w-full sm:w-auto bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 text-sm rounded-lg focus:ring-sky-500 focus:border-sky-500 block px-3 py-2">
                     <option value="latest">Latest</option>
                     <option value="price_low_high">Price Low &rarr; High</option>
                     <option value="price_high_low">Price High &rarr; Low</option>
@@ -253,7 +253,7 @@ $recentlyViewedCategories = computed(function () {
                 </div>
                 <h3 class="text-xl font-bold text-zinc-900 dark:text-white mb-2">No listings found in this category yet.</h3>
                 <p class="text-zinc-500 dark:text-zinc-400 max-w-sm mx-auto mb-8">Browse other marketplace categories or check back later for new offerings.</p>
-                <a href="{{ route('home') }}#categories" class="rounded-full bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition-colors">
+                <a href="{{ route('home') }}#categories" class="rounded-full bg-sky-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-sky-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     Explore Other Categories
                 </a>
             </div>
@@ -265,8 +265,8 @@ $recentlyViewedCategories = computed(function () {
             <h2 class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white mb-6">Related Categories</h2>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                 @foreach($this->relatedCategories as $related)
-                    <a href="{{ route('category.show', $related->slug) }}" class="group flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-zinc-900 shadow-sm border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-md transition-all duration-300">
-                        <div class="h-10 w-10 rounded-full bg-zinc-50 dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-700 flex items-center justify-center text-zinc-500 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                    <a href="{{ route('category.show', $related->slug) }}" class="group flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-zinc-900 shadow-sm border border-zinc-200 dark:border-zinc-800 hover:border-sky-500 dark:hover:border-sky-500 hover:shadow-md transition-all duration-300">
+                        <div class="h-10 w-10 rounded-full bg-zinc-50 dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-700 flex items-center justify-center text-zinc-500 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
                             @if($related->icon)
                                 <i class="{{ $related->icon }} text-lg"></i>
                             @else
@@ -274,7 +274,7 @@ $recentlyViewedCategories = computed(function () {
                             @endif
                         </div>
                         <div class="flex-1 min-w-0">
-                            <h3 class="font-bold text-zinc-900 dark:text-zinc-100 text-sm truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">{{ $related->name }}</h3>
+                            <h3 class="font-bold text-zinc-900 dark:text-zinc-100 text-sm truncate group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">{{ $related->name }}</h3>
                             @if($related->popularity_score >= 100)
                                 <p class="text-xs text-orange-600 dark:text-orange-400 font-medium">Trending</p>
                             @else
@@ -293,15 +293,15 @@ $recentlyViewedCategories = computed(function () {
             <h2 class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white mb-6">Recently Viewed</h2>
             <div class="flex overflow-x-auto pb-4 gap-4 snap-x -mx-6 px-6 sm:mx-0 sm:px-0">
                 @foreach($this->recentlyViewedCategories as $recent)
-                    <a href="{{ route('category.show', $recent->slug) }}" class="flex-none snap-start group flex flex-col p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950/50 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500 dark:hover:border-indigo-500 transition-colors w-48">
-                        <div class="h-8 w-8 rounded-full bg-white dark:bg-zinc-900 shadow-sm border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-500 mb-3 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                    <a href="{{ route('category.show', $recent->slug) }}" class="flex-none snap-start group flex flex-col p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950/50 border border-zinc-200 dark:border-zinc-800 hover:border-sky-500 dark:hover:border-sky-500 transition-colors w-48">
+                        <div class="h-8 w-8 rounded-full bg-white dark:bg-zinc-900 shadow-sm border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-500 mb-3 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
                             @if($recent->icon)
                                 <i class="{{ $recent->icon }} text-sm"></i>
                             @else
                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             @endif
                         </div>
-                        <h3 class="font-bold text-zinc-900 dark:text-zinc-100 text-sm line-clamp-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">{{ $recent->name }}</h3>
+                        <h3 class="font-bold text-zinc-900 dark:text-zinc-100 text-sm line-clamp-1 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">{{ $recent->name }}</h3>
                         <p class="text-xs text-zinc-500 mt-1 line-clamp-2">Continue browsing</p>
                     </a>
                 @endforeach

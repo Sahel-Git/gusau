@@ -9,16 +9,16 @@
         <!-- Mobile Sidebar Toggle -->
         <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
         <!-- Desktop Sidebar Toggle -->
-        <button class="hidden lg:block text-zinc-600 dark:text-zinc-300" @click="sidebarOpen = !sidebarOpen">
+        <button class="hidden lg:block text-zinc-600 dark:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" @click="sidebarOpen = !sidebarOpen">
             <flux:icon name="bars-3" class="w-6 h-6" />
         </button>
     @else
         <!-- Logo for Sidebar-Free Workspaces -->
-        <a href="{{ route('user.dashboard') }}" class="flex items-center space-x-2 mr-4" wire:navigate>
-            <div class="h-8 w-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-black text-xl shadow-md">
+        <a href="{{ route('user.dashboard') }}" class="flex items-center space-x-2 mr-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:navigate>
+            <div class="h-8 w-8 rounded-lg bg-sky-600 flex items-center justify-center text-white font-black text-xl shadow-md">
             </div>
             <span class="font-extrabold text-xl tracking-tight text-zinc-900 dark:text-white">
-                Sahel <span class="text-indigo-600 dark:text-indigo-400">DigiMart</span>
+                Sahel <span class="text-sky-600 dark:text-sky-400">DigiMart</span>
             </span>
         </a>
     @endif
@@ -26,7 +26,7 @@
     <!-- Search Bar -->
     <div class="flex-1 max-w-md hidden sm:block">
         <input type="text" placeholder="Search..."
-            class="w-full px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            class="w-full px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
     </div>
 
     <flux:spacer />
@@ -40,9 +40,9 @@
         <livewire:notifications-dropdown />
 
         <!-- Messages -->
-        <button class="relative text-zinc-600 dark:text-zinc-300">
+        <button class="relative text-zinc-600 dark:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             <flux:icon name="chat-bubble-left-right" class="w-5 h-5" />
-            <span class="absolute -top-1 -right-1 bg-indigo-500 text-white text-xs rounded-full px-1">
+            <span class="absolute -top-1 -right-1 bg-sky-500 text-white text-xs rounded-full px-1">
                 2
             </span>
         </button>

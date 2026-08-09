@@ -41,7 +41,7 @@
                                 <span class="px-2 py-1 text-xs rounded-full bg-yellow-100 text-yellow-800 dark:bg-yellow-500/20 dark:text-yellow-400 capitalize">{{ $request->status }}</span>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                <a href="{{ route('vendor.quotes.respond', $request) }}" class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300 font-bold">Respond</a>
+                                <a href="{{ route('vendor.quotes.respond', $request) }}" class="text-sky-600 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">Respond</a>
                             </td>
                         </tr>
                     @endforeach

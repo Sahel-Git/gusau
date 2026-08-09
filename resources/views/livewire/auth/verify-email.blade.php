@@ -62,8 +62,8 @@ new #[Layout('components.layouts.auth')] class extends Component {
         <button
             wire:click="logout"
             type="submit"
-            class="text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 underline font-medium transition-colors"
-        >
+            class="text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 underline font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+         class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             {{ __('Log out for now') }}
         </button>
 

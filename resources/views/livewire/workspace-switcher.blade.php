@@ -64,13 +64,13 @@ new class extends Component {
             style="display: none;"
         >
             <div class="text-center">
-                <flux:icon name="arrow-path" class="w-12 h-12 text-indigo-600 animate-spin mx-auto mb-4" />
+                <flux:icon name="arrow-path" class="w-12 h-12 text-sky-600 animate-spin mx-auto mb-4" />
                 <h3 class="text-xl font-semibold text-zinc-900 dark:text-white" x-text="'Opening ' + targetName + '...'"></h3>
             </div>
         </div>
 
         <flux:dropdown position="bottom" align="end">
-            <button class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+            <button class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                 <flux:icon name="{{ $activeIcon }}" class="w-5 h-5 text-zinc-500" />
                 <span class="text-sm font-medium hidden sm:inline-block">
                     {{ $activeName }}
@@ -87,7 +87,7 @@ new class extends Component {
                     >
                         {{ $workspace['name'] }}
                         @if($activeWorkspace === $workspace['id'])
-                            <span class="ml-auto flex h-2 w-2 rounded-full bg-indigo-500"></span>
+                            <span class="ml-auto flex h-2 w-2 rounded-full bg-sky-500"></span>
                         @endif
                     </flux:menu.item>
                 @endforeach

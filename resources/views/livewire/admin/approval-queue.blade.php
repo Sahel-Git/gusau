@@ -61,7 +61,7 @@ new #[Layout('admin.layouts.app')] class extends Component
                 <p class="text-sm text-zinc-500 mt-1">Review and approve or reject pending vendor listings.</p>
             </div>
             
-            <a href="{{ route('dashboard') }}" class="rounded-lg bg-zinc-100 dark:bg-zinc-800 px-4 py-2 text-sm font-semibold text-zinc-900 dark:text-zinc-200 shadow-sm hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all focus:outline-none focus:ring-2 focus:ring-zinc-500 focus:ring-offset-2 dark:focus:ring-offset-zinc-900">
+            <a href="{{ route('dashboard') }}" class="rounded-lg bg-zinc-100 dark:bg-zinc-800 px-4 py-2 text-sm font-semibold text-zinc-900 dark:text-zinc-200 shadow-sm hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all focus:outline-none focus:ring-2 focus:ring-zinc-500 focus:ring-offset-2 dark:focus:ring-offset-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                 Back to Dashboard
             </a>
         </div>
@@ -116,7 +116,7 @@ new #[Layout('admin.layouts.app')] class extends Component
                                     <div class="text-xs">{{ $listing->vendor->email ?? '' }}</div>
                                 </td>
                                 <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-                                    <a href="{{ route('admin.listings.review', $listing) }}" target="_blank" class="rounded-lg bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 shadow-sm transition-colors hover:bg-indigo-100 dark:bg-indigo-500/10 dark:text-indigo-400 dark:hover:bg-indigo-500/20">
+                                    <a href="{{ route('admin.listings.review', $listing) }}" target="_blank" class="rounded-lg bg-sky-50 px-3 py-2 text-sm font-semibold text-sky-700 shadow-sm transition-colors hover:bg-sky-100 dark:bg-sky-500/10 dark:text-sky-400 dark:hover:bg-sky-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                         Review Listing
                                     </a>
                                 </td>

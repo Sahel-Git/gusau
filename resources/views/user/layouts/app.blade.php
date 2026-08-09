@@ -19,20 +19,26 @@
             pointer-events: auto !important;
         }
         :root {
-            --primary-color: #10b981;
-            --text-color: #1f2937;
-            --muted-color: #6b7280;
-            --bg-color: #f3f4f6;
+            --primary-color: #0284c7;    /* Trust Blue — sky-600 */
+            --primary-dark: #0369a1;     /* sky-700 */
+            --accent-color: #f59e0b;     /* Solar Amber — amber-500 */
+            --accent-dark: #d97706;      /* amber-600 */
+            --success-color: #10b981;    /* Emerald — verified/trust */
+            --text-color: #27272a;       /* zinc-800 — sharper than gray-800 */
+            --muted-color: #71717a;      /* zinc-500 */
+            --bg-color: #f4f4f5;         /* zinc-100 — Neutral Cream, not stark white */
             --surface-color: #ffffff;
-            --border-color: #e5e7eb;
+            --border-color: #e4e4e7;     /* zinc-200 */
         }
         body { 
             margin: 0; 
-            font-family: system-ui, -apple-system, sans-serif; 
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background-color: var(--bg-color); 
-            color: var(--text-color); 
-            padding-bottom: 70px;
-            padding-top: 150px; /* Accounts for extended header and nav */
+            color: var(--text-color);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding-bottom: 80px;
+            padding-top: 130px; /* Accounts for fixed header + nav bar */
         }
         .u-flex { display: flex; }
         .u-justify-between { justify-content: space-between; }
@@ -56,6 +62,8 @@
             flex: 1;
         }
         .u-nav-link.active { color: var(--primary-color); }
+        a { color: var(--primary-color); }
+        a:hover { color: var(--primary-dark); }
         .u-icon { width: 24px; height: 24px; }
         .u-header-title { font-weight: 600; font-size: 1rem; }
         .u-logo { font-weight: bold; font-size: 1.125rem; color: var(--text-color); text-decoration: none; }

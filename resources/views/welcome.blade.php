@@ -24,22 +24,22 @@
         </script>
     @endif
 </head>
-<body class="antialiased bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30 selection:text-indigo-900">
+<body class="antialiased bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-sans selection:bg-sky-500/30 selection:text-sky-900">
 
     {{-- Navigation --}}
     <nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 transition-all">
         <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
             <div class="flex items-center gap-2">
-                <div class="h-8 w-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold shadow-lg shadow-indigo-500/30">
+                <div class="h-8 w-8 rounded-lg bg-sky-600 flex items-center justify-center text-white font-bold shadow-lg shadow-sky-500/30">
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                 </div>
-                <span class="font-extrabold text-xl tracking-tight hidden sm:block">Sahel<span class="text-indigo-600">Energy</span></span>
+                <span class="font-extrabold text-xl tracking-tight hidden sm:block">Sahel<span class="text-sky-600">Energy</span></span>
             </div>
             
             <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-zinc-600 dark:text-zinc-300">
-                <a href="#product-marketplace" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Solar Products</a>
-                <a href="#service-marketplace" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Energy Services</a>
-                <a href="#b2b-solutions" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Commercial</a>
+                <a href="#product-marketplace" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Solar Products</a>
+                <a href="#service-marketplace" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Energy Services</a>
+                <a href="#b2b-solutions" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Commercial</a>
             </div>
 
             <div class="flex items-center gap-4">
@@ -50,11 +50,11 @@
                             if (auth()->user()->isAdmin()) $dashboardUrl = route('admin.dashboard');
                             elseif (auth()->user()->isVendor()) $dashboardUrl = route('vendor.dashboard');
                         @endphp
-                        <a href="{{ $dashboardUrl }}" class="text-sm font-bold bg-zinc-100 dark:bg-zinc-800 px-4 py-2 rounded-full hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">My Dashboard</a>
+                        <a href="{{ $dashboardUrl }}" class="text-sm font-bold bg-zinc-100 dark:bg-zinc-800 px-4 py-2 rounded-full hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">My Dashboard</a>
                     @else
-                        <a href="{{ route('login') }}" class="text-sm font-semibold hover:text-indigo-600 transition-colors">Log in</a>
+                        <a href="{{ route('login') }}" class="text-sm font-semibold hover:text-sky-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Log in</a>
                         @if (Route::has('register'))
-                            <a href="{{ route('register') }}" class="text-sm font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-2 rounded-full hover:-translate-y-0.5 hover:shadow-lg transition-all">Sign up &rarr;</a>
+                            <a href="{{ route('register') }}" class="text-sm font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-2 rounded-full hover:-translate-y-0.5 hover:shadow-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Sign up &rarr;</a>
                         @endif
                     @endauth
                 @endif
@@ -65,29 +65,29 @@
     {{-- Hero Section --}}
     <section id="hero" class="relative pt-32 pb-16 sm:pt-40 sm:pb-24 overflow-hidden">
         {{-- High-end background gradients --}}
-        <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-100 via-transparent to-transparent dark:from-indigo-900/10 pointer-events-none"></div>
-        <div class="absolute -top-24 -right-24 h-[500px] w-[500px] rounded-full bg-indigo-500/20 dark:bg-indigo-600/10 blur-[100px] -z-10 pointer-events-none"></div>
-        <div class="absolute top-32 -left-24 h-96 w-96 rounded-full bg-purple-500/20 dark:bg-purple-600/10 blur-[80px] -z-10 pointer-events-none"></div>
+        <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-100 via-transparent to-transparent dark:from-sky-900/10 pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 h-[500px] w-[500px] rounded-full bg-sky-500/20 dark:bg-sky-600/10 blur-[100px] -z-10 pointer-events-none"></div>
+        <div class="absolute top-32 -left-24 h-96 w-96 rounded-full bg-sky-500/20 dark:bg-sky-600/10 blur-[80px] -z-10 pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-6 text-center">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-sm font-semibold mb-6 ring-1 ring-inset ring-indigo-500/20">
-                <span class="flex h-2 w-2 rounded-full bg-indigo-600 animate-pulse"></span>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 text-sm font-semibold mb-6 ring-1 ring-inset ring-sky-500/20">
+                <span class="flex h-2 w-2 rounded-full bg-sky-600 animate-pulse"></span>
                 Powering the Future Together
             </div>
             <h1 class="mx-auto max-w-5xl text-5xl font-extrabold tracking-tight sm:text-7xl text-balance">
-                Discover exceptional <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500 bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient">solar solutions</span> and energy services.
+                Discover exceptional <span class="bg-gradient-to-r from-sky-500 via-sky-500 to-sky-500 bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient">solar solutions</span> and energy services.
             </h1>
             <p class="mx-auto mt-6 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400 text-balance leading-relaxed">
                 Connect with verified installers, explore premium solar equipment, and easily request competitive quotes tailored exactly to your energy needs.
             </p>
             <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="{{ route('quote.request') }}" class="w-full sm:w-auto rounded-full bg-indigo-600 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/20 transition-all hover:-translate-y-1 hover:shadow-xl hover:bg-indigo-500">
+                <a href="{{ route('quote.request') }}" class="w-full sm:w-auto rounded-full bg-sky-600 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-sky-600/20 transition-all hover:-translate-y-1 hover:shadow-xl hover:bg-sky-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     Request a Quote
                 </a>
-                <a href="#product-marketplace" class="w-full sm:w-auto rounded-full bg-white dark:bg-zinc-900 px-8 py-3.5 text-sm font-bold text-zinc-900 dark:text-white shadow-sm ring-1 ring-inset ring-zinc-200 dark:ring-zinc-800 transition-all hover:bg-zinc-50 dark:hover:bg-zinc-800 flex items-center justify-center gap-2">
+                <a href="#product-marketplace" class="w-full sm:w-auto rounded-full bg-white dark:bg-zinc-900 px-8 py-3.5 text-sm font-bold text-zinc-900 dark:text-white shadow-sm ring-1 ring-inset ring-zinc-200 dark:ring-zinc-800 transition-all hover:bg-zinc-50 dark:hover:bg-zinc-800 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     Browse Products
                 </a>
-                <a href="#service-marketplace" class="w-full sm:w-auto rounded-full bg-white dark:bg-zinc-900 px-8 py-3.5 text-sm font-bold text-zinc-900 dark:text-white shadow-sm ring-1 ring-inset ring-zinc-200 dark:ring-zinc-800 transition-all hover:bg-zinc-50 dark:hover:bg-zinc-800 flex items-center justify-center gap-2">
+                <a href="#service-marketplace" class="w-full sm:w-auto rounded-full bg-white dark:bg-zinc-900 px-8 py-3.5 text-sm font-bold text-zinc-900 dark:text-white shadow-sm ring-1 ring-inset ring-zinc-200 dark:ring-zinc-800 transition-all hover:bg-zinc-50 dark:hover:bg-zinc-800 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     Browse Services
                 </a>
             </div>
@@ -98,42 +98,42 @@
     <section id="quick-actions" class="py-12 bg-white dark:bg-zinc-900 border-y border-zinc-100 dark:border-zinc-800">
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <a href="{{ route('quote.request') }}" class="group flex items-center gap-4 p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 hover:border-indigo-200 dark:hover:border-indigo-500/30 transition-all">
-                    <div class="h-12 w-12 rounded-xl bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <a href="{{ route('quote.request') }}" class="group flex items-center gap-4 p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 hover:border-sky-200 dark:hover:border-sky-500/30 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+                    <div class="h-12 w-12 rounded-xl bg-sky-100 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center group-hover:scale-110 transition-transform">
                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                     </div>
                     <div>
-                        <h3 class="font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">Request Quote</h3>
+                        <h3 class="font-bold text-zinc-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400">Request Quote</h3>
                         <p class="text-xs text-zinc-500">Get multiple bids</p>
                     </div>
                 </a>
                 
-                <a href="#product-marketplace" class="group flex items-center gap-4 p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 hover:border-indigo-200 dark:hover:border-indigo-500/30 transition-all">
+                <a href="#product-marketplace" class="group flex items-center gap-4 p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 hover:border-sky-200 dark:hover:border-sky-500/30 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     <div class="h-12 w-12 rounded-xl bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                     </div>
                     <div>
-                        <h3 class="font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">Shop Solar</h3>
+                        <h3 class="font-bold text-zinc-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400">Shop Solar</h3>
                         <p class="text-xs text-zinc-500">Panels, inverters & more</p>
                     </div>
                 </a>
 
-                <a href="#service-marketplace" class="group flex items-center gap-4 p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 hover:border-indigo-200 dark:hover:border-indigo-500/30 transition-all">
+                <a href="#service-marketplace" class="group flex items-center gap-4 p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 hover:border-sky-200 dark:hover:border-sky-500/30 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     <div class="h-12 w-12 rounded-xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-110 transition-transform">
                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                     </div>
                     <div>
-                        <h3 class="font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">Find Installers</h3>
+                        <h3 class="font-bold text-zinc-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400">Find Installers</h3>
                         <p class="text-xs text-zinc-500">Verified professionals</p>
                     </div>
                 </a>
 
-                <a href="#b2b-solutions" class="group flex items-center gap-4 p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 hover:border-indigo-200 dark:hover:border-indigo-500/30 transition-all">
+                <a href="#b2b-solutions" class="group flex items-center gap-4 p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 hover:border-sky-200 dark:hover:border-sky-500/30 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     <div class="h-12 w-12 rounded-xl bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                     </div>
                     <div>
-                        <h3 class="font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">Commercial</h3>
+                        <h3 class="font-bold text-zinc-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400">Commercial</h3>
                         <p class="text-xs text-zinc-500">B2B Energy Solutions</p>
                     </div>
                 </a>
@@ -154,9 +154,9 @@
             
             <div class="flex overflow-x-auto pb-6 sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-6 snap-x sm:snap-none -mx-6 px-6 sm:mx-0 sm:px-0">
                 @foreach($featuredCategories as $category)
-                    <a href="{{ route('category.show', $category->slug) }}" class="group flex flex-col p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800/50 hover:border-indigo-200 dark:hover:border-indigo-500/30 hover:shadow-sm transition-all duration-300 min-w-[280px] sm:min-w-0 snap-center">
+                    <a href="{{ route('category.show', $category->slug) }}" class="group flex flex-col p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800/50 hover:border-sky-200 dark:hover:border-sky-500/30 hover:shadow-sm transition-all duration-300 min-w-[280px] sm:min-w-0 snap-center">
                         <div class="flex items-start justify-between mb-4">
-                            <div class="h-14 w-14 rounded-2xl bg-white dark:bg-zinc-900 shadow-sm border border-zinc-100 dark:border-zinc-800 flex items-center justify-center text-indigo-500 group-hover:scale-110 transition-transform">
+                            <div class="h-14 w-14 rounded-2xl bg-white dark:bg-zinc-900 shadow-sm border border-zinc-100 dark:border-zinc-800 flex items-center justify-center text-sky-500 group-hover:scale-110 transition-transform">
                                 @if($category->icon)
                                     <i class="{{ $category->icon }} text-2xl"></i>
                                 @elseif($category->image_path)
@@ -171,12 +171,12 @@
                             </span>
                             @endif
                         </div>
-                        <h3 class="font-bold text-lg text-zinc-900 dark:text-zinc-100 line-clamp-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">{{ $category->name }}</h3>
+                        <h3 class="font-bold text-lg text-zinc-900 dark:text-zinc-100 line-clamp-1 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">{{ $category->name }}</h3>
                         <p class="text-sm text-zinc-500 mt-1 line-clamp-2 mb-4 flex-grow">{{ $category->description ?? 'Explore premium solar equipment.' }}</p>
                         
                         <div class="mt-auto pt-4 border-t border-zinc-100 dark:border-zinc-800/50 flex items-center justify-between text-sm">
                             <span class="text-zinc-600 dark:text-zinc-400 font-medium">{{ number_format($category->approved_listings_count ?? 0) }} Products</span>
-                            <span class="text-indigo-600 dark:text-indigo-400 font-semibold group-hover:translate-x-1 transition-transform">Browse &rarr;</span>
+                            <span class="text-sky-600 dark:text-sky-400 font-semibold group-hover:translate-x-1 transition-transform">Browse &rarr;</span>
                         </div>
                     </a>
                 @endforeach
@@ -208,7 +208,7 @@
                 </div>
 
                 <div class="flex flex-col items-center">
-                    <div class="h-16 w-16 rounded-full bg-indigo-100 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-400 flex items-center justify-center mb-4">
+                    <div class="h-16 w-16 rounded-full bg-sky-100 text-sky-600 dark:bg-sky-500/20 dark:text-sky-400 flex items-center justify-center mb-4">
                         <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                     </div>
                     <h3 class="font-bold text-zinc-900 dark:text-white mb-2">Local Support</h3>
@@ -227,40 +227,40 @@
     </section>
 
     {{-- Lead Engine Section --}}
-    <section id="lead-engine" class="py-20 bg-indigo-600 dark:bg-indigo-900">
+    <section id="lead-engine" class="py-20 bg-sky-600 dark:bg-sky-900">
         <div class="max-w-7xl mx-auto px-6 text-center">
             <h2 class="text-3xl font-bold tracking-tight text-white mb-4">How Our Quote Process Works</h2>
-            <p class="text-indigo-100 mb-12 max-w-2xl mx-auto">Skip the hassle of calling multiple installers. We bring the best solar bids directly to you.</p>
+            <p class="text-sky-100 mb-12 max-w-2xl mx-auto">Skip the hassle of calling multiple installers. We bring the best solar bids directly to you.</p>
             
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-8 mb-12 relative">
-                <div class="hidden sm:block absolute top-8 left-[10%] right-[10%] h-0.5 bg-indigo-400/50 -z-0"></div>
+                <div class="hidden sm:block absolute top-8 left-[10%] right-[10%] h-0.5 bg-sky-400/50 -z-0"></div>
                 
                 <div class="flex flex-col items-center relative z-10">
-                    <div class="h-16 w-16 rounded-full bg-white text-indigo-600 flex items-center justify-center font-bold text-2xl shadow-lg mb-4">1</div>
+                    <div class="h-16 w-16 rounded-full bg-white text-sky-600 flex items-center justify-center font-bold text-2xl shadow-lg mb-4">1</div>
                     <h3 class="font-bold text-white mb-2">Submit Request</h3>
-                    <p class="text-sm text-indigo-100">Tell us about your energy needs and location.</p>
+                    <p class="text-sm text-sky-100">Tell us about your energy needs and location.</p>
                 </div>
                 
                 <div class="flex flex-col items-center relative z-10">
-                    <div class="h-16 w-16 rounded-full bg-white text-indigo-600 flex items-center justify-center font-bold text-2xl shadow-lg mb-4">2</div>
+                    <div class="h-16 w-16 rounded-full bg-white text-sky-600 flex items-center justify-center font-bold text-2xl shadow-lg mb-4">2</div>
                     <h3 class="font-bold text-white mb-2">Vendors Respond</h3>
-                    <p class="text-sm text-indigo-100">Qualified local professionals send their competitive bids.</p>
+                    <p class="text-sm text-sky-100">Qualified local professionals send their competitive bids.</p>
                 </div>
                 
                 <div class="flex flex-col items-center relative z-10">
-                    <div class="h-16 w-16 rounded-full bg-white text-indigo-600 flex items-center justify-center font-bold text-2xl shadow-lg mb-4">3</div>
+                    <div class="h-16 w-16 rounded-full bg-white text-sky-600 flex items-center justify-center font-bold text-2xl shadow-lg mb-4">3</div>
                     <h3 class="font-bold text-white mb-2">Review Quotes</h3>
-                    <p class="text-sm text-indigo-100">Compare pricing, timelines, and warranties securely.</p>
+                    <p class="text-sm text-sky-100">Compare pricing, timelines, and warranties securely.</p>
                 </div>
                 
                 <div class="flex flex-col items-center relative z-10">
-                    <div class="h-16 w-16 rounded-full bg-white text-indigo-600 flex items-center justify-center font-bold text-2xl shadow-lg mb-4">4</div>
+                    <div class="h-16 w-16 rounded-full bg-white text-sky-600 flex items-center justify-center font-bold text-2xl shadow-lg mb-4">4</div>
                     <h3 class="font-bold text-white mb-2">Choose Best Solution</h3>
-                    <p class="text-sm text-indigo-100">Select the proposal that perfectly fits your budget and needs.</p>
+                    <p class="text-sm text-sky-100">Select the proposal that perfectly fits your budget and needs.</p>
                 </div>
             </div>
             
-            <a href="{{ route('quote.request') }}" class="inline-flex items-center gap-2 rounded-full bg-white text-indigo-600 px-8 py-4 font-bold shadow-lg hover:-translate-y-1 hover:shadow-xl transition-all">
+            <a href="{{ route('quote.request') }}" class="inline-flex items-center gap-2 rounded-full bg-white text-sky-600 px-8 py-4 font-bold shadow-lg hover:-translate-y-1 hover:shadow-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                 Request a Quote Now
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </a>
@@ -283,7 +283,7 @@
             
             <div class="flex overflow-x-auto pb-6 gap-4 snap-x -mx-6 px-6 sm:mx-0 sm:px-0">
                 @foreach($trendingCategories as $category)
-                    <a href="{{ route('category.show', $category->slug) }}" class="flex-none snap-center group relative overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500 shadow-sm hover:shadow-md transition-all duration-300 w-64 p-5 flex flex-col">
+                    <a href="{{ route('category.show', $category->slug) }}" class="flex-none snap-center group relative overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-sky-500 shadow-sm hover:shadow-md transition-all duration-300 w-64 p-5 flex flex-col">
                         <div class="flex justify-between items-start mb-4">
                             <div class="h-12 w-12 rounded-xl bg-orange-50 dark:bg-orange-900/10 text-orange-500 flex items-center justify-center">
                                 @if($category->icon)
@@ -296,7 +296,7 @@
                                 Trending
                             </span>
                         </div>
-                        <h3 class="font-bold text-zinc-900 dark:text-white mb-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400">{{ $category->name }}</h3>
+                        <h3 class="font-bold text-zinc-900 dark:text-white mb-1 group-hover:text-sky-600 dark:group-hover:text-sky-400">{{ $category->name }}</h3>
                         <p class="text-xs text-zinc-500 mb-4">{{ number_format($category->approved_listings_count ?? 0) }} active listings</p>
                         
                         <div class="mt-auto w-full h-1 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden">
@@ -349,10 +349,10 @@
                 </div>
                 <div class="lg:w-1/2">
                     <div class="rounded-3xl bg-zinc-100 dark:bg-zinc-800 p-8 text-center relative overflow-hidden">
-                        <div class="absolute inset-0 bg-gradient-to-tr from-indigo-500/10 to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-tr from-sky-500/10 to-transparent"></div>
                         <h3 class="text-2xl font-bold text-zinc-900 dark:text-white mb-4 relative z-10">Need a Commercial Quote?</h3>
                         <p class="text-zinc-600 dark:text-zinc-400 mb-8 relative z-10">Use our centralized quote engine to describe your commercial project and receive comprehensive proposals from our top-tier B2B vendors.</p>
-                        <a href="{{ route('quote.request') }}" class="inline-flex rounded-full bg-indigo-600 px-8 py-3 text-sm font-bold text-white shadow-sm hover:bg-indigo-500 relative z-10">Request Project Quote</a>
+                        <a href="{{ route('quote.request') }}" class="inline-flex rounded-full bg-sky-600 px-8 py-3 text-sm font-bold text-white shadow-sm hover:bg-sky-500 relative z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">Request Project Quote</a>
                     </div>
                 </div>
             </div>
@@ -367,7 +367,7 @@
                     <h2 class="text-3xl font-bold tracking-tight sm:text-4xl text-zinc-900 dark:text-white">Newly Added Offerings</h2>
                     <p class="mt-4 text-zinc-600 dark:text-zinc-400">Discover hand-picked items and premium services from our trusted vendors.</p>
                 </div>
-                <a href="{{ route('register') }}" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 flex items-center gap-1">
+                <a href="{{ route('register') }}" class="text-sm font-bold text-sky-600 dark:text-sky-400 hover:text-sky-500 flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">
                     View Complete Catalog <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </a>
             </div>
@@ -399,7 +399,7 @@
             
             @if(($latestListings ?? collect())->count() > 0)
             <div class="mt-12 text-center">
-                <a href="{{ route('register') }}" class="inline-flex items-center gap-2 rounded-full bg-zinc-900 dark:bg-white px-6 py-3 text-sm font-bold text-white dark:text-zinc-900 shadow-sm hover:-translate-y-0.5 transition-transform">
+                <a href="{{ route('register') }}" class="inline-flex items-center gap-2 rounded-full bg-zinc-900 dark:bg-white px-6 py-3 text-sm font-bold text-white dark:text-zinc-900 shadow-sm hover:-translate-y-0.5 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     Sign up to see more
                 </a>
             </div>
@@ -413,35 +413,35 @@
             <h2 class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white mb-10 text-center">Energy Learning Center</h2>
             
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <a href="#" class="group block rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 hover:shadow-md transition-all">
+                <a href="#" class="group block rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 hover:shadow-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     <div class="h-10 w-10 rounded-full bg-yellow-100 text-yellow-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                     </div>
-                    <h3 class="font-bold text-zinc-900 dark:text-white mb-2 group-hover:text-indigo-600 transition-colors">Solar Basics</h3>
+                    <h3 class="font-bold text-zinc-900 dark:text-white mb-2 group-hover:text-sky-600 transition-colors">Solar Basics</h3>
                     <p class="text-sm text-zinc-500">Understand how solar energy works and how it can power your home.</p>
                 </a>
                 
-                <a href="#" class="group block rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 hover:shadow-md transition-all">
+                <a href="#" class="group block rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 hover:shadow-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     <div class="h-10 w-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                     </div>
-                    <h3 class="font-bold text-zinc-900 dark:text-white mb-2 group-hover:text-indigo-600 transition-colors">Choosing an Inverter</h3>
+                    <h3 class="font-bold text-zinc-900 dark:text-white mb-2 group-hover:text-sky-600 transition-colors">Choosing an Inverter</h3>
                     <p class="text-sm text-zinc-500">A guide to finding the right inverter for your specific load needs.</p>
                 </a>
                 
-                <a href="#" class="group block rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 hover:shadow-md transition-all">
+                <a href="#" class="group block rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 hover:shadow-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     <div class="h-10 w-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                     </div>
-                    <h3 class="font-bold text-zinc-900 dark:text-white mb-2 group-hover:text-indigo-600 transition-colors">Battery Buying Guide</h3>
+                    <h3 class="font-bold text-zinc-900 dark:text-white mb-2 group-hover:text-sky-600 transition-colors">Battery Buying Guide</h3>
                     <p class="text-sm text-zinc-500">Learn about lithium-ion vs tubular batteries and longevity.</p>
                 </a>
                 
-                <a href="#" class="group block rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 hover:shadow-md transition-all">
-                    <div class="h-10 w-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <a href="#" class="group block rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 hover:shadow-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+                    <div class="h-10 w-10 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
                     </div>
-                    <h3 class="font-bold text-zinc-900 dark:text-white mb-2 group-hover:text-indigo-600 transition-colors">Energy Saving Tips</h3>
+                    <h3 class="font-bold text-zinc-900 dark:text-white mb-2 group-hover:text-sky-600 transition-colors">Energy Saving Tips</h3>
                     <p class="text-sm text-zinc-500">Practical advice to lower consumption and maximize solar efficiency.</p>
                 </a>
             </div>

@@ -6,6 +6,6 @@
         @endif
     </div>
     @if(isset($action))
-        <a href="{{ $action_url ?? '#' }}" style="font-size: 0.8125rem; color: var(--primary-color, #10b981); text-decoration: none; font-weight: 600; padding-bottom: 2px;">{{ $action }}</a>
+        <a href="{{ $action_url ?? '#' }}" style="font-size: 0.8125rem; color: var(--primary-color, #10b981); text-decoration: none; font-weight: 600; padding-bottom: 2px;" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">{{ $action }}</a>
     @endif
 </div>

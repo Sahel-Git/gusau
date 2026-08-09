@@ -4,7 +4,7 @@
     @if($title || $icon)
     <div class="flex items-center gap-3 mb-6">
         @if($icon)
-            <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+            <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-900/30 flex items-center justify-center text-sky-600 dark:text-sky-400">
                 {!! $icon !!}
             </div>
         @endif

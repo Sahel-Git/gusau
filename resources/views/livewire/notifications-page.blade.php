@@ -41,7 +41,7 @@ new class extends Component {
     <div class="flex justify-between items-center mb-4">
         <h1 class="text-2xl font-bold text-zinc-900 dark:text-white">Notifications</h1>
         @if(Auth::user()->unreadNotifications->count() > 0)
-            <button wire:click="markAllAsRead" class="text-sm font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors">
+            <button wire:click="markAllAsRead" class="text-sm font-medium text-sky-600 hover:text-sky-500 dark:text-sky-400 dark:hover:text-sky-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                 Mark all as read
             </button>
         @endif
@@ -63,18 +63,36 @@ new class extends Component {
                         $title = $notification->data['title'] ?? $notification->data['message'] ?? 'Notification';
                         $message = $notification->data['message'] ?? $notification->data['body'] ?? '';
                         $actionUrl = $notification->data['action_url'] ?? $notification->data['url'] ?? null;
+                        
+                        $priorityColors = [
+                            'critical' => 'bg-red-500',
+                            'high' => 'bg-amber-500',
+                            'medium' => 'bg-sky-500',
+                            'low' => 'bg-zinc-400'
+                        ];
+                        $categoryNames = [
+                            'marketplace' => 'Marketplace',
+                            'account' => 'Account',
+                            'admin' => 'Admin',
+                            'system' => 'System',
+                            'store' => 'Store'
+                        ];
+                        $priority = $notification->data['priority'] ?? 'medium';
+                        $category = $notification->data['category'] ?? 'system';
+                        $dotColor = $priorityColors[$priority] ?? 'bg-sky-500';
                     @endphp
-                    <li class="p-4 sm:p-6 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors {{ $isUnread ? 'bg-indigo-50/30 dark:bg-indigo-900/10' : '' }}">
+                    <li class="p-4 sm:p-6 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors {{ $isUnread ? 'bg-sky-50/30 dark:bg-sky-900/10' : '' }}">
                         <div class="flex items-start gap-4">
                             <div class="flex-shrink-0 mt-1">
-                                <div class="h-10 w-10 rounded-full flex items-center justify-center {{ $isUnread ? 'bg-indigo-100 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-400' : 'bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400' }}">
-                                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-                                    </svg>
+                                <div class="h-10 w-10 rounded-full flex items-center justify-center {{ $isUnread ? 'bg-sky-100 dark:bg-sky-500/20' : 'bg-zinc-100 dark:bg-zinc-800' }}">
+                                    <div class="h-3 w-3 rounded-full {{ $isUnread ? $dotColor : 'bg-zinc-400' }}" title="{{ ucfirst($priority) }} Priority"></div>
                                 </div>
                             </div>
                             <div class="flex-1 min-w-0">
-                                <p class="text-sm font-semibold text-zinc-900 dark:text-white">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700 px-2 py-0.5 rounded-full">{{ $categoryNames[$category] ?? ucfirst($category) }}</span>
+                                </div>
+                                <p class="text-sm font-bold text-zinc-900 dark:text-white">
                                     {{ $title }}
                                 </p>
                                 <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
@@ -85,7 +103,7 @@ new class extends Component {
                                         {{ $notification->created_at->diffForHumans() }}
                                     </span>
                                     @if($actionUrl)
-                                        <a href="{{ $actionUrl }}" class="font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300">
+                                        <a href="{{ $actionUrl }}" class="font-medium text-sky-600 hover:text-sky-500 dark:text-sky-400 dark:hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">
                                             View Details &rarr;
                                         </a>
                                     @endif
@@ -93,7 +111,7 @@ new class extends Component {
                             </div>
                             @if($isUnread)
                                 <div class="flex-shrink-0">
-                                    <button wire:click="markAsRead('{{ $notification->id }}')" class="h-2.5 w-2.5 rounded-full bg-indigo-600 dark:bg-indigo-500 ring-4 ring-white dark:ring-zinc-900 hover:bg-indigo-500" title="Mark as read"></button>
+                                    <button wire:click="markAsRead('{{ $notification->id }}')" class="h-2.5 w-2.5 rounded-full bg-sky-600 dark:bg-sky-500 ring-4 ring-white dark:ring-zinc-900 hover:bg-sky-500" title="Mark as read"></button>
                                 </div>
                             @endif
                         </div>

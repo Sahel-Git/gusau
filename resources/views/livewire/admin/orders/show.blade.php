@@ -233,7 +233,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
     <!-- Header -->
     <div class="flex items-center justify-between">
         <div class="flex items-center space-x-4">
-            <a href="{{ route('admin.orders.index') }}" class="text-gray-500 hover:text-gray-700">
+            <a href="{{ route('admin.orders.index') }}" class="text-gray-500 hover:text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
             </a>
             <h1 class="text-2xl font-bold text-gray-800">Order #{{ $order->id }}</h1>
@@ -475,7 +475,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                     @error('refundReason') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
                                 </div>
                                 
-                                <button wire:click="initiateRefund" type="button" class="w-full px-4 py-2 bg-gray-800 text-white rounded-lg text-sm font-medium hover:bg-gray-900 transition">
+                                <button wire:click="initiateRefund" type="button" class="w-full px-4 py-2 bg-gray-800 text-white rounded-lg text-sm font-medium hover:bg-gray-900 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                     Initiate Refund
                                 </button>
                             </div>
@@ -490,7 +490,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                     <div class="space-y-3">
                         <textarea wire:model="disputeReason" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-red-500 focus:ring focus:ring-red-200 text-sm" rows="3" placeholder="Reason for dispute..."></textarea>
                         @error('disputeReason') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
-                        <button wire:click="markAsDisputed" type="button" class="w-full px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition">
+                        <button wire:click="markAsDisputed" type="button" class="w-full px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                             Mark as Disputed
                         </button>
                     </div>
@@ -502,7 +502,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                 <h2 class="text-lg font-semibold text-gray-800 mb-4 pb-2 border-b">Admin Notes</h2>
                 <div class="space-y-3">
                     <textarea wire:model="adminNotes" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 text-sm" rows="5" placeholder="Enter private admin notes..."></textarea>
-                    <button wire:click="saveAdminNotes" type="button" class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition">
+                    <button wire:click="saveAdminNotes" type="button" class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         Save Note
                     </button>
                 </div>

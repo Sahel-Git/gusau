@@ -78,8 +78,8 @@ new #[Layout('components.layouts.app')] class extends Component {
             return;
         }
 
-        // Retrieve listings by user_id safely
-        $query = Listing::where('user_id', auth()->id())->with('category')->latest();
+        // Retrieve listings through the user's listings relation safely
+        $query = auth()->user()->listings()->with('category')->latest();
         
         if ($this->filter === 'product') {
             $query->where('type', 'product');
@@ -357,7 +357,7 @@ new #[Layout('components.layouts.app')] class extends Component {
     
     public function delete($id)
     {
-        $listing = Listing::where('user_id', auth()->id())->findOrFail($id);
+        $listing = auth()->user()->listings()->findOrFail($id);
         Gate::authorize('delete', $listing);
         
         if (!empty($listing->images)) {
@@ -445,12 +445,12 @@ new #[Layout('components.layouts.app')] class extends Component {
                 </div>
             @endif
             @if($filter === '' || $filter === 'product')
-                <button wire:click="createListing('product')" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-50 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-zinc-900">
+                <button wire:click="createListing('product')" class="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-sky-50 transition-all focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 dark:focus:ring-offset-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     + Add Product
                 </button>
             @endif
             @if($filter === '' || $filter === 'service')
-                <button wire:click="createListing('service')" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-50 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-zinc-900">
+                <button wire:click="createListing('service')" class="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-sky-50 transition-all focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 dark:focus:ring-offset-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     + Add Service
                 </button>
             @endif
@@ -461,10 +461,10 @@ new #[Layout('components.layouts.app')] class extends Component {
     <!-- Tabs Switcher -->
     <div class="border-b border-zinc-200 dark:border-zinc-800 -mt-2">
         <nav class="-mb-px flex space-x-8" aria-label="Tabs">
-            <button wire:click="$set('filter', 'product')" class="border-b-2 py-4 px-1 text-sm font-semibold {{ $filter === 'product' ? 'border-teal-500 text-teal-605 text-teal-600 dark:text-teal-400' : 'border-transparent text-zinc-500 hover:border-zinc-300 hover:text-zinc-700 dark:hover:text-zinc-300' }} transition-colors duration-150">
+            <button wire:click="$set('filter', 'product')" class="border-b-2 py-4 px-1 text-sm font-semibold {{ $filter === 'product' ? 'border-teal-500 text-teal-605 text-teal-600 dark:text-teal-400' : 'border-transparent text-zinc-500 hover:border-zinc-300 hover:text-zinc-700 dark:hover:text-zinc-300' }} transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                 Products
             </button>
-            <button wire:click="$set('filter', 'service')" class="border-b-2 py-4 px-1 text-sm font-semibold {{ $filter === 'service' ? 'border-teal-500 text-teal-605 text-teal-600 dark:text-teal-400' : 'border-transparent text-zinc-500 hover:border-zinc-300 hover:text-zinc-700 dark:hover:text-zinc-300' }} transition-colors duration-150">
+            <button wire:click="$set('filter', 'service')" class="border-b-2 py-4 px-1 text-sm font-semibold {{ $filter === 'service' ? 'border-teal-500 text-teal-605 text-teal-600 dark:text-teal-400' : 'border-transparent text-zinc-500 hover:border-zinc-300 hover:text-zinc-700 dark:hover:text-zinc-300' }} transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                 Services
             </button>
         </nav>
@@ -537,7 +537,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                                 @endif
                             </td>
                             <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-                                <button wire:click="edit({{ $listing->id }})" class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300 mr-3">
+                                <button wire:click="edit({{ $listing->id }})" class="text-sky-600 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300 mr-3">
                                     Edit
                                 </button>
                                 <button wire:click="delete({{ $listing->id }})" wire:confirm="Are you sure you want to delete this listing?" class="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300">
@@ -559,8 +559,8 @@ new #[Layout('components.layouts.app')] class extends Component {
     @else
     {{-- Educational Empty State --}}
     <div class="rounded-2xl bg-white dark:bg-zinc-900 shadow-sm ring-1 ring-zinc-200 dark:ring-zinc-800 p-8 sm:p-12 text-center flex flex-col items-center max-w-3xl mx-auto mt-8">
-        <div class="h-20 w-20 rounded-full bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center mb-6">
-            <svg class="h-10 w-10 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div class="h-20 w-20 rounded-full bg-sky-50 dark:bg-sky-500/10 flex items-center justify-center mb-6">
+            <svg class="h-10 w-10 text-sky-600 dark:text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
             </svg>
         </div>
@@ -597,7 +597,7 @@ new #[Layout('components.layouts.app')] class extends Component {
             </li>
         </ul>
         
-        <a href="{{ route('business.store') }}" wire:navigate class="rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition-all">
+        <a href="{{ route('business.store') }}" wire:navigate class="rounded-lg bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-sky-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             Set Up Store &rarr;
         </a>
     </div>
@@ -631,20 +631,20 @@ new #[Layout('components.layouts.app')] class extends Component {
                                 <div class="bg-white dark:bg-zinc-900 shadow-sm ring-1 ring-zinc-200 dark:ring-zinc-800 rounded-xl overflow-hidden">
                                     <div class="px-4 py-3 bg-zinc-50/50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800">
                                         <h4 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-                                            <svg class="h-4 w-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                                            <svg class="h-4 w-4 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                                             {{ $type === 'service' ? 'Service Basics' : 'Product Basics' }}
                                         </h4>
                                     </div>
                                     <div class="p-4 sm:p-6 grid gap-6 sm:grid-cols-2">
                                         <div class="sm:col-span-2">
                                             <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Listing Title <span class="text-red-500">*</span></label>
-                                            <input type="text" wire:model="title" placeholder="e.g. 5kVA Felicity Solar Inverter" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
+                                            <input type="text" wire:model="title" placeholder="e.g. 5kVA Felicity Solar Inverter" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
                                             @error('title') <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span> @enderror
                                         </div>
                                         
                                         <div class="sm:col-span-2">
                                             <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Category <span class="text-red-500">*</span></label>
-                                            <select wire:model.live="category_id" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
+                                            <select wire:model.live="category_id" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
                                                 <option value="">Select Category</option>
                                                 @foreach($this->categories as $category)
                                                     <option value="{{ $category->id }}">{{ $category->name }}</option>
@@ -677,7 +677,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                                     <div class="bg-white dark:bg-zinc-900 shadow-sm ring-1 ring-zinc-200 dark:ring-zinc-800 rounded-xl overflow-hidden">
                                         <div class="px-4 py-3 bg-zinc-50/50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800">
                                             <h4 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-                                                <svg class="h-4 w-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                                <svg class="h-4 w-4 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                                                 Technical Specifications
                                             </h4>
                                         </div>
@@ -703,14 +703,14 @@ new #[Layout('components.layouts.app')] class extends Component {
                                     <div class="bg-white dark:bg-zinc-900 shadow-sm ring-1 ring-zinc-200 dark:ring-zinc-800 rounded-xl overflow-hidden">
                                         <div class="px-4 py-3 bg-zinc-50/50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800">
                                             <h4 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-                                                <svg class="h-4 w-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                                <svg class="h-4 w-4 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                                                 Service Specifications
                                             </h4>
                                         </div>
                                         <div class="p-4 sm:p-6 grid gap-6 sm:grid-cols-2">
                                             <div>
                                                 <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Pricing Model <span class="text-red-500">*</span></label>
-                                                <select wire:model="technical_specifications.pricing_model" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
+                                                <select wire:model="technical_specifications.pricing_model" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
                                                     <option value="">Select Pricing Model</option>
                                                     <option value="Fixed Price">Fixed Price</option>
                                                     <option value="Starting From">Starting From</option>
@@ -721,12 +721,12 @@ new #[Layout('components.layouts.app')] class extends Component {
                                             </div>
                                             <div>
                                                 <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Expected Project Duration <span class="text-red-500">*</span></label>
-                                                <input type="text" wire:model="technical_specifications.project_duration" placeholder="e.g. 2-3 Days" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
+                                                <input type="text" wire:model="technical_specifications.project_duration" placeholder="e.g. 2-3 Days" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
                                                 @error('technical_specifications.project_duration') <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span> @enderror
                                             </div>
                                             <div>
                                                 <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Experience Level <span class="text-red-500">*</span></label>
-                                                <select wire:model="technical_specifications.experience_level" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
+                                                <select wire:model="technical_specifications.experience_level" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
                                                     <option value="">Select Experience Level</option>
                                                     <option value="1-3 Years">1-3 Years</option>
                                                     <option value="3-5 Years">3-5 Years</option>
@@ -737,12 +737,12 @@ new #[Layout('components.layouts.app')] class extends Component {
                                             </div>
                                             <div>
                                                 <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Workmanship Warranty <span class="text-red-500">*</span></label>
-                                                <input type="text" wire:model="technical_specifications.workmanship_warranty" placeholder="e.g. 1 Year on Installation" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
+                                                <input type="text" wire:model="technical_specifications.workmanship_warranty" placeholder="e.g. 1 Year on Installation" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
                                                 @error('technical_specifications.workmanship_warranty') <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span> @enderror
                                             </div>
                                             <div class="sm:col-span-2">
                                                 <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Customer Preparation Notes</label>
-                                                <textarea wire:model="technical_specifications.customer_notes" rows="2" placeholder="e.g. Ensure clear access to the roof..." class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors"></textarea>
+                                                <textarea wire:model="technical_specifications.customer_notes" rows="2" placeholder="e.g. Ensure clear access to the roof..." class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors"></textarea>
                                                 @error('technical_specifications.customer_notes') <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span> @enderror
                                             </div>
                                         </div>
@@ -753,26 +753,26 @@ new #[Layout('components.layouts.app')] class extends Component {
                                 <div class="bg-white dark:bg-zinc-900 shadow-sm ring-1 ring-zinc-200 dark:ring-zinc-800 rounded-xl overflow-hidden">
                                     <div class="px-4 py-3 bg-zinc-50/50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800">
                                         <h4 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-                                            <svg class="h-4 w-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                            <svg class="h-4 w-4 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                             Pricing & Logistics
                                         </h4>
                                     </div>
                                     <div class="p-4 sm:p-6 grid gap-6 sm:grid-cols-2">
                                         <div>
                                             <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Price (₦) <span class="text-red-500">*</span></label>
-                                            <input type="number" step="any" min="0" wire:model="price" placeholder="0.00" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
+                                            <input type="number" step="any" min="0" wire:model="price" placeholder="0.00" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
                                             @error('price') <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span> @enderror
                                         </div>
                                         
                                         @if($type === 'product')
                                             <div>
                                                 <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Stock Quantity <span class="text-red-500">*</span></label>
-                                                <input type="number" min="0" wire:model="stock" placeholder="0" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
+                                                <input type="number" min="0" wire:model="stock" placeholder="0" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
                                                 @error('stock') <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span> @enderror
                                             </div>
                                             <div>
                                                 <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Condition <span class="text-red-500">*</span></label>
-                                                <select wire:model="condition" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
+                                                <select wire:model="condition" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
                                                     <option value="Brand New">Brand New</option>
                                                     <option value="Certified Refurbished">Certified Refurbished</option>
                                                     <option value="Fairly Used">Fairly Used</option>
@@ -781,7 +781,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                                             </div>
                                             <div>
                                                 <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Warranty</label>
-                                                <select wire:model="warranty" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
+                                                <select wire:model="warranty" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
                                                     <option value="">No Warranty</option>
                                                     <option value="3 Months">3 Months</option>
                                                     <option value="6 Months">6 Months</option>
@@ -795,29 +795,29 @@ new #[Layout('components.layouts.app')] class extends Component {
                                         @elseif($type === 'service')
                                             <div>
                                                 <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">City <span class="text-red-500">*</span></label>
-                                                <input type="text" wire:model="city" placeholder="e.g. Ikeja" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
+                                                <input type="text" wire:model="city" placeholder="e.g. Ikeja" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
                                                 @error('city') <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span> @enderror
                                             </div>
                                             <div>
                                                 <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">State <span class="text-red-500">*</span></label>
-                                                <input type="text" wire:model="state" placeholder="e.g. Lagos" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
+                                                <input type="text" wire:model="state" placeholder="e.g. Lagos" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
                                                 @error('state') <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span> @enderror
                                             </div>
                                             <div>
                                                 <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Average Response Time</label>
-                                                <input type="text" wire:model="response_time" placeholder="e.g. Within 2 hours" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
+                                                <input type="text" wire:model="response_time" placeholder="e.g. Within 2 hours" class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
                                                 @error('response_time') <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span> @enderror
                                             </div>
                                             <div>
                                                 <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Video Demo URL</label>
-                                                <input type="url" wire:model="video_url" placeholder="https://youtube.com/..." class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
+                                                <input type="url" wire:model="video_url" placeholder="https://youtube.com/..." class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors">
                                                 @error('video_url') <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span> @enderror
                                             </div>
                                         @endif
 
                                         <div class="sm:col-span-2">
                                             <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Detailed Description <span class="text-red-500">*</span></label>
-                                            <textarea wire:model="description" rows="4" placeholder="Provide full details, specifications, features, and logistics instructions." class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors"></textarea>
+                                            <textarea wire:model="description" rows="4" placeholder="Provide full details, specifications, features, and logistics instructions." class="mt-1 block w-full rounded-lg border-zinc-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white sm:text-base text-base bg-transparent transition-colors"></textarea>
                                             @error('description') <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span> @enderror
                                         </div>
                                     </div>
@@ -827,13 +827,13 @@ new #[Layout('components.layouts.app')] class extends Component {
                                 <div class="bg-white dark:bg-zinc-900 shadow-sm ring-1 ring-zinc-200 dark:ring-zinc-800 rounded-xl overflow-hidden">
                                     <div class="px-4 py-3 bg-zinc-50/50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800">
                                         <h4 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-                                            <svg class="h-4 w-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                            <svg class="h-4 w-4 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                             Gallery Images <span class="text-red-500">*</span>
                                         </h4>
                                     </div>
                                     <div class="p-4 sm:p-6 space-y-4">
                                         <div>
-                                            <input type="file" wire:model="images" multiple accept="image/*" class="block w-full text-sm text-zinc-500 dark:text-zinc-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 dark:file:bg-indigo-950/30 dark:file:text-indigo-400 file:transition-all cursor-pointer">
+                                            <input type="file" wire:model="images" multiple accept="image/*" class="block w-full text-sm text-zinc-500 dark:text-zinc-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100 dark:file:bg-sky-950/30 dark:file:text-sky-400 file:transition-all cursor-pointer">
                                             <p class="text-xs text-zinc-500 mt-2">Upload 1 to 3 images. JPG, PNG formats up to {{ number_format($maxImageSizeKb / 1024, 1) }}MB.</p>
                                             @error('images') <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span> @enderror
                                         </div>
@@ -846,7 +846,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                                                     @foreach($existingImages as $index => $img)
                                                         <div class="relative h-20 w-20 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800">
                                                             <img src="{{ Storage::url($img) }}" class="h-full w-full object-cover">
-                                                            <button type="button" wire:click="removeExistingImage({{ $index }})" class="absolute top-1 right-1 bg-red-600 text-white rounded-full p-1 shadow-md hover:bg-red-500 transition-colors">
+                                                            <button type="button" wire:click="removeExistingImage({{ $index }})" class="absolute top-1 right-1 bg-red-600 text-white rounded-full p-1 shadow-md hover:bg-red-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                                                 <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                                                             </button>
                                                         </div>
@@ -863,7 +863,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                                                     @foreach($images as $index => $img)
                                                         <div class="relative h-20 w-20 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800">
                                                             <img src="{{ $img->temporaryUrl() }}" class="h-full w-full object-cover">
-                                                            <button type="button" wire:click="removeNewImage({{ $index }})" class="absolute top-1 right-1 bg-red-600 text-white rounded-full p-1 shadow-md hover:bg-red-500 transition-colors">
+                                                            <button type="button" wire:click="removeNewImage({{ $index }})" class="absolute top-1 right-1 bg-red-600 text-white rounded-full p-1 shadow-md hover:bg-red-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                                                 <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                                                             </button>
                                                         </div>
@@ -876,14 +876,14 @@ new #[Layout('components.layouts.app')] class extends Component {
                             </div>
 
                             <div class="px-6 py-4 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex justify-between gap-3 sticky bottom-0 z-20 shrink-0">
-                                <button type="button" wire:click="$set('showModal', false)" class="rounded-xl px-5 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                                <button type="button" wire:click="$set('showModal', false)" class="rounded-xl px-5 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                     Cancel
                                 </button>
                                 <div class="flex gap-2">
-                                    <button type="button" wire:click="save('draft')" class="rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-5 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 shadow-sm hover:bg-zinc-50 dark:hover:bg-zinc-700 transition-all">
+                                    <button type="button" wire:click="save('draft')" class="rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-5 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 shadow-sm hover:bg-zinc-50 dark:hover:bg-zinc-700 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                         Save as Draft
                                     </button>
-                                    <button type="submit" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition-all">
+                                    <button type="submit" class="rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-sky-500 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                         Submit Listing
                                     </button>
                                 </div>

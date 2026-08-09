@@ -331,11 +331,11 @@ new #[Layout('admin.layouts.app')] class extends Component {
 
             <div class="w-full relative group">
                 <div class="flex justify-between text-sm mb-1 font-medium text-zinc-600 dark:text-zinc-400">
-                    <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-indigo-400"></span> Processing</span> 
+                    <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-400"></span> Processing</span> 
                     <span>{{ $funnel['processing'] }} ({{ round(($funnel['processing'] / $maxFunnel) * 100, 1) }}%)</span>
                 </div>
                 <div class="h-3 bg-zinc-100 rounded-full dark:bg-zinc-800 overflow-hidden">
-                    <div class="h-full bg-indigo-400 rounded-full transition-all duration-500" style="width: {{ ($funnel['processing'] / $maxFunnel) * 100 }}%"></div>
+                    <div class="h-full bg-sky-400 rounded-full transition-all duration-500" style="width: {{ ($funnel['processing'] / $maxFunnel) * 100 }}%"></div>
                 </div>
             </div>
 
@@ -378,7 +378,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                     <div class="text-[10px] font-semibold text-zinc-500 uppercase tracking-widest mt-1">Refund Rate</div>
                 </div>
                 <div class="bg-zinc-50 dark:bg-zinc-800/50 p-4 rounded-xl text-center border border-zinc-100 dark:border-zinc-800">
-                    <div class="text-2xl font-bold text-purple-600">{{ $totalDisputes }}</div>
+                    <div class="text-2xl font-bold text-sky-600">{{ $totalDisputes }}</div>
                     <div class="text-[10px] font-semibold text-zinc-500 uppercase tracking-widest mt-1">Total Disputes</div>
                 </div>
             </div>
@@ -456,7 +456,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
  
                     @if($disputeVendors->count() > 0)
                     <div>
-                        <h3 class="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-2 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full"></span> High Dispute Threshold Met</h3>
+                        <h3 class="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-2 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-sky-500 rounded-full"></span> High Dispute Threshold Met</h3>
                         <div class="space-y-2">
                             @foreach($disputeVendors as $vendor)
                                 <div class="flex items-center justify-between p-2.5 bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-100 dark:border-zinc-800 rounded-lg">
@@ -465,7 +465,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                     @else
                                         <span class="font-medium text-sm text-zinc-900 dark:text-zinc-100 truncate max-w-[150px]">{{ $vendor->name }}</span>
                                     @endif
-                                    <span class="text-xs font-bold text-white bg-purple-500/90 py-0.5 px-2 rounded-full shadow-sm">{{ $vendor->dispute_count }} Disputes</span>
+                                    <span class="text-xs font-bold text-white bg-sky-500/90 py-0.5 px-2 rounded-full shadow-sm">{{ $vendor->dispute_count }} Disputes</span>
                                 </div>
                             @endforeach
                         </div>

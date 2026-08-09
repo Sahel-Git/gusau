@@ -28,7 +28,7 @@ class SendUserRegistrationNotification implements ShouldQueue
 
         // Notify the user
         $this->notificationService->sendToUser($user, [
-            'title' => 'Welcome to Sahel DigiMart',
+            'title' => 'Welcome to SahelEnergy',
             'message' => 'Thank you for registering. We are excited to have you on board.',
             'action_text' => 'Visit Site',
             'action_url' => url('/'),

@@ -105,11 +105,11 @@ new #[Layout('components.layouts.app')] class extends Component {
     <div class="flex justify-between items-center border-b border-zinc-200 dark:border-zinc-800 pb-5">
         <div>
             <h1 class="text-2xl font-extrabold text-zinc-900 dark:text-white flex items-center gap-2">
-                Review Verification Request: <span class="text-indigo-650 dark:text-indigo-400">{{ $store->name }}</span>
+                Review Verification Request: <span class="text-sky-650 dark:text-sky-400">{{ $store->name }}</span>
             </h1>
             <p class="text-sm text-zinc-500 mt-1">Review documents and update status for this business workspace.</p>
         </div>
-        <a href="{{ route('admin.verifications.index') }}" wire:navigate class="rounded-xl border border-zinc-200 dark:border-zinc-800 px-4 py-2 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition">
+        <a href="{{ route('admin.verifications.index') }}" wire:navigate class="rounded-xl border border-zinc-200 dark:border-zinc-800 px-4 py-2 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             Back to Queue
         </a>
     </div>
@@ -147,7 +147,7 @@ new #[Layout('components.layouts.app')] class extends Component {
             <div>
                 <span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Current Trust State</span>
                 <div class="flex items-center gap-1.5 mt-1">
-                    <span class="rounded bg-indigo-50 dark:bg-indigo-500/10 px-2 py-0.5 text-xs font-bold text-indigo-700 dark:text-indigo-400">
+                    <span class="rounded bg-sky-50 dark:bg-sky-500/10 px-2 py-0.5 text-xs font-bold text-sky-700 dark:text-sky-400">
                         Level {{ $ts['current_level'] }}
                     </span>
                     <span class="font-extrabold text-zinc-900 dark:text-white text-base">{{ $ts['percentage'] }}%</span>
@@ -176,10 +176,10 @@ new #[Layout('components.layouts.app')] class extends Component {
                     </div>
                 </div>
                 <div class="flex gap-2 mt-6">
-                    <button type="button" wire:click="approve('identity')" class="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-550 transition flex-grow">
+                    <button type="button" wire:click="approve('identity')" class="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-550 transition flex-grow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         Approve Identity & Activate Store
                     </button>
-                    <button type="button" wire:click="reject('identity')" class="rounded-lg border border-red-200 text-red-700 hover:bg-red-50 px-4 py-2 text-xs font-bold transition">
+                    <button type="button" wire:click="reject('identity')" class="rounded-lg border border-red-200 text-red-700 hover:bg-red-50 px-4 py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         Reject
                     </button>
                 </div>
@@ -188,18 +188,18 @@ new #[Layout('components.layouts.app')] class extends Component {
 
         {{-- Section B: Business Registration Review --}}
         @if($store->business_reg_status === 'pending')
-            <div class="rounded-2xl border border-indigo-200 dark:border-indigo-900/50 bg-indigo-50/5 dark:bg-indigo-950/5 p-6 shadow-sm flex flex-col justify-between">
+            <div class="rounded-2xl border border-sky-200 dark:border-sky-900/50 bg-sky-50/5 dark:bg-sky-950/5 p-6 shadow-sm flex flex-col justify-between">
                 <div>
-                    <h3 class="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider mb-4 border-b border-indigo-100 dark:border-zinc-800 pb-2 flex justify-between">
+                    <h3 class="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider mb-4 border-b border-sky-100 dark:border-zinc-800 pb-2 flex justify-between">
                         <span>Level 3: Registered Business Review</span>
-                        <span class="text-xs text-indigo-650 capitalize">{{ $store->location_verification_method ?? 'CAC' }}</span>
+                        <span class="text-xs text-sky-650 capitalize">{{ $store->location_verification_method ?? 'CAC' }}</span>
                     </h3>
                     
                     <div class="space-y-4 text-sm text-zinc-700 dark:text-zinc-300 mb-6">
                         @if(!empty($store->cac_document_path))
                             <div>
                                 <span class="text-xs font-semibold text-zinc-400 block mb-1">Corporate Affairs Commission (CAC) Certificate</span>
-                                <a href="{{ Storage::url($store->cac_document_path) }}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:underline">
+                                <a href="{{ Storage::url($store->cac_document_path) }}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 hover:underline">
                                     <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                     View Uploaded Certificate &nearr;
                                 </a>
@@ -209,7 +209,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                         @if(!empty($store->supporting_business_document_path))
                             <div>
                                 <span class="text-xs font-semibold text-zinc-400 block mb-1">Supporting Business Document (Permit/Association ID)</span>
-                                <a href="{{ Storage::url($store->supporting_business_document_path) }}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:underline">
+                                <a href="{{ Storage::url($store->supporting_business_document_path) }}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 hover:underline">
                                     <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                     View Uploaded Document &nearr;
                                 </a>
@@ -218,13 +218,13 @@ new #[Layout('components.layouts.app')] class extends Component {
                     </div>
                 </div>
                 <div class="flex gap-2">
-                    <button type="button" wire:click="approve('registration')" class="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-550 transition flex-grow">
+                    <button type="button" wire:click="approve('registration')" class="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-550 transition flex-grow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         Approve Registration
                     </button>
-                    <button type="button" wire:click="reject('registration')" class="rounded-lg border border-red-200 text-red-700 hover:bg-red-50 px-3 py-2 text-xs font-bold transition">
+                    <button type="button" wire:click="reject('registration')" class="rounded-lg border border-red-200 text-red-700 hover:bg-red-50 px-3 py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         Reject
                     </button>
-                    <button type="button" wire:click="requestMoreInfo('registration')" class="rounded-lg border border-zinc-200 text-zinc-700 hover:bg-zinc-50 px-3 py-2 text-xs font-bold transition">
+                    <button type="button" wire:click="requestMoreInfo('registration')" class="rounded-lg border border-zinc-200 text-zinc-700 hover:bg-zinc-50 px-3 py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         Request Info
                     </button>
                 </div>
@@ -269,13 +269,13 @@ new #[Layout('components.layouts.app')] class extends Component {
                     </div>
                 </div>
                 <div class="flex gap-2">
-                    <button type="button" wire:click="approve('location')" class="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-550 transition flex-grow">
+                    <button type="button" wire:click="approve('location')" class="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-550 transition flex-grow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         Approve Location
                     </button>
-                    <button type="button" wire:click="reject('location')" class="rounded-lg border border-red-200 text-red-700 hover:bg-red-50 px-3 py-2 text-xs font-bold transition">
+                    <button type="button" wire:click="reject('location')" class="rounded-lg border border-red-200 text-red-700 hover:bg-red-50 px-3 py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         Reject
                     </button>
-                    <button type="button" wire:click="requestMoreInfo('location')" class="rounded-lg border border-zinc-200 text-zinc-700 hover:bg-zinc-50 px-3 py-2 text-xs font-bold transition">
+                    <button type="button" wire:click="requestMoreInfo('location')" class="rounded-lg border border-zinc-200 text-zinc-700 hover:bg-zinc-50 px-3 py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                         Request Info
                     </button>
                 </div>
@@ -307,7 +307,7 @@ new #[Layout('components.layouts.app')] class extends Component {
 
     {{-- Bottom Actions bar --}}
     <div class="flex justify-end gap-3 border-t border-zinc-200 dark:border-zinc-800 pt-6">
-        <button type="button" wire:click="saveAndReturn" class="rounded-lg bg-zinc-700 hover:bg-zinc-650 px-6 py-2.5 text-xs font-bold text-white shadow transition">
+        <button type="button" wire:click="saveAndReturn" class="rounded-lg bg-zinc-700 hover:bg-zinc-650 px-6 py-2.5 text-xs font-bold text-white shadow transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             Save Notes & Return
         </button>
     </div>

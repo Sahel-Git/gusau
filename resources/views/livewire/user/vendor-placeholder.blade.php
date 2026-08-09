@@ -54,7 +54,7 @@ new #[Layout('components.layouts.app')] class extends Component {
             Activate Business Workspace
         </flux:button>
         
-        <a href="{{ route('dashboard') }}" class="text-sm font-medium text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200 mt-4 transition-colors" wire:navigate>
+        <a href="{{ route('dashboard') }}" class="text-sm font-medium text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200 mt-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:navigate>
             ← Return to Dashboard
         </a>
     </div>

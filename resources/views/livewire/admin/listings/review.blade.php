@@ -15,6 +15,19 @@ new #[Layout('admin.layouts.app')] class extends Component {
     public function approve()
     {
         $this->listing->update(['status' => 'approved']);
+        
+        \App\Services\AuditLogger::log('ListingApproved', "Listing:{$this->listing->id}");
+        
+        if ($this->listing->vendor) {
+            $this->listing->vendor->notify(new \App\Notifications\VendorNotification([
+                'title' => 'Listing Approved',
+                'message' => "Your listing '{$this->listing->title}' has been approved and is now live.",
+                'category' => 'marketplace',
+                'priority' => 'high',
+                'action_url' => route('listing.show', $this->listing->slug)
+            ]));
+        }
+
         session()->flash('success', 'Listing has been approved successfully.');
         $this->redirect(route('admin.approvals'));
     }
@@ -22,6 +35,18 @@ new #[Layout('admin.layouts.app')] class extends Component {
     public function requestChanges()
     {
         $this->listing->update(['status' => 'changes_requested']);
+        
+        \App\Services\AuditLogger::log('ListingChangesRequested', "Listing:{$this->listing->id}");
+
+        if ($this->listing->vendor) {
+            $this->listing->vendor->notify(new \App\Notifications\VendorNotification([
+                'title' => 'Listing Needs Changes',
+                'message' => "Your listing '{$this->listing->title}' requires changes before approval.",
+                'category' => 'marketplace',
+                'priority' => 'high'
+            ]));
+        }
+
         session()->flash('success', 'Changes requested. The vendor will be notified.');
         $this->redirect(route('admin.approvals'));
     }
@@ -29,6 +54,18 @@ new #[Layout('admin.layouts.app')] class extends Component {
     public function reject()
     {
         $this->listing->update(['status' => 'rejected']);
+        
+        \App\Services\AuditLogger::log('ListingRejected', "Listing:{$this->listing->id}");
+
+        if ($this->listing->vendor) {
+            $this->listing->vendor->notify(new \App\Notifications\VendorNotification([
+                'title' => 'Listing Rejected',
+                'message' => "Your listing '{$this->listing->title}' was rejected by moderation.",
+                'category' => 'marketplace',
+                'priority' => 'critical'
+            ]));
+        }
+
         session()->flash('success', 'Listing rejected.');
         $this->redirect(route('admin.approvals'));
     }
@@ -40,7 +77,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
             <h1 class="text-2xl font-bold text-zinc-900">Admin Review Workspace</h1>
             <p class="text-sm text-zinc-500 mt-1">Moderation panel for listings pending approval.</p>
         </div>
-        <a href="{{ route('admin.approvals') }}" class="text-sm font-medium text-zinc-600 hover:text-zinc-900 transition-colors">
+        <a href="{{ route('admin.approvals') }}" class="text-sm font-medium text-zinc-600 hover:text-zinc-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             &larr; Back to Queue
         </a>
     </div>
@@ -244,7 +281,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                         <div class="aspect-square bg-zinc-100 rounded-xl border border-zinc-200 overflow-hidden relative group">
                             <img src="{{ Storage::url($img) }}" class="w-full h-full object-cover">
                             @if($index === 0)
-                                <div class="absolute top-2 left-2 bg-indigo-600 text-white text-[10px] font-bold px-2 py-1 rounded-md shadow-sm">Main</div>
+                                <div class="absolute top-2 left-2 bg-sky-600 text-white text-[10px] font-bold px-2 py-1 rounded-md shadow-sm">Main</div>
                             @endif
                         </div>
                     @endforeach
@@ -258,7 +295,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
             @if($listing->video_url)
                 <div class="mt-4">
                     <h4 class="text-sm font-bold text-zinc-900 mb-2">Video Link</h4>
-                    <a href="{{ $listing->video_url }}" target="_blank" class="text-sm text-indigo-600 hover:underline flex items-center gap-2">
+                    <a href="{{ $listing->video_url }}" target="_blank" class="text-sm text-sky-600 hover:underline flex items-center gap-2">
                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"/></svg>
                         {{ $listing->video_url }}
                     </a>
@@ -306,20 +343,20 @@ new #[Layout('admin.layouts.app')] class extends Component {
                 <p class="text-sm text-zinc-400">Your actions will immediately affect marketplace visibility.</p>
             </div>
             <div class="flex flex-wrap items-center gap-3">
-                <button wire:click="approve" wire:confirm="Are you sure you want to approve this listing? It will become visible to the public." class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-sm transition-colors shadow-sm">
+                <button wire:click="approve" wire:confirm="Are you sure you want to approve this listing? It will become visible to the public." class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-sm transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     Approve
                 </button>
-                <button wire:click="requestChanges" class="px-5 py-2.5 bg-zinc-800 border border-amber-500/50 hover:bg-zinc-700 text-amber-400 font-bold rounded-xl text-sm transition-colors shadow-sm">
+                <button wire:click="requestChanges" class="px-5 py-2.5 bg-zinc-800 border border-amber-500/50 hover:bg-zinc-700 text-amber-400 font-bold rounded-xl text-sm transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     Request Changes
                 </button>
-                <button wire:click="reject" wire:confirm="Are you sure you want to reject this listing?" class="px-5 py-2.5 bg-zinc-800 border border-red-500/50 hover:bg-zinc-700 text-red-400 font-bold rounded-xl text-sm transition-colors shadow-sm">
+                <button wire:click="reject" wire:confirm="Are you sure you want to reject this listing?" class="px-5 py-2.5 bg-zinc-800 border border-red-500/50 hover:bg-zinc-700 text-red-400 font-bold rounded-xl text-sm transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     Reject
                 </button>
                 <div class="w-px h-8 bg-zinc-700 mx-2 hidden sm:block"></div>
-                <a href="{{ route('admin.dashboard') }}" class="px-5 py-2.5 bg-white text-zinc-900 hover:bg-zinc-100 font-bold rounded-xl text-sm transition-colors shadow-sm">
+                <a href="{{ route('admin.dashboard') }}" class="px-5 py-2.5 bg-white text-zinc-900 hover:bg-zinc-100 font-bold rounded-xl text-sm transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     Edit Listing
                 </a>
-                <a href="{{ route('admin.approvals') }}" class="px-5 py-2.5 bg-zinc-800 text-zinc-300 hover:bg-zinc-700 font-bold rounded-xl text-sm transition-colors shadow-sm">
+                <a href="{{ route('admin.approvals') }}" class="px-5 py-2.5 bg-zinc-800 text-zinc-300 hover:bg-zinc-700 font-bold rounded-xl text-sm transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     Back to Queue
                 </a>
             </div>

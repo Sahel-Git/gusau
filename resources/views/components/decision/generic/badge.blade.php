@@ -2,7 +2,7 @@
 
 @php
     $classes = match($type) {
-        'primary' => 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400',
+        'primary' => 'bg-sky-50 text-sky-700 dark:bg-sky-900/30 dark:text-sky-400',
         'success' => 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-800',
         'warning' => 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
         'danger'  => 'bg-red-50 text-red-700 dark:bg-red-900/30 dark:text-red-400',

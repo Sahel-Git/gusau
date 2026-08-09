@@ -7,7 +7,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class AdminNotification extends Notification
+class AdminNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 
@@ -45,7 +45,7 @@ class AdminNotification extends Notification
             $message->action($this->data['action_text'], $this->data['action_url']);
         }
 
-        return $message->line('Thank you for using Sahel DigiMart!');
+        return $message->line('Thank you for using SahelEnergy!');
     }
 
     /**
@@ -59,6 +59,8 @@ class AdminNotification extends Notification
             'title' => $this->data['title'] ?? 'Admin Alert',
             'message' => $this->data['message'] ?? '',
             'action_url' => $this->data['action_url'] ?? null,
+            'category' => $this->data['category'] ?? 'admin', // marketplace, account, admin, system
+            'priority' => $this->data['priority'] ?? 'medium', // critical, high, medium, low
             'type' => $this->data['type'] ?? 'system_alert'
         ];
     }

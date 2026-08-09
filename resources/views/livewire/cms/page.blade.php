@@ -36,10 +36,10 @@ new #[Layout('user.layouts.app')] class extends Component {
     <div class="bg-white dark:bg-zinc-900 rounded-3xl shadow-sm border border-zinc-200 dark:border-zinc-800 overflow-hidden">
         <div class="px-6 py-10 md:px-12 md:py-16 border-b border-zinc-100 dark:border-zinc-800">
             <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-white mb-4">{{ $page->title }}</h1>
-            <div class="w-20 h-1.5 bg-indigo-600 rounded-full"></div>
+            <div class="w-20 h-1.5 bg-sky-600 rounded-full"></div>
         </div>
         
-        <div class="px-6 py-8 md:px-12 md:py-12 prose prose-zinc dark:prose-invert max-w-none prose-headings:font-bold prose-a:text-indigo-600 dark:prose-a:text-indigo-400 hover:prose-a:text-indigo-500">
+        <div class="px-6 py-8 md:px-12 md:py-12 prose prose-zinc dark:prose-invert max-w-none prose-headings:font-bold prose-a:text-sky-600 dark:prose-a:text-sky-400 hover:prose-a:text-sky-500">
             {{-- We use raw unescaped output here because CMS content usually contains HTML from editors. 
                  Since this is Admin-generated content only, it's considered safe. --}}
             {!! $page->content !!}

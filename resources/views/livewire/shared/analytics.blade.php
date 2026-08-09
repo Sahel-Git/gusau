@@ -129,7 +129,7 @@ new class extends Component {
         </div>
         @if($this->metrics)
         <div>
-            <select wire:model.live="range" class="bg-white dark:bg-zinc-800 text-sm font-medium text-zinc-700 dark:text-zinc-200 shadow-sm ring-1 ring-inset ring-zinc-300 dark:ring-zinc-700 rounded-lg px-3 py-1.5 focus:border-indigo-500 focus:ring-indigo-500">
+            <select wire:model.live="range" class="bg-white dark:bg-zinc-800 text-sm font-medium text-zinc-700 dark:text-zinc-200 shadow-sm ring-1 ring-inset ring-zinc-300 dark:ring-zinc-700 rounded-lg px-3 py-1.5 focus:border-sky-500 focus:ring-sky-500">
                 <option value="7days">Last 7 Days (Weekly)</option>
                 <option value="30days">Last 30 Days (Monthly)</option>
                 <option value="12months">Last 12 Months (Annual)</option>
@@ -149,13 +149,13 @@ new class extends Component {
             <h3 class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Total Orders (All Time)</h3>
             <p class="text-3xl font-bold text-zinc-900 dark:text-white">{{ $this->metrics->totalOrders }}</p>
         </div>
-        <div class="flex flex-col gap-2 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 bg-indigo-50/50 dark:bg-indigo-900/10">
-            <h3 class="text-sm font-medium text-indigo-600/80 dark:text-indigo-400/80">Revenue (Selected Range)</h3>
-            <p class="text-3xl font-bold text-indigo-700 dark:text-indigo-400">₦{{ number_format($this->metrics->recentRevenue, 2) }}</p>
+        <div class="flex flex-col gap-2 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 bg-sky-50/50 dark:bg-sky-900/10">
+            <h3 class="text-sm font-medium text-sky-600/80 dark:text-sky-400/80">Revenue (Selected Range)</h3>
+            <p class="text-3xl font-bold text-sky-700 dark:text-sky-400">₦{{ number_format($this->metrics->recentRevenue, 2) }}</p>
         </div>
-        <div class="flex flex-col gap-2 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 bg-indigo-50/50 dark:bg-indigo-900/10">
-            <h3 class="text-sm font-medium text-indigo-600/80 dark:text-indigo-400/80">Orders (Selected Range)</h3>
-            <p class="text-3xl font-bold text-indigo-700 dark:text-indigo-400">{{ $this->metrics->recentOrders }}</p>
+        <div class="flex flex-col gap-2 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 bg-sky-50/50 dark:bg-sky-900/10">
+            <h3 class="text-sm font-medium text-sky-600/80 dark:text-sky-400/80">Orders (Selected Range)</h3>
+            <p class="text-3xl font-bold text-sky-700 dark:text-sky-400">{{ $this->metrics->recentOrders }}</p>
         </div>
     </div>
 
@@ -183,7 +183,7 @@ new class extends Component {
                         @endphp
                         
                         <div class="flex-1 flex flex-col items-center gap-2 group">
-                            <div class="relative w-full rounded-t-sm bg-indigo-100 hover:bg-indigo-500 dark:bg-indigo-900/30 dark:hover:bg-indigo-500/80 transition-colors" style="height: {{ $heightPercentage }}%;">
+                            <div class="relative w-full rounded-t-sm bg-sky-100 hover:bg-sky-500 dark:bg-sky-900/30 dark:hover:bg-sky-500/80 transition-colors" style="height: {{ $heightPercentage }}%;">
                                 <div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 bg-zinc-800 text-white text-xs px-2 py-1 rounded shadow pointer-events-none transition-opacity whitespace-nowrap z-10">
                                     ₦{{ number_format($saleAmount, 2) }}
                                 </div>
@@ -226,8 +226,8 @@ new class extends Component {
     @else
     {{-- Educational Empty State --}}
     <div class="rounded-2xl bg-white dark:bg-zinc-900 shadow-sm ring-1 ring-zinc-200 dark:ring-zinc-800 p-8 sm:p-12 text-center flex flex-col items-center max-w-3xl mx-auto mt-8">
-        <div class="h-20 w-20 rounded-full bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center mb-6">
-            <svg class="h-10 w-10 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div class="h-20 w-20 rounded-full bg-sky-50 dark:bg-sky-500/10 flex items-center justify-center mb-6">
+            <svg class="h-10 w-10 text-sky-600 dark:text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
             </svg>
         </div>
@@ -258,7 +258,7 @@ new class extends Component {
             </li>
         </ul>
         
-        <a href="{{ route('business.store') }}" wire:navigate class="rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition-all">
+        <a href="{{ route('business.store') }}" wire:navigate class="rounded-lg bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-sky-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             Set Up Store &rarr;
         </a>
     </div>

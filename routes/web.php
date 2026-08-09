@@ -213,6 +213,7 @@ Route::prefix('admin')
     ->middleware(['auth', 'verified', 'role:admin'])
     ->group(function () {
         Volt::route('dashboard', 'admin.dashboard')->name('dashboard');
+        Volt::route('operational-monitor', 'admin.operational-monitor')->name('operational-monitor');
         Volt::route('analytics', 'admin.analytics.index')->name('analytics.index');
         Volt::route('categories', 'admin.category-manager')->name('categories');
         Volt::route('approvals', 'admin.approval-queue')->name('approvals');

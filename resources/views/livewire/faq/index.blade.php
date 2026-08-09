@@ -25,7 +25,7 @@ new #[Layout('user.layouts.app')] class extends Component {
 
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20" x-data="{ activeAccordion: null }">
     @section('title', 'Frequently Asked Questions - ' . config('app.name', 'Market'))
-    @section('meta_description', 'Find answers to common questions about buying, selling, services, payments, delivery and using Sahel DigiMart.')
+    @section('meta_description', 'Find answers to common questions about buying, selling, services, payments, delivery and using SahelEnergy.')
 
     <div class="text-center mb-12 md:mb-16">
         <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-white mb-4">Frequently Asked Questions</h1>
@@ -44,10 +44,10 @@ new #[Layout('user.layouts.app')] class extends Component {
                         <div class="px-6">
                             <button 
                                 @click="activeAccordion = activeAccordion === {{ $faq->id }} ? null : {{ $faq->id }}"
-                                class="w-full text-left py-5 flex items-center justify-between focus:outline-none group"
+                                class="w-full text-left py-5 flex items-center justify-between focus:outline-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                             >
-                                <span class="font-semibold text-zinc-900 dark:text-zinc-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors pr-4">{{ $faq->question }}</span>
-                                <span class="ml-2 flex-shrink-0 text-zinc-400 group-hover:text-indigo-500 transition-colors">
+                                <span class="font-semibold text-zinc-900 dark:text-zinc-200 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors pr-4">{{ $faq->question }}</span>
+                                <span class="ml-2 flex-shrink-0 text-zinc-400 group-hover:text-sky-500 transition-colors">
                                     <svg class="w-5 h-5 transition-transform duration-200" :class="activeAccordion === {{ $faq->id }} ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                                     </svg>
@@ -81,7 +81,7 @@ new #[Layout('user.layouts.app')] class extends Component {
     {{-- Support Shortcut --}}
     <div class="mt-16 text-center border-t border-zinc-200 dark:border-zinc-800 pt-12">
         <p class="text-zinc-600 dark:text-zinc-400 mb-4">Didn't find what you're looking for?</p>
-        <a href="/contact" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm font-bold rounded-full text-indigo-600 bg-indigo-50 hover:bg-indigo-100 dark:text-indigo-400 dark:bg-indigo-500/10 dark:hover:bg-indigo-500/20 transition-colors ring-1 ring-inset ring-indigo-500/20">
+        <a href="/contact" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm font-bold rounded-full text-sky-600 bg-sky-50 hover:bg-sky-100 dark:text-sky-400 dark:bg-sky-500/10 dark:hover:bg-sky-500/20 transition-colors ring-1 ring-inset ring-sky-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             Contact our support team
         </a>
     </div>

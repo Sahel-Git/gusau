@@ -53,7 +53,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
             <p class="text-sm text-zinc-500 mt-1">Review evidence, verify physical locations, and manage business trust states.</p>
         </div>
         <div class="flex gap-2">
-            <a href="{{ route('admin.dashboard') }}" wire:navigate class="rounded-xl border border-zinc-200 dark:border-zinc-800 px-4 py-2 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition">
+            <a href="{{ route('admin.dashboard') }}" wire:navigate class="rounded-xl border border-zinc-200 dark:border-zinc-800 px-4 py-2 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                 &larr; Admin Dashboard
             </a>
         </div>
@@ -68,9 +68,9 @@ new #[Layout('admin.layouts.app')] class extends Component {
             <span class="text-xs font-semibold text-zinc-500 block">Pending Identity</span>
             <span class="text-2xl font-black text-zinc-900 dark:text-white mt-1 block">{{ $stats['pending_identity'] }}</span>
         </div>
-        <div class="rounded-2xl border border-indigo-200 dark:border-indigo-800/40 bg-indigo-50/20 dark:bg-indigo-950/10 p-4 shadow-sm">
-            <span class="text-xs font-semibold text-indigo-650 dark:text-indigo-400 block">Pending Regs</span>
-            <span class="text-2xl font-black text-indigo-700 dark:text-indigo-350 mt-1 block">{{ $stats['pending_registration'] }}</span>
+        <div class="rounded-2xl border border-sky-200 dark:border-sky-800/40 bg-sky-50/20 dark:bg-sky-950/10 p-4 shadow-sm">
+            <span class="text-xs font-semibold text-sky-650 dark:text-sky-400 block">Pending Regs</span>
+            <span class="text-2xl font-black text-sky-700 dark:text-sky-350 mt-1 block">{{ $stats['pending_registration'] }}</span>
         </div>
         <div class="rounded-2xl border border-teal-200 dark:border-teal-800/40 bg-teal-50/20 dark:bg-teal-950/10 p-4 shadow-sm">
             <span class="text-xs font-semibold text-teal-650 dark:text-teal-400 block">Pending Locations</span>
@@ -120,13 +120,13 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                     <td class="p-4 text-zinc-650 dark:text-zinc-300">{{ $store->user->name ?? 'N/A' }}</td>
                                     <td class="p-4 text-zinc-550">{{ $store->state ?? 'N/A' }} / {{ $store->lga ?? 'N/A' }}</td>
                                     <td class="p-4">
-                                        <span class="inline-flex items-center rounded-full bg-indigo-50 dark:bg-indigo-500/10 px-2 py-0.5 text-xs font-semibold text-indigo-700 dark:text-indigo-400">
+                                        <span class="inline-flex items-center rounded-full bg-sky-50 dark:bg-sky-500/10 px-2 py-0.5 text-xs font-semibold text-sky-700 dark:text-sky-400">
                                             Level {{ $ts['current_level'] }}
                                         </span>
                                     </td>
                                     <td class="p-4 text-xs text-zinc-500">{{ $store->updated_at->format('M d, Y h:i A') }}</td>
                                     <td class="p-4 text-right">
-                                        <a href="{{ route('admin.stores.show', $store->id) }}" wire:navigate class="inline-flex items-center rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-550 transition">
+                                        <a href="{{ route('admin.stores.show', $store->id) }}" wire:navigate class="inline-flex items-center rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-sky-550 transition">
                                             Review in Store →
                                         </a>
                                     </td>
@@ -171,7 +171,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                     <td class="p-4 font-semibold text-xs capitalize text-teal-650 dark:text-teal-400">{{ str_replace('_', ' ', $store->location_verification_method) }}</td>
                                     <td class="p-4 text-xs text-zinc-500">{{ $store->updated_at->format('M d, Y h:i A') }}</td>
                                     <td class="p-4 text-right">
-                                        <a href="{{ route('admin.stores.show', $store->id) }}" wire:navigate class="inline-flex items-center rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-550 transition">
+                                        <a href="{{ route('admin.stores.show', $store->id) }}" wire:navigate class="inline-flex items-center rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-sky-550 transition">
                                             Review in Store →
                                         </a>
                                     </td>
@@ -221,7 +221,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                     </td>
                                     <td class="p-4 text-xs text-zinc-500">{{ $store->updated_at->format('M d, Y h:i A') }}</td>
                                     <td class="p-4 text-right">
-                                        <a href="{{ route('admin.stores.show', $store->id) }}" wire:navigate class="inline-flex items-center rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-550 transition">
+                                        <a href="{{ route('admin.stores.show', $store->id) }}" wire:navigate class="inline-flex items-center rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-sky-550 transition">
                                             Review in Store →
                                         </a>
                                     </td>

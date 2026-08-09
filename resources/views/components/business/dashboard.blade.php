@@ -52,9 +52,9 @@
     
     {{-- Store Header --}}
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800/50 p-6 shadow-sm relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-r from-indigo-500/10 to-transparent pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-sky-500/10 to-transparent pointer-events-none"></div>
         <div class="relative z-10 flex items-center gap-4">
-            <div class="h-16 w-16 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-2xl font-bold shadow-indigo-500/30 shadow-lg">
+            <div class="h-16 w-16 rounded-xl bg-sky-600 text-white flex items-center justify-center text-2xl font-bold shadow-sky-500/30 shadow-lg">
                 {{ substr(Auth::user()->name, 0, 1) }}
             </div>
             <div>
@@ -116,7 +116,7 @@
         <x-business.stat 
             title="Open Quotes" 
             value="{{ $metrics['openQuotes'] }}" 
-            iconColor="purple" 
+            iconColor="sky" 
             subtitle="Available opportunities">
             <x-slot name="icon">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
@@ -126,7 +126,7 @@
         <x-business.stat 
             title="Won Projects" 
             value="{{ $metrics['wonProjects'] }}" 
-            iconColor="indigo" 
+            iconColor="sky" 
             subtitle="Accepted by customers">
             <x-slot name="icon">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -140,7 +140,7 @@
         <div class="lg:col-span-2 rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 border dark:border-zinc-800/50 overflow-hidden">
             <div class="border-b border-zinc-200 px-6 py-5 dark:border-zinc-800 flex justify-between items-center bg-zinc-50 dark:bg-zinc-900/50">
                 <h2 class="text-lg font-bold text-zinc-900 dark:text-white">Recent Sales</h2>
-                <a href="#" class="text-sm font-semibold text-indigo-600 hover:text-indigo-500 transition-colors">View all &rarr;</a>
+                <a href="#" class="text-sm font-semibold text-sky-600 hover:text-sky-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">View all &rarr;</a>
             </div>
             
             @if($metrics['recentSales']->isEmpty())
@@ -202,7 +202,7 @@
                 </div>
                 <div class="flex justify-between items-center pb-4 border-b border-zinc-100 dark:border-zinc-800">
                     <span class="text-sm text-zinc-600 dark:text-zinc-400">Accepted Quotes</span>
-                    <span class="font-bold text-indigo-600 dark:text-indigo-400">{{ $metrics['wonProjects'] }}</span>
+                    <span class="font-bold text-sky-600 dark:text-sky-400">{{ $metrics['wonProjects'] }}</span>
                 </div>
                 <div class="flex justify-between items-center">
                     <span class="text-sm text-zinc-600 dark:text-zinc-400">Expiring Opportunities</span>
@@ -211,7 +211,7 @@
             </div>
 
             <div class="p-6 pt-0 mt-auto">
-                <a wire:navigate href="#" class="w-full flex items-center justify-center gap-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-4 py-2.5 text-sm font-semibold text-white dark:text-zinc-900 shadow-sm hover:bg-zinc-800 dark:hover:bg-white transition-all">
+                <a wire:navigate href="#" class="w-full flex items-center justify-center gap-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-4 py-2.5 text-sm font-semibold text-white dark:text-zinc-900 shadow-sm hover:bg-zinc-800 dark:hover:bg-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     View Quotes &rarr;
                 </a>
             </div>

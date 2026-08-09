@@ -233,8 +233,8 @@ new #[Layout('admin.layouts.app')] class extends Component {
                         </div>
                     </div>
                     <div class="bg-zinc-50 dark:bg-zinc-800/50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 border-t border-zinc-200 dark:border-zinc-800">
-                        <button type="button" wire:click="deleteMessage" class="inline-flex w-full justify-center rounded-lg bg-red-600 px-3 py-2 text-sm font-bold text-white shadow-sm hover:bg-red-500 sm:ml-3 sm:w-auto transition-colors">Yes, delete it</button>
-                        <button type="button" wire:click="closeDeleteModal" class="mt-3 inline-flex w-full justify-center rounded-lg bg-white dark:bg-zinc-900 px-3 py-2 text-sm font-bold text-zinc-900 dark:text-white shadow-sm ring-1 ring-inset ring-zinc-300 dark:ring-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 sm:mt-0 sm:w-auto transition-colors">Cancel</button>
+                        <button type="button" wire:click="deleteMessage" class="inline-flex w-full justify-center rounded-lg bg-red-600 px-3 py-2 text-sm font-bold text-white shadow-sm hover:bg-red-500 sm:ml-3 sm:w-auto transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Yes, delete it</button>
+                        <button type="button" wire:click="closeDeleteModal" class="mt-3 inline-flex w-full justify-center rounded-lg bg-white dark:bg-zinc-900 px-3 py-2 text-sm font-bold text-zinc-900 dark:text-white shadow-sm ring-1 ring-inset ring-zinc-300 dark:ring-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 sm:mt-0 sm:w-auto transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Cancel</button>
                     </div>
                 </div>
             </div>
@@ -251,7 +251,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                     @if($viewingMessage)
                         <div class="px-6 py-5 border-b border-zinc-200 dark:border-zinc-800 flex justify-between items-center bg-zinc-50 dark:bg-zinc-800/50">
                             <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Message Details</h3>
-                            <button type="button" wire:click="closeViewModal" class="text-zinc-400 hover:text-zinc-500 dark:hover:text-zinc-300">
+                            <button type="button" wire:click="closeViewModal" class="text-zinc-400 hover:text-zinc-500 dark:hover:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300">
                                 <span class="sr-only">Close</span>
                                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
                             </button>
@@ -310,12 +310,12 @@ new #[Layout('admin.layouts.app')] class extends Component {
                                     <div class="w-px h-6 bg-zinc-300 dark:bg-zinc-700 mx-2"></div>
 
                                     @if($viewingMessage->status === 'new')
-                                        <button wire:click="updateStatus('in_progress')" class="px-3 py-1 text-xs font-bold rounded-lg bg-yellow-600 text-white hover:bg-yellow-500 transition-colors shadow-sm">Mark In Progress</button>
+                                        <button wire:click="updateStatus('in_progress')" class="px-3 py-1 text-xs font-bold rounded-lg bg-yellow-600 text-white hover:bg-yellow-500 transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Mark In Progress</button>
                                     @elseif($viewingMessage->status === 'in_progress')
-                                        <button wire:click="updateStatus('resolved')" class="px-3 py-1 text-xs font-bold rounded-lg bg-emerald-600 text-white hover:bg-emerald-500 transition-colors shadow-sm">Mark Resolved</button>
+                                        <button wire:click="updateStatus('resolved')" class="px-3 py-1 text-xs font-bold rounded-lg bg-emerald-600 text-white hover:bg-emerald-500 transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Mark Resolved</button>
                                     @elseif($viewingMessage->status === 'resolved')
-                                        <button wire:click="updateStatus('closed')" class="px-3 py-1 text-xs font-bold rounded-lg bg-zinc-600 text-white hover:bg-zinc-500 transition-colors shadow-sm">Close Ticket</button>
-                                        <button wire:click="updateStatus('in_progress')" class="px-3 py-1 text-xs font-bold rounded-lg bg-yellow-600 text-white hover:bg-yellow-500 transition-colors shadow-sm">Re-open (In Progress)</button>
+                                        <button wire:click="updateStatus('closed')" class="px-3 py-1 text-xs font-bold rounded-lg bg-zinc-600 text-white hover:bg-zinc-500 transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Close Ticket</button>
+                                        <button wire:click="updateStatus('in_progress')" class="px-3 py-1 text-xs font-bold rounded-lg bg-yellow-600 text-white hover:bg-yellow-500 transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">Re-open (In Progress)</button>
                                     @elseif($viewingMessage->status === 'closed')
                                         <span class="text-sm text-zinc-500 italic">This message is closed.</span>
                                     @endif
