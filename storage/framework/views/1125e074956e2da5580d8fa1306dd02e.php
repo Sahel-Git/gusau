@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Auth;
 <?php $component->withAttributes(['position' => 'bottom','align' => 'end']); ?>
 <?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::processComponentKey($component); ?>
 
-        <button wire:click="loadNotifications" class="relative p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus:outline-none">
+        <button wire:click="loadNotifications" class="relative p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             <?php if (isset($component)) { $__componentOriginalc7d5f44bf2a2d803ed0b55f72f1f82e2 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginalc7d5f44bf2a2d803ed0b55f72f1f82e2 = $attributes; } ?>
 <?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'e60dd9d2c3a62d619c9acb38f20d5aa5::icon.index','data' => ['name' => 'bell','class' => 'w-5 h-5 text-zinc-600 dark:text-zinc-300']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
@@ -63,9 +63,12 @@ use Illuminate\Support\Facades\Auth;
 
             <div class="px-4 py-3 border-b border-zinc-200 dark:border-zinc-700/50 bg-zinc-50/50 dark:bg-zinc-800/50 flex justify-between items-center">
                 <span class="font-semibold text-sm text-zinc-900 dark:text-white">Notifications</span>
-                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($unreadCount > 0): ?>
-                    <span class="text-xs font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/10 px-2 py-0.5 rounded-full"><?php echo e($unreadCount); ?> unread</span>
-                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                <div class="flex items-center gap-2">
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($unreadCount > 0): ?>
+                        <button wire:click.stop="markAllAsRead" class="text-xs font-semibold text-zinc-500 hover:text-sky-600 dark:hover:text-sky-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded px-1">Mark all read</button>
+                        <span class="text-xs font-medium text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-500/10 px-2 py-0.5 rounded-full"><?php echo e($unreadCount); ?> unread</span>
+                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                </div>
             </div>
 
             <div class="max-h-[360px] overflow-y-auto">
@@ -87,25 +90,43 @@ use Illuminate\Support\Facades\Auth;
                 <?php else: ?>
                     <ul class="divide-y divide-zinc-100 dark:divide-zinc-800">
                         <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $latestNotifications; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $notification): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
+                            <?php
+                                $priorityColors = [
+                                    'critical' => 'bg-red-500',
+                                    'high' => 'bg-amber-500',
+                                    'medium' => 'bg-sky-500',
+                                    'low' => 'bg-zinc-400'
+                                ];
+                                $categoryNames = [
+                                    'marketplace' => 'Marketplace',
+                                    'account' => 'Account',
+                                    'admin' => 'Admin',
+                                    'system' => 'System',
+                                    'store' => 'Store'
+                                ];
+                                $priority = $notification['priority'] ?? 'medium';
+                                $category = $notification['category'] ?? 'system';
+                                $dotColor = $priorityColors[$priority] ?? 'bg-sky-500';
+                            ?>
                             <li>
-                                <button wire:click="markAsReadAndRedirect('<?php echo e($notification['id']); ?>', '<?php echo e($notification['action_url']); ?>')" class="w-full text-left p-4 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors <?php echo e($notification['is_unread'] ? 'bg-indigo-50/30 dark:bg-indigo-900/10' : ''); ?>">
+                                <button wire:click="markAsReadAndRedirect('<?php echo e($notification['id']); ?>', '<?php echo e($notification['action_url']); ?>')" class="w-full text-left p-4 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors <?php echo e($notification['is_unread'] ? 'bg-sky-50/30 dark:bg-sky-900/10' : ''); ?> focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                     <div class="flex gap-3">
                                         <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($notification['is_unread']): ?>
                                             <div class="flex-shrink-0 mt-1.5">
-                                                <div class="h-2 w-2 rounded-full bg-indigo-500"></div>
+                                                <div class="h-2 w-2 rounded-full <?php echo e($dotColor); ?>" title="<?php echo e(ucfirst($priority)); ?> Priority"></div>
                                             </div>
                                         <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                                         <div class="flex-1 min-w-0">
-                                            <p class="text-sm font-semibold text-zinc-900 dark:text-white truncate">
+                                            <div class="flex justify-between items-start gap-2 mb-0.5">
+                                                <span class="text-[9px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500"><?php echo e($categoryNames[$category] ?? ucfirst($category)); ?></span>
+                                                <span class="text-[10px] text-zinc-400 dark:text-zinc-500"><?php echo e($notification['created_at']); ?></span>
+                                            </div>
+                                            <p class="text-sm font-bold text-zinc-900 dark:text-white truncate">
                                                 <?php echo e($notification['title']); ?>
 
                                             </p>
                                             <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5 line-clamp-2">
                                                 <?php echo e($notification['message']); ?>
-
-                                            </p>
-                                            <p class="text-[10px] text-zinc-500 dark:text-zinc-500 mt-1.5">
-                                                <?php echo e($notification['created_at']); ?>
 
                                             </p>
                                         </div>
@@ -118,7 +139,7 @@ use Illuminate\Support\Facades\Auth;
             </div>
 
             <div class="p-2 border-t border-zinc-200 dark:border-zinc-700/50 bg-zinc-50/50 dark:bg-zinc-800/50">
-                <a href="<?php echo e(route('notifications.index')); ?>" class="block w-full text-center px-4 py-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 rounded-md hover:bg-indigo-50 dark:hover:bg-indigo-500/10 transition-colors">
+                <a href="<?php echo e(route('notifications.index')); ?>" class="block w-full text-center px-4 py-2 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 rounded-md hover:bg-sky-50 dark:hover:bg-sky-500/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     View all notifications
                 </a>
             </div>

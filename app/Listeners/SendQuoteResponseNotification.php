@@ -34,7 +34,7 @@ class SendQuoteResponseNotification implements ShouldQueue
             'title' => 'New Quote Response',
             'message' => 'Vendor ' . $vendor->name . ' has submitted a response to your quote request "' . $quoteRequest->title . '".',
             'action_text' => 'View Response',
-            'action_url' => url('/quotes/' . $quoteRequest->id),
+            'action_url' => route('user.quotes.show', $quoteRequest->id),
             'type' => 'quote_response_received',
             'category' => 'marketplace',
             'priority' => 'high'

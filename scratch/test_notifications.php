@@ -11,7 +11,7 @@ use App\Services\NotificationService;
 use App\Notifications\UserNotification;
 use Illuminate\Support\Facades\DB;
 
-echo "--- SAHEL DIGIMART NOTIFICATION VALIDATION ---\n\n";
+echo "--- SahelEnergy NOTIFICATION VALIDATION ---\n\n";
 
 DB::beginTransaction();
 

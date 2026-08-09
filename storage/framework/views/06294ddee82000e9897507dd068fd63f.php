@@ -25,7 +25,7 @@
 <?php $component->withAttributes(['x-show' => 'sidebarOpen','x-transition' => true,'class' => 'border-r '.e($sidebarBgClass).'']); ?>
 <?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::processComponentKey($component); ?>
 
-        <button class="lg:hidden" @click="sidebarOpen = false">
+        <button class="lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" @click="sidebarOpen = false">
             <?php if (isset($component)) { $__componentOriginalc7d5f44bf2a2d803ed0b55f72f1f82e2 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginalc7d5f44bf2a2d803ed0b55f72f1f82e2 = $attributes; } ?>
 <?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'e60dd9d2c3a62d619c9acb38f20d5aa5::icon.index','data' => ['name' => 'x-mark','class' => 'w-6 h-6']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
@@ -52,17 +52,17 @@
 
         <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(auth()->guard()->check()): ?>
             <a href="<?php echo e(route('dashboard')); ?>"
-                class="ml-1 flex items-center space-x-2 mb-4" wire:navigate>
+                class="ml-1 flex items-center space-x-2 mb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:navigate class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
         <?php else: ?>
-                <a href="<?php echo e(route('home')); ?>" class="ml-1 flex items-center space-x-2 mb-4" wire:navigate>
+                <a href="<?php echo e(route('home')); ?>" class="ml-1 flex items-center space-x-2 mb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:navigate>
             <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
                 <div
-                    class="h-8 w-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-black text-xl shadow-md">
+                    class="h-8 w-8 rounded-lg bg-sky-600 flex items-center justify-center text-white font-black text-xl shadow-md">
                 </div>
 
                 <span class="font-extrabold text-xl tracking-tight text-zinc-900 dark:text-white hidden lg:block">
-                    Sahel <span class="text-indigo-600 dark:text-indigo-400">DigiMart</span>
+                    Sahel <span class="text-sky-600 dark:text-sky-400">DigiMart</span>
                 </span>
             </a>
 

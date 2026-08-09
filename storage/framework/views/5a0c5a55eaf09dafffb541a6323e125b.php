@@ -70,7 +70,7 @@ unset($__defined_vars, $__key, $__value); ?>
 <?php unset($__componentOriginal1b6467b07b302021134396bbd98e74a9); ?>
 <?php endif; ?>
         <!-- Desktop Sidebar Toggle -->
-        <button class="hidden lg:block text-zinc-600 dark:text-zinc-300" @click="sidebarOpen = !sidebarOpen">
+        <button class="hidden lg:block text-zinc-600 dark:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" @click="sidebarOpen = !sidebarOpen">
             <?php if (isset($component)) { $__componentOriginalc7d5f44bf2a2d803ed0b55f72f1f82e2 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginalc7d5f44bf2a2d803ed0b55f72f1f82e2 = $attributes; } ?>
 <?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'e60dd9d2c3a62d619c9acb38f20d5aa5::icon.index','data' => ['name' => 'bars-3','class' => 'w-6 h-6']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
@@ -96,11 +96,11 @@ unset($__defined_vars, $__key, $__value); ?>
         </button>
     <?php else: ?>
         <!-- Logo for Sidebar-Free Workspaces -->
-        <a href="<?php echo e(route('user.dashboard')); ?>" class="flex items-center space-x-2 mr-4" wire:navigate>
-            <div class="h-8 w-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-black text-xl shadow-md">
+        <a href="<?php echo e(route('user.dashboard')); ?>" class="flex items-center space-x-2 mr-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" wire:navigate>
+            <div class="h-8 w-8 rounded-lg bg-sky-600 flex items-center justify-center text-white font-black text-xl shadow-md">
             </div>
             <span class="font-extrabold text-xl tracking-tight text-zinc-900 dark:text-white">
-                Sahel <span class="text-indigo-600 dark:text-indigo-400">DigiMart</span>
+                Sahel <span class="text-sky-600 dark:text-sky-400">DigiMart</span>
             </span>
         </a>
     <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
@@ -108,7 +108,7 @@ unset($__defined_vars, $__key, $__value); ?>
     <!-- Search Bar -->
     <div class="flex-1 max-w-md hidden sm:block">
         <input type="text" placeholder="Search..."
-            class="w-full px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            class="w-full px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
     </div>
 
     <?php if (isset($component)) { $__componentOriginal4a4f7aa062a095c651c2f80bb685a42a = $component; } ?>
@@ -193,7 +193,7 @@ unset($__split);
 ?>
 
         <!-- Messages -->
-        <button class="relative text-zinc-600 dark:text-zinc-300">
+        <button class="relative text-zinc-600 dark:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             <?php if (isset($component)) { $__componentOriginalc7d5f44bf2a2d803ed0b55f72f1f82e2 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginalc7d5f44bf2a2d803ed0b55f72f1f82e2 = $attributes; } ?>
 <?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'e60dd9d2c3a62d619c9acb38f20d5aa5::icon.index','data' => ['name' => 'chat-bubble-left-right','class' => 'w-5 h-5']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
@@ -216,7 +216,7 @@ unset($__split);
 <?php $component = $__componentOriginalc7d5f44bf2a2d803ed0b55f72f1f82e2; ?>
 <?php unset($__componentOriginalc7d5f44bf2a2d803ed0b55f72f1f82e2); ?>
 <?php endif; ?>
-            <span class="absolute -top-1 -right-1 bg-indigo-500 text-white text-xs rounded-full px-1">
+            <span class="absolute -top-1 -right-1 bg-sky-500 text-white text-xs rounded-full px-1">
                 2
             </span>
         </button>
