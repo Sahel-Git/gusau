@@ -60,7 +60,7 @@ new #[Layout('components.layouts.app')] class extends Component {
         ]);
 
         // Note: vendor_id database column is kept as-is to satisfy database schemas (Rule 9)
-        QuoteResponse::create([
+        $quoteResponse = QuoteResponse::create([
             'quote_request_id' => $quoteRequest->id,
             'vendor_id' => $businessUserId,
             'price' => $validated['price'],
@@ -75,6 +75,8 @@ new #[Layout('components.layouts.app')] class extends Component {
         if ($quoteRequest->status === 'pending') {
             $quoteRequest->update(['status' => 'active']);
         }
+
+        \App\Events\QuoteResponseSubmitted::dispatch($quoteResponse);
 
         session()->flash('success', 'Your quote proposal has been submitted successfully.');
         return $this->redirect(route($this->routePrefix . '.index'), navigate: true);

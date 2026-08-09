@@ -22,7 +22,7 @@ class QuoteRequestController extends Controller
             'description' => 'required|string|max:3000',
         ]);
 
-        QuoteRequest::create([
+        $quoteRequest = QuoteRequest::create([
             'user_id' => auth()->id(),
             'title' => $validated['need'],
             'location' => $validated['location'],
@@ -34,6 +34,8 @@ class QuoteRequestController extends Controller
                 'description' => $validated['description'],
             ],
         ]);
+
+        \App\Events\QuoteRequestSubmitted::dispatch($quoteRequest);
 
         return redirect()->route('quote.request')->with('success', 'Your quote request has been submitted successfully.');
     }
