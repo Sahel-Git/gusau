@@ -16,7 +16,19 @@ class RoleMiddleware
      */
     public function handle(Request $request, Closure $next, string $role): Response
     {
-        if (!Auth::check() || Auth::user()->role !== $role) {
+        if (!Auth::check()) {
+            abort(403, 'Unauthorized access.');
+        }
+
+        $user = Auth::user();
+
+        if ($user->role !== $role) {
+            // Modern vendors have role 'user' and capability 'business'.
+            // Allow them to access legacy 'vendor' routes to trigger redirects.
+            if ($role === 'vendor' && $user->capabilities()->where('name', \App\Constants\CapabilityName::BUSINESS)->exists()) {
+                return $next($request);
+            }
+
             abort(403, 'Unauthorized access.');
         }
 
