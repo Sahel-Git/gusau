@@ -24,16 +24,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        \Illuminate\Support\Facades\Event::listen(
-            \App\Events\QuoteRequestSubmitted::class,
-            \App\Listeners\SendQuoteRequestNotification::class
-        );
-        \Illuminate\Support\Facades\Event::listen(
-            \App\Events\QuoteResponseSubmitted::class,
-            \App\Listeners\SendQuoteResponseNotification::class
-        );
+
+
+
 
         Order::observe(OrderObserver::class);
+        \App\Models\Listing::observe(\App\Observers\ListingObserver::class);
+        \App\Models\Store::observe(\App\Observers\StoreObserver::class);
+        \App\Models\ServiceBooking::observe(\App\Observers\ServiceBookingObserver::class);
 
         \Illuminate\Auth\Notifications\ResetPassword::toMailUsing(function (object $notifiable, string $token) {
             $firstName = $notifiable->first_name ?? null;

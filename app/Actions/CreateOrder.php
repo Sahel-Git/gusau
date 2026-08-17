@@ -79,6 +79,16 @@ class CreateOrder
                 $lockedListing->decrement('stock', $quantity);
             }
 
+            // Dispatch Event
+            \App\Events\OrderPlaced::dispatch($order);
+
+            // Audit Logging
+            \App\Services\AuditLogger::log(
+                action: 'OrderCreated',
+                target: "Order:{$order->id}",
+                context: ['amount' => $totalAmount, 'buyer_id' => $buyer->id]
+            );
+
             return $order;
         });
     }

@@ -60,7 +60,7 @@ class UserNotification extends Notification implements ShouldQueue
             'message' => $this->data['message'] ?? '',
             'action_url' => $this->data['action_url'] ?? null,
             'category' => $this->data['category'] ?? 'marketplace',
-            'priority' => $this->data['priority'] ?? 'medium',
+            'priority' => $this->data['priority'] ?? 'normal',
             'type' => $this->data['type'] ?? 'user_alert'
         ];
     }

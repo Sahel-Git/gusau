@@ -2,7 +2,7 @@
 
 namespace App\Listeners;
 
-use App\Events\UserRegistered;
+use Illuminate\Auth\Events\Registered;
 use App\Services\NotificationService;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
@@ -22,7 +22,7 @@ class SendUserRegistrationNotification implements ShouldQueue
     /**
      * Handle the event.
      */
-    public function handle(UserRegistered $event): void
+    public function handle(Registered $event): void
     {
         $user = $event->user;
 

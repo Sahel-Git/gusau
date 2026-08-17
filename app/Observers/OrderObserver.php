@@ -20,6 +20,36 @@ class OrderObserver
      */
     public function updated(Order $order): void
     {
+        if ($order->isDirty('status')) {
+            $notificationService = app(\App\Services\NotificationService::class);
+            $customer = $order->user;
+
+            $statusMessages = [
+                'processing' => 'Your order #' . $order->id . ' is now being processed.',
+                'completed' => 'Your order #' . $order->id . ' has been completed.',
+                'cancelled' => 'Your order #' . $order->id . ' has been cancelled.',
+                'refunded' => 'Your order #' . $order->id . ' has been refunded.',
+            ];
+
+            if (isset($statusMessages[$order->status]) && $customer) {
+                $notificationService->sendToUser($customer, [
+                    'title' => 'Order Status Update',
+                    'message' => $statusMessages[$order->status],
+                    'action_text' => 'View Order',
+                    'action_url' => url('/user/orders'), // Debt fallback
+                    'type' => 'order_status_updated',
+                    'category' => 'order',
+                    'priority' => 'normal'
+                ]);
+
+                \App\Services\AuditLogger::log(
+                    action: 'OrderStatusUpdated',
+                    target: "Order:{$order->id}",
+                    context: ['status' => $order->status]
+                );
+            }
+        }
+
         if ($order->isDirty('status') && $order->status === 'completed') {
             // Loop over items and set vendor order parameters
             foreach ($order->items as $item) {

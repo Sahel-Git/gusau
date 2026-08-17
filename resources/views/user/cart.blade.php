@@ -1,4 +1,4 @@
-@extends('user.layouts.app')
+@extends('user.layouts.workspace')
 
 @section('content')
 <div style="max-width: 1200px; margin: 0 auto; padding: 2rem 1rem;">

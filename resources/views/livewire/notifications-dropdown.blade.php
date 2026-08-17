@@ -52,6 +52,14 @@ new class extends Component {
         }
     }
 
+    public function clearAll()
+    {
+        Auth::user()->notifications()->delete();
+        $this->updateUnreadCount();
+        $this->hasLoaded = false;
+        $this->loadNotifications();
+    }
+
     public function markAllAsRead()
     {
         Auth::user()->unreadNotifications->markAsRead();
@@ -76,6 +84,9 @@ new class extends Component {
             <div class="px-4 py-3 border-b border-zinc-200 dark:border-zinc-700/50 bg-zinc-50/50 dark:bg-zinc-800/50 flex justify-between items-center">
                 <span class="font-semibold text-sm text-zinc-900 dark:text-white">Notifications</span>
                 <div class="flex items-center gap-2">
+                    @if(Auth::user()->notifications()->count() > 0)
+                        <button wire:click.stop="clearAll" wire:confirm="Are you sure you want to permanently clear all notifications?" class="text-xs font-semibold text-red-500 hover:text-red-600 dark:hover:text-red-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded px-1">Clear all</button>
+                    @endif
                     @if($unreadCount > 0)
                         <button wire:click.stop="markAllAsRead" class="text-xs font-semibold text-zinc-500 hover:text-sky-600 dark:hover:text-sky-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded px-1">Mark all read</button>
                         <span class="text-xs font-medium text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-500/10 px-2 py-0.5 rounded-full">{{ $unreadCount }} unread</span>

@@ -59,16 +59,8 @@ new class extends Component {
             $quoteRequest->update(['status' => 'active']);
         }
 
-        // Notify Customer (Asynchronous Queue)
-        if ($quoteRequest->user) {
-            $quoteRequest->user->notify(new \App\Notifications\UserNotification([
-                'title' => 'New Quote Response Received',
-                'message' => 'A vendor has responded to your quote request: ' . $quoteRequest->title,
-                'action_url' => route('user.quotes.show', $quoteRequest->id),
-                'category' => 'marketplace',
-                'priority' => 'high'
-            ]));
-        }
+        // Notify Customer (Asynchronous Queue via Event)
+        \App\Events\QuoteResponseSubmitted::dispatch($response);
 
         // Audit Logging
         \App\Services\AuditLogger::log(

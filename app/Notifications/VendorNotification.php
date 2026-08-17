@@ -60,7 +60,7 @@ class VendorNotification extends Notification implements ShouldQueue
             'message' => $this->data['message'] ?? '',
             'action_url' => $this->data['action_url'] ?? null,
             'category' => $this->data['category'] ?? 'store',
-            'priority' => $this->data['priority'] ?? 'medium',
+            'priority' => $this->data['priority'] ?? 'normal',
             'type' => $this->data['type'] ?? 'vendor_alert'
         ];
     }

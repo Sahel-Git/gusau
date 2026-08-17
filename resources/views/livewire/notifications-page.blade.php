@@ -24,6 +24,11 @@ new class extends Component {
         }
     }
 
+    public function clearAll()
+    {
+        Auth::user()->notifications()->delete();
+    }
+
     public function markAllAsRead()
     {
         Auth::user()->unreadNotifications->markAsRead();
@@ -40,11 +45,18 @@ new class extends Component {
 <div class="flex flex-col gap-6 w-full max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center mb-4">
         <h1 class="text-2xl font-bold text-zinc-900 dark:text-white">Notifications</h1>
-        @if(Auth::user()->unreadNotifications->count() > 0)
-            <button wire:click="markAllAsRead" class="text-sm font-medium text-sky-600 hover:text-sky-500 dark:text-sky-400 dark:hover:text-sky-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
-                Mark all as read
-            </button>
-        @endif
+        <div class="flex items-center gap-4">
+            @if(Auth::user()->unreadNotifications->count() > 0)
+                <button wire:click="markAllAsRead" class="text-sm font-medium text-sky-600 hover:text-sky-500 dark:text-sky-400 dark:hover:text-sky-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+                    Mark all as read
+                </button>
+            @endif
+            @if(Auth::user()->notifications()->count() > 0)
+                <button wire:click="clearAll" wire:confirm="Are you sure you want to permanently clear all notifications?" class="text-sm font-bold text-red-600 hover:text-red-500 dark:text-red-400 dark:hover:text-red-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+                    Clear All
+                </button>
+            @endif
+        </div>
     </div>
 
     <div class="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-zinc-200 dark:border-zinc-800 overflow-hidden">

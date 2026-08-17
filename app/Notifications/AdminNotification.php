@@ -60,7 +60,7 @@ class AdminNotification extends Notification implements ShouldQueue
             'message' => $this->data['message'] ?? '',
             'action_url' => $this->data['action_url'] ?? null,
             'category' => $this->data['category'] ?? 'admin', // marketplace, account, admin, system
-            'priority' => $this->data['priority'] ?? 'medium', // critical, high, medium, low
+            'priority' => $this->data['priority'] ?? 'normal', // critical, high, normal, low
             'type' => $this->data['type'] ?? 'system_alert'
         ];
     }

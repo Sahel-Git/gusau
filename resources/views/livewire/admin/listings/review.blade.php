@@ -18,15 +18,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
         
         \App\Services\AuditLogger::log('ListingApproved', "Listing:{$this->listing->id}");
         
-        if ($this->listing->vendor) {
-            $this->listing->vendor->notify(new \App\Notifications\VendorNotification([
-                'title' => 'Listing Approved',
-                'message' => "Your listing '{$this->listing->title}' has been approved and is now live.",
-                'category' => 'marketplace',
-                'priority' => 'high',
-                'action_url' => route('listing.show', $this->listing->slug)
-            ]));
-        }
+
 
         session()->flash('success', 'Listing has been approved successfully.');
         $this->redirect(route('admin.approvals'));
@@ -38,14 +30,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
         
         \App\Services\AuditLogger::log('ListingChangesRequested', "Listing:{$this->listing->id}");
 
-        if ($this->listing->vendor) {
-            $this->listing->vendor->notify(new \App\Notifications\VendorNotification([
-                'title' => 'Listing Needs Changes',
-                'message' => "Your listing '{$this->listing->title}' requires changes before approval.",
-                'category' => 'marketplace',
-                'priority' => 'high'
-            ]));
-        }
+
 
         session()->flash('success', 'Changes requested. The vendor will be notified.');
         $this->redirect(route('admin.approvals'));
@@ -57,14 +42,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
         
         \App\Services\AuditLogger::log('ListingRejected', "Listing:{$this->listing->id}");
 
-        if ($this->listing->vendor) {
-            $this->listing->vendor->notify(new \App\Notifications\VendorNotification([
-                'title' => 'Listing Rejected',
-                'message' => "Your listing '{$this->listing->title}' was rejected by moderation.",
-                'category' => 'marketplace',
-                'priority' => 'critical'
-            ]));
-        }
+
 
         session()->flash('success', 'Listing rejected.');
         $this->redirect(route('admin.approvals'));

@@ -46,6 +46,16 @@ class CreateServiceBooking
                 'notes' => $notes ? strip_tags(trim($notes)) : null, // Sanitize notes
             ]);
 
+            // Dispatch Event
+            \App\Events\ServiceBooked::dispatch($booking);
+
+            // Audit Logging
+            \App\Services\AuditLogger::log(
+                action: 'ServiceBookingCreated',
+                target: "ServiceBooking:{$booking->id}",
+                context: ['price' => $booking->total_price, 'listing_id' => $listing->id]
+            );
+
             return $booking;
         });
     }

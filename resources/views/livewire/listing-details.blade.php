@@ -498,8 +498,8 @@ $bookService = function (\App\Actions\CreateServiceBooking $createBooking) {
                             {{-- Thumbnail strip --}}
                             <div class="p-4 border-t border-zinc-100 dark:border-zinc-800 flex gap-3 overflow-x-auto no-scrollbar">
                                 @foreach($listing->images as $i => $img)
-                                    <button onclick="document.getElementById('main-hero-img').src='{{ Storage::url($img) }}'; document.querySelectorAll('.thumb-btn').forEach(b= class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">b.classList.replace('border-sky-600','border-transparent')); this.classList.replace('border-transparent','border-sky-600');"
-                                            class="thumb-btn flex-none w-20 h-16 sm:w-24 sm:h-20 rounded-xl overflow-hidden border-2 {{ $i === 0 ? 'border-sky-600' : 'border-transparent' }} hover:border-sky-400 transition-colors focus:outline-none">
+                                    <button onclick="document.getElementById('main-hero-img').src='{{ Storage::url($img) }}'; document.querySelectorAll('.thumb-btn').forEach(b => b.classList.replace('border-sky-600','border-transparent')); this.classList.replace('border-transparent','border-sky-600');"
+                                            class="thumb-btn flex-none w-20 h-16 sm:w-24 sm:h-20 rounded-xl overflow-hidden border-2 {{ $i === 0 ? 'border-sky-600' : 'border-transparent' }} hover:border-sky-400 transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                         <img src="{{ Storage::url($img) }}" loading="lazy" class="w-full h-full object-cover" alt="Gallery image {{ $i + 1 }}">
                                     </button>
                                 @endforeach
@@ -521,8 +521,8 @@ $bookService = function (\App\Actions\CreateServiceBooking $createBooking) {
                         @if(!empty($listing->images))
                             <div class="p-4 border-t border-zinc-100 dark:border-zinc-800 flex gap-3 overflow-x-auto no-scrollbar">
                                 @foreach($listing->images as $i => $img)
-                                    <button onclick="document.getElementById('main-hero-img').src='{{ Storage::url($img) }}'; document.querySelectorAll('.thumb-btn').forEach(b= class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">b.classList.replace('border-sky-600','border-transparent')); this.classList.replace('border-transparent','border-sky-600');"
-                                            class="thumb-btn flex-none w-20 h-16 sm:w-24 sm:h-20 rounded-xl overflow-hidden border-2 {{ ($i === 0) ? 'border-sky-600' : 'border-transparent' }} hover:border-sky-400 transition-colors focus:outline-none">
+                                    <button onclick="document.getElementById('main-hero-img').src='{{ Storage::url($img) }}'; document.querySelectorAll('.thumb-btn').forEach(b => b.classList.replace('border-sky-600','border-transparent')); this.classList.replace('border-transparent','border-sky-600');"
+                                            class="thumb-btn flex-none w-20 h-16 sm:w-24 sm:h-20 rounded-xl overflow-hidden border-2 {{ ($i === 0) ? 'border-sky-600' : 'border-transparent' }} hover:border-sky-400 transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                                         <img src="{{ Storage::url($img) }}" class="w-full h-full object-cover">
                                     </button>
                                 @endforeach

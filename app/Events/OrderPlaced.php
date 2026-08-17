@@ -11,17 +11,13 @@ class OrderPlaced
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    public $orderData;
-    public $user;
-    public $vendor;
+    public $order;
 
     /**
      * Create a new event instance.
      */
-    public function __construct(User $user, User $vendor, array $orderData)
+    public function __construct(\App\Models\Order $order)
     {
-        $this->user = $user;
-        $this->vendor = $vendor;
-        $this->orderData = $orderData;
+        $this->order = $order;
     }
 }

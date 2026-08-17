@@ -11,7 +11,8 @@
     @endauth
 
     <flux:main>
-        {{ $slot }}
+        {{ $slot ?? '' }}
+        @yield('content')
     </flux:main>
 
     @fluxScripts

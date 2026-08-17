@@ -39,7 +39,7 @@ Route::get('/search', [SearchController::class, 'index'])->name('search.index');
 
 Route::redirect('/categories', '/products');
 
-Volt::route('category/{category:slug}', 'category-show')->name('category.show');
+Volt::route('category/{category:slug}', 'user.category-page')->name('category.show');
 
 // Central Dashboard Route Resolver
 Route::get('/dashboard', function () {

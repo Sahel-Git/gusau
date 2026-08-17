@@ -37,6 +37,8 @@
             color: var(--text-color);
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+        }
+        #main-content {
             padding-bottom: 80px;
             padding-top: 130px; /* Accounts for fixed header + nav bar */
         }
