@@ -1,6 +1,10 @@
 <?php
 
-use function Livewire\Volt\{state, mount, layout, computed, usesPagination};
+use function Livewire\Volt\state;
+use function Livewire\Volt\mount;
+use function Livewire\Volt\layout;
+use function Livewire\Volt\computed;
+use function Livewire\Volt\usesPagination;
 use App\Models\Category;
 use App\Models\Listing;
 use Illuminate\Support\Str;
