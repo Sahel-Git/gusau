@@ -7,4 +7,6 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::post('/webhook/paystack', [\App\Http\Controllers\WebhookController::class, 'handle']);
+Route::post('/webhook/paystack', [\App\Http\Controllers\WebhookController::class, 'handle'])
+    ->middleware('paystack.webhook');
+

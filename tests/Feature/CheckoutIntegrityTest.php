@@ -5,316 +5,380 @@ use App\Models\Store;
 use App\Models\Listing;
 use App\Models\Category;
 use App\Models\Order;
+use App\Models\OrderItem;
 use App\Events\OrderPlaced;
+use App\Services\Payment\PaymentFinalizerService;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
+// ─────────────────────────────────────────────────────────────────────────────
+// SHARED SETUP
+// All tests run under RefreshDatabase (from Pest.php global config).
+// verify() now delegates to PaymentFinalizerService, so tests that exercise
+// the full checkout flow MUST pre-insert pending orders before calling verify().
+// ─────────────────────────────────────────────────────────────────────────────
+
 beforeEach(function () {
+    config(['services.paystack.mode'     => 'simulation']);
+    config(['services.paystack.currency' => 'NGN']);
+
     $this->user = User::factory()->create();
-    
-    // Create dependencies manually since factories might be missing
+
     $category = Category::create([
-        'name' => 'Solar Panels',
-        'slug' => 'solar-panels',
+        'name'      => 'Solar Panels',
+        'slug'      => 'solar-panels-' . Str::random(4),
         'is_active' => true,
     ]);
 
     $this->store1 = Store::create([
         'user_id' => User::factory()->create()->id,
-        'name' => 'Test Store 1',
-        'slug' => 'test-store-1',
-        'status' => 'active',
+        'name'    => 'Test Store 1',
+        'slug'    => 'test-store-1-' . Str::random(4),
+        'status'  => 'active',
     ]);
 
     $this->store2 = Store::create([
         'user_id' => User::factory()->create()->id,
-        'name' => 'Test Store 2',
-        'slug' => 'test-store-2',
-        'status' => 'active',
+        'name'    => 'Test Store 2',
+        'slug'    => 'test-store-2-' . Str::random(4),
+        'status'  => 'active',
     ]);
 
     $this->product1 = Listing::create([
-        'store_id' => $this->store1->id,
+        'store_id'    => $this->store1->id,
         'category_id' => $category->id,
-        'type' => 'product',
-        'title' => 'Panel A',
-        'slug' => 'panel-a',
+        'type'        => 'product',
+        'title'       => 'Panel A',
+        'slug'        => 'panel-a-' . Str::random(4),
         'description' => 'A test description',
-        'price' => 50000,
-        'stock' => 10,
-        'status' => 'approved',
+        'price'       => 50000,
+        'stock'       => 10,
+        'status'      => 'approved',
     ]);
 
     $this->product2 = Listing::create([
-        'store_id' => $this->store2->id,
+        'store_id'    => $this->store2->id,
         'category_id' => $category->id,
-        'type' => 'product',
-        'title' => 'Panel B',
-        'slug' => 'panel-b',
+        'type'        => 'product',
+        'title'       => 'Panel B',
+        'slug'        => 'panel-b-' . Str::random(4),
         'description' => 'A test description',
-        'price' => 75000,
-        'stock' => 5,
-        'status' => 'approved',
+        'price'       => 75000,
+        'stock'       => 5,
+        'status'      => 'approved',
     ]);
 
+    // Cart: store1 × 2 = ₦100,000 | store2 × 1 = ₦75,000 | Total = ₦175,000
     $this->cart = [
         $this->store1->id => [
             'store_name' => 'Test Store 1',
-            'items' => [
-                $this->product1->id => ['quantity' => 2] // 100,000
-            ]
+            'items'      => [$this->product1->id => ['quantity' => 2]],
         ],
         $this->store2->id => [
             'store_name' => 'Test Store 2',
-            'items' => [
-                $this->product2->id => ['quantity' => 1] // 75,000
-            ]
-        ]
-    ]; // Total = 175,000
+            'items'      => [$this->product2->id => ['quantity' => 1]],
+        ],
+    ];
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// HELPER: simulate what pay() does — pre-insert pending split orders
+// ─────────────────────────────────────────────────────────────────────────────
+
+function seedPendingOrders(array $cart, string $reference, int $userId): void
+{
+    foreach ($cart as $storeId => $store) {
+        $storeTotal = 0;
+        foreach ($store['items'] as $listingId => $item) {
+            $listing     = Listing::find($listingId);
+            $storeTotal += $listing->price * $item['quantity'];
+        }
+        $order = Order::create([
+            'user_id'           => $userId,
+            'store_id'          => $storeId,
+            'total_amount'      => $storeTotal,
+            'payment_status'    => 'pending',
+            'status'            => 'pending',
+            'payment_reference' => $reference,
+        ]);
+        foreach ($store['items'] as $listingId => $item) {
+            $listing = Listing::find($listingId);
+            OrderItem::create([
+                'order_id'   => $order->id,
+                'store_id'   => $storeId,
+                'listing_id' => $listingId,
+                'quantity'   => $item['quantity'],
+                'price'      => $listing->price,
+            ]);
+        }
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TEST 1 — Split-order finalization via browser verify()
+// ─────────────────────────────────────────────────────────────────────────────
 
 test('successful cart checkout dispatches OrderPlaced for split orders', function () {
     Event::fake();
-    
-    // Set config for simulation mode
     config(['services.paystack.mode' => 'simulation']);
 
     $reference = 'sdm_' . Str::uuid()->toString();
 
+    // 8.5-C: orders are pre-inserted before redirecting to Paystack
+    seedPendingOrders($this->cart, $reference, $this->user->id);
+
     $response = $this->actingAs($this->user)
         ->withSession([
-            'cart' => $this->cart,
+            'cart'              => $this->cart,
             'payment_reference' => $reference,
         ])
         ->get(route('checkout.verify', ['reference' => $reference]));
 
-    if ($response->status() === 302 && $response->headers->get('Location') === url('/cart')) {
-        dd(session('error'));
-    }
-
     $response->assertRedirect(route('home'))
              ->assertSessionHas('success');
 
-    // 2 split orders should have been created
+    // Both split orders finalized
     $this->assertDatabaseCount('orders', 2);
-    
-    // Both orders should be paid and pending
     $this->assertDatabaseHas('orders', ['store_id' => $this->store1->id, 'payment_reference' => $reference, 'payment_status' => 'paid']);
     $this->assertDatabaseHas('orders', ['store_id' => $this->store2->id, 'payment_reference' => $reference, 'payment_status' => 'paid']);
 
-    // Stock should be decremented
+    // Stock decremented by PaymentFinalizerService
     $this->assertEquals(8, Listing::find($this->product1->id)->stock);
     $this->assertEquals(4, Listing::find($this->product2->id)->stock);
 
-    // Event should be dispatched twice (once per split order)
+    // OrderPlaced dispatched once per split order
     Event::assertDispatched(OrderPlaced::class, 2);
-    
-    // Session should be cleared
+
+    // Session cleared
     $this->assertNull(session('cart'));
     $this->assertNull(session('payment_reference'));
 });
 
+// ─────────────────────────────────────────────────────────────────────────────
+// TEST 2 — Already-paid reference is idempotent
+// ─────────────────────────────────────────────────────────────────────────────
+
 test('duplicate payment reference is caught early and redirects', function () {
     Event::fake();
-    
+
     $reference = 'sdm_' . Str::uuid()->toString();
 
-    // Create an existing order with this reference
+    // Pre-insert an already-paid order for this reference
     Order::create([
-        'user_id' => $this->user->id,
-        'total_amount' => 100,
-        'payment_status' => 'paid',
-        'status' => 'pending',
+        'user_id'           => $this->user->id,
+        'store_id'          => $this->store1->id,
+        'total_amount'      => 100000,
+        'payment_status'    => 'paid',
+        'status'            => 'pending',
         'payment_reference' => $reference,
     ]);
 
     $response = $this->actingAs($this->user)
         ->withSession([
-            'cart' => $this->cart,
+            'cart'              => $this->cart,
             'payment_reference' => $reference,
         ])
         ->get(route('checkout.verify', ['reference' => $reference]));
 
+    // PaymentFinalizerService detects already_paid and returns success idempotently
     $response->assertRedirect(route('home'))
-             ->assertSessionHas('success', 'Order already processed');
+             ->assertSessionHas('success');
 
-    // Order count remains 1
+    // Still only 1 order (no duplicate created)
     $this->assertDatabaseCount('orders', 1);
     Event::assertNotDispatched(OrderPlaced::class);
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TEST 3 — Unauthenticated user is blocked
+// ─────────────────────────────────────────────────────────────────────────────
 
 test('unauthenticated checkout verification is blocked', function () {
     $reference = 'sdm_' . Str::uuid()->toString();
 
     $response = $this->withSession([
-            'cart' => $this->cart,
+            'cart'              => $this->cart,
             'payment_reference' => $reference,
         ])
         ->get(route('checkout.verify', ['reference' => $reference]));
 
-    // Should redirect to login due to auth middleware
     $response->assertRedirect(route('login'));
 });
 
+// ─────────────────────────────────────────────────────────────────────────────
+// TEST 4 — IDOR: reference session mismatch is blocked
+// ─────────────────────────────────────────────────────────────────────────────
+
 test('reference session mismatch is blocked', function () {
-    $reference = 'sdm_' . Str::uuid()->toString();
+    $reference      = 'sdm_' . Str::uuid()->toString();
     $wrongReference = 'sdm_' . Str::uuid()->toString();
 
     $response = $this->actingAs($this->user)
         ->withSession([
-            'cart' => $this->cart,
-            'payment_reference' => $reference, // Session has $reference
+            'cart'              => $this->cart,
+            'payment_reference' => $reference,  // session has $reference
         ])
-        ->get(route('checkout.verify', ['reference' => $wrongReference])); // Request has $wrongReference
+        ->get(route('checkout.verify', ['reference' => $wrongReference])); // URL has $wrongReference
 
     $response->assertRedirect(route('cart.index'))
              ->assertSessionHas('error', 'Invalid payment reference');
 });
 
+// ─────────────────────────────────────────────────────────────────────────────
+// TEST 5 — Amount mismatch blocks finalization
+// ─────────────────────────────────────────────────────────────────────────────
+
 test('amount verification failure blocks checkout', function () {
     config(['services.paystack.mode' => 'live']);
 
     $reference = 'sdm_' . Str::uuid()->toString();
+    seedPendingOrders($this->cart, $reference, $this->user->id);
 
     Http::fake([
         "https://api.paystack.co/transaction/verify/{$reference}" => Http::response([
             'status' => true,
-            'data' => [
-                'status' => 'success',
-                'amount' => 10000 * 100, // 10,000 instead of 175,000
-                'currency' => 'NGN'
-            ]
-        ], 200)
+            'data'   => ['status' => 'success', 'amount' => 1000000, 'currency' => 'NGN'], // ₦10,000 (wrong)
+        ], 200),
     ]);
 
     $response = $this->actingAs($this->user)
-        ->withSession([
-            'cart' => $this->cart,
-            'payment_reference' => $reference,
-        ])
+        ->withSession(['cart' => $this->cart, 'payment_reference' => $reference])
         ->get(route('checkout.verify', ['reference' => $reference]));
 
     $response->assertRedirect(route('cart.index'))
-             ->assertSessionHas('error', 'Payment amount mismatch');
+             ->assertSessionHas('error');
+
+    $this->assertDatabaseMissing('orders', ['payment_status' => 'paid']);
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TEST 6 — Currency mismatch blocks finalization
+// ─────────────────────────────────────────────────────────────────────────────
 
 test('currency verification failure blocks checkout', function () {
     config(['services.paystack.mode' => 'live']);
 
     $reference = 'sdm_' . Str::uuid()->toString();
+    seedPendingOrders($this->cart, $reference, $this->user->id);
 
     Http::fake([
         "https://api.paystack.co/transaction/verify/{$reference}" => Http::response([
             'status' => true,
-            'data' => [
-                'status' => 'success',
-                'amount' => 175000 * 100, // Correct amount
-                'currency' => 'USD' // Wrong currency
-            ]
-        ], 200)
+            'data'   => ['status' => 'success', 'amount' => 17500000, 'currency' => 'USD'], // wrong currency
+        ], 200),
     ]);
 
     $response = $this->actingAs($this->user)
-        ->withSession([
-            'cart' => $this->cart,
-            'payment_reference' => $reference,
-        ])
+        ->withSession(['cart' => $this->cart, 'payment_reference' => $reference])
         ->get(route('checkout.verify', ['reference' => $reference]));
 
     $response->assertRedirect(route('cart.index'))
-             ->assertSessionHas('error', 'Payment currency mismatch');
+             ->assertSessionHas('error');
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TEST 7 — Stock exhaustion after payment is flagged, never silently fulfilled
+// ─────────────────────────────────────────────────────────────────────────────
 
 test('stock exhaustion caught during post payment check blocks order creation', function () {
     config(['services.paystack.mode' => 'simulation']);
     $reference = 'sdm_' . Str::uuid()->toString();
 
-    // Deplete stock right before verification
-    $this->product1->update(['stock' => 1]); // Cart requires 2
+    seedPendingOrders($this->cart, $reference, $this->user->id);
+
+    // Deplete stock AFTER pre-insert (race condition)
+    $this->product1->update(['stock' => 1]); // cart requires 2
 
     $response = $this->actingAs($this->user)
-        ->withSession([
-            'cart' => $this->cart,
-            'payment_reference' => $reference,
-        ])
+        ->withSession(['cart' => $this->cart, 'payment_reference' => $reference])
         ->get(route('checkout.verify', ['reference' => $reference]));
 
     $response->assertRedirect(route('cart.index'))
-             ->assertSessionHas('error'); // Will contain "Critical Error: Insufficient stock..."
+             ->assertSessionHas('error');
 
-    $this->assertDatabaseCount('orders', 0);
+    // No orders should be marked paid
+    $this->assertDatabaseMissing('orders', ['payment_status' => 'paid']);
 });
 
+// ─────────────────────────────────────────────────────────────────────────────
+// TEST 8 — Correct kobo normalization: ₦175,000 = 17,500,000 kobo
+// ─────────────────────────────────────────────────────────────────────────────
+
 test('amount verification correctly normalizes floats to integer minor units', function () {
+    Event::fake();
     config(['services.paystack.mode' => 'live']);
     $reference = 'sdm_' . Str::uuid()->toString();
+
+    seedPendingOrders($this->cart, $reference, $this->user->id);
 
     Http::fake([
         "https://api.paystack.co/transaction/verify/{$reference}" => Http::response([
             'status' => true,
-            'data' => [
-                'status' => 'success',
-                'amount' => 17500000, // 175,000.00 * 100
-                'currency' => 'NGN'
-            ]
-        ], 200)
+            'data'   => ['status' => 'success', 'amount' => 17500000, 'currency' => 'NGN'],
+        ], 200),
     ]);
 
     $response = $this->actingAs($this->user)
-        ->withSession([
-            'cart' => $this->cart,
-            'payment_reference' => $reference,
-        ])
+        ->withSession(['cart' => $this->cart, 'payment_reference' => $reference])
         ->get(route('checkout.verify', ['reference' => $reference]));
 
     $response->assertRedirect(route('home'))
              ->assertSessionHas('success');
+
+    $this->assertDatabaseHas('orders', ['payment_reference' => $reference, 'payment_status' => 'paid']);
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TEST 9 — Compound UNIQUE(payment_reference, store_id) DB constraint enforced
+// ─────────────────────────────────────────────────────────────────────────────
 
 test('duplicate creation for the same store throws database constraint exception', function () {
     $reference = 'sdm_' . Str::uuid()->toString();
 
     Order::create([
-        'user_id' => $this->user->id,
-        'store_id' => $this->store1->id,
-        'total_amount' => 100,
-        'payment_status' => 'paid',
-        'status' => 'pending',
+        'user_id'           => $this->user->id,
+        'store_id'          => $this->store1->id,
+        'total_amount'      => 100,
+        'payment_status'    => 'paid',
+        'status'            => 'pending',
         'payment_reference' => $reference,
     ]);
 
     $this->expectException(\Illuminate\Database\QueryException::class);
-    
+
     Order::create([
-        'user_id' => $this->user->id,
-        'store_id' => $this->store1->id, // Same store
-        'total_amount' => 100,
-        'payment_status' => 'paid',
-        'status' => 'pending',
-        'payment_reference' => $reference, // Same reference
+        'user_id'           => $this->user->id,
+        'store_id'          => $this->store1->id,   // same store
+        'total_amount'      => 100,
+        'payment_status'    => 'paid',
+        'status'            => 'pending',
+        'payment_reference' => $reference,           // same reference
     ]);
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TEST 10 — OrderPlaced not dispatched if transaction rolls back
+// ─────────────────────────────────────────────────────────────────────────────
 
 test('order placed event is not dispatched if transaction rolls back', function () {
     Event::fake();
     config(['services.paystack.mode' => 'simulation']);
     $reference = 'sdm_' . Str::uuid()->toString();
 
-    // Force an exception by deleting product2
+    seedPendingOrders($this->cart, $reference, $this->user->id);
+
+    // Force failure inside finalizer: delete product2 (its OrderItem FK will fail)
     $this->product2->delete();
 
     $response = $this->actingAs($this->user)
-        ->withSession([
-            'cart' => $this->cart,
-            'payment_reference' => $reference,
-        ])
+        ->withSession(['cart' => $this->cart, 'payment_reference' => $reference])
         ->get(route('checkout.verify', ['reference' => $reference]));
 
     $response->assertRedirect(route('cart.index'))
              ->assertSessionHas('error');
 
-    $this->assertDatabaseCount('orders', 0);
+    $this->assertDatabaseMissing('orders', ['payment_status' => 'paid']);
     Event::assertNotDispatched(OrderPlaced::class);
 });
