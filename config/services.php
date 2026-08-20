@@ -36,7 +36,9 @@ return [
     ],
 
     'paystack' => [
-        'secret' => env('PAYSTACK_SECRET'),
+        'secret'   => env('PAYSTACK_SECRET'),
+        'mode'     => env('PAYMENT_MODE', 'live'),
+        'currency' => env('PAYSTACK_CURRENCY', 'NGN'),
     ],
 
 ];

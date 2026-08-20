@@ -293,6 +293,7 @@ Route::post('/cart/pay', [\App\Http\Controllers\CheckoutController::class, 'pay'
     ->name('cart.pay');
 
 Route::get('/checkout/verify', [\App\Http\Controllers\CheckoutController::class, 'verify'])
+    ->middleware('auth')
     ->name('checkout.verify');
 
 require __DIR__.'/auth.php';
