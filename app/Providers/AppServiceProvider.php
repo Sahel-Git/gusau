@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use App\Models\Order;
 use App\Observers\OrderObserver;
@@ -24,8 +27,55 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // ── Production debug guard ────────────────────────────────────────────────
+        // Fail loudly when APP_ENV=production but APP_DEBUG=true.
+        // Uses raw header()/die() so the Laravel exception handler (which would
+        // itself expose a stack trace) is never invoked.
+        // Skipped in 'testing' and CLI contexts.
+        if ($this->app->environment('production') && config('app.debug') === true) {
+            if (! $this->app->runningInConsole()) {
+                header('HTTP/1.1 500 Internal Server Error');
+                header('Content-Type: text/plain');
+                die("CRITICAL SECURITY ERROR: APP_DEBUG must be false in a production environment. Execution halted.\n");
+            }
 
+            // CLI path: Artisan / deployment scripts receive a non-zero exit and
+            // a plain-text error on STDERR — no stack trace possible.
+            fwrite(STDERR, "CRITICAL SECURITY ERROR: APP_DEBUG must be false in a production environment. Execution halted.\n");
+            exit(1);
+        }
 
+        // ── Rate limiters ─────────────────────────────────────────────────────────
+        // Each security-sensitive surface gets its own isolated bucket so that
+        // abuse on one endpoint does not penalise users on another.
+
+        // Account registration — low ceiling to deter bot account farming.
+        RateLimiter::for('register', function (Request $request) {
+            return Limit::perHour(10)->by($request->ip());
+        });
+
+        // Forgot-password — tight limit to prevent email quota exhaustion
+        // and account enumeration via response timing.
+        RateLimiter::for('forgot-password', function (Request $request) {
+            return Limit::perMinute(3)->by($request->ip());
+        });
+
+        // Reset-password — guards against reset token brute-forcing.
+        RateLimiter::for('reset-password', function (Request $request) {
+            return Limit::perMinute(5)->by($request->ip());
+        });
+
+        // Checkout initiation — prevents database flooding via repeated pending-order
+        // creation (8.5-C pre-inserts orders before Paystack redirect).
+        // Per-user limits accommodate legitimate card declines and retries.
+        // Per-IP limit provides a secondary guard for unauthenticated or NAT'ed abuse.
+        RateLimiter::for('checkout-initiation', function (Request $request) {
+            return [
+                Limit::perMinute(10)->by($request->user()?->id ?: $request->ip()),
+                Limit::perHour(50)->by($request->user()?->id ?: $request->ip()),
+                Limit::perMinute(30)->by($request->ip()),
+            ];
+        });
 
 
         Order::observe(OrderObserver::class);

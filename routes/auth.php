@@ -8,13 +8,19 @@ Route::middleware('guest')->group(function () {
     Volt::route('login', 'auth.login')
         ->name('login');
 
+    // throttle:register — 10 attempts/hour/IP (bot account farming defence)
     Volt::route('register', 'auth.register')
+        ->middleware('throttle:register')
         ->name('register');
 
+    // throttle:forgot-password — 3 attempts/minute/IP (email quota abuse defence)
     Volt::route('forgot-password', 'auth.forgot-password')
+        ->middleware('throttle:forgot-password')
         ->name('password.request');
 
+    // throttle:reset-password — 5 attempts/minute/IP (reset token brute-force defence)
     Volt::route('reset-password/{token}', 'auth.reset-password')
+        ->middleware('throttle:reset-password')
         ->name('password.reset');
 
 });

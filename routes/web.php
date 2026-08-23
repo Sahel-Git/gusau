@@ -288,8 +288,12 @@ Route::post('/cart/increase', [CartController::class, 'increase'])->name('cart.i
 Route::post('/cart/decrease', [CartController::class, 'decrease'])->name('cart.decrease');
 Route::post('/cart/remove', [CartController::class, 'remove'])->name('cart.remove');
 
+// throttle:checkout-initiation — prevents database flooding via repeated pending-order
+// creation (8.5-C pre-inserts orders before Paystack redirect). Limits are:
+//   10/minute + 50/hour per authenticated user  (accommodates card-decline retries)
+//   30/minute per IP                            (secondary NAT/shared-IP guard)
 Route::post('/cart/pay', [\App\Http\Controllers\CheckoutController::class, 'pay'])
-    ->middleware('auth')
+    ->middleware(['auth', 'throttle:checkout-initiation'])
     ->name('cart.pay');
 
 Route::get('/checkout/verify', [\App\Http\Controllers\CheckoutController::class, 'verify'])
