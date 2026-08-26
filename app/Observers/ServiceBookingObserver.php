@@ -29,7 +29,7 @@ class ServiceBookingObserver
                     'title' => 'Service Booking Update',
                     'message' => $statusMessages[$booking->status],
                     'action_text' => 'View Dashboard',
-                    'action_url' => url('/user/dashboard'), // Debt: user.bookings route doesn't exist
+                    'action_url' => route('user.dashboard'),
                     'type' => 'service_booking_' . $booking->status,
                     'category' => 'service',
                     'priority' => 'normal'
