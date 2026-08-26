@@ -284,7 +284,7 @@ class SecurityEnvironmentTest extends TestCase
     public function production_debug_guard_fires_and_returns_non_zero_on_cli(): void
     {
         $proc = proc_open(
-            'php tests/Support/guard_subprocess.php production true true',
+            'php tests/Support/guard_subprocess.php production true true live sk_live_fake true',
             [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
             $pipes,
             base_path()
@@ -309,7 +309,7 @@ class SecurityEnvironmentTest extends TestCase
     public function production_debug_guard_does_not_fire_for_local_environment(): void
     {
         $proc = proc_open(
-            'php tests/Support/guard_subprocess.php local true true',
+            'php tests/Support/guard_subprocess.php local true true live sk_live_fake true',
             [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
             $pipes,
             base_path()
@@ -330,7 +330,7 @@ class SecurityEnvironmentTest extends TestCase
     public function production_debug_guard_does_not_fire_when_debug_is_false(): void
     {
         $proc = proc_open(
-            'php tests/Support/guard_subprocess.php production false true',
+            'php tests/Support/guard_subprocess.php production false true live sk_live_fake true',
             [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
             $pipes,
             base_path()
@@ -344,6 +344,121 @@ class SecurityEnvironmentTest extends TestCase
         $exitCode = proc_close($proc);
 
         $this->assertSame(0, $exitCode, 'production + debug=false must NOT trigger the guard');
+        $this->assertStringContainsString('ALLOWED', $stdout);
+    }
+
+    #[Test]
+    public function production_simulation_is_rejected(): void
+    {
+        $proc = proc_open(
+            'php tests/Support/guard_subprocess.php production false true simulation sk_live_fake true',
+            [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
+            $pipes,
+            base_path()
+        );
+
+        stream_get_contents($pipes[1]);
+        $stderr = stream_get_contents($pipes[2]);
+        fclose($pipes[0]); fclose($pipes[1]); fclose($pipes[2]);
+        $exitCode = proc_close($proc);
+
+        $this->assertSame(1, $exitCode);
+        $this->assertStringContainsString('CRITICAL SECURITY ERROR', $stderr);
+        $this->assertStringContainsString('PAYMENT_MODE=simulation', $stderr);
+    }
+
+    #[Test]
+    public function production_test_paystack_secret_is_rejected(): void
+    {
+        $proc = proc_open(
+            'php tests/Support/guard_subprocess.php production false true live sk_test_fake true',
+            [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
+            $pipes,
+            base_path()
+        );
+
+        stream_get_contents($pipes[1]);
+        $stderr = stream_get_contents($pipes[2]);
+        fclose($pipes[0]); fclose($pipes[1]); fclose($pipes[2]);
+        $exitCode = proc_close($proc);
+
+        $this->assertSame(1, $exitCode);
+        $this->assertStringContainsString('requires a valid live Paystack secret', $stderr);
+    }
+
+    #[Test]
+    public function production_missing_paystack_secret_is_rejected(): void
+    {
+        $proc = proc_open(
+            'php tests/Support/guard_subprocess.php production false true live "" true',
+            [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
+            $pipes,
+            base_path()
+        );
+
+        stream_get_contents($pipes[1]);
+        $stderr = stream_get_contents($pipes[2]);
+        fclose($pipes[0]); fclose($pipes[1]); fclose($pipes[2]);
+        $exitCode = proc_close($proc);
+
+        $this->assertSame(1, $exitCode);
+        $this->assertStringContainsString('requires a valid live Paystack secret', $stderr);
+    }
+
+    #[Test]
+    public function production_insecure_session_is_rejected(): void
+    {
+        $proc = proc_open(
+            'php tests/Support/guard_subprocess.php production false true live sk_live_fake false',
+            [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
+            $pipes,
+            base_path()
+        );
+
+        stream_get_contents($pipes[1]);
+        $stderr = stream_get_contents($pipes[2]);
+        fclose($pipes[0]); fclose($pipes[1]); fclose($pipes[2]);
+        $exitCode = proc_close($proc);
+
+        $this->assertSame(1, $exitCode);
+        $this->assertStringContainsString('requires SESSION_SECURE_COOKIE=true', $stderr);
+    }
+
+    #[Test]
+    public function production_live_mode_live_secret_secure_session_is_accepted(): void
+    {
+        $proc = proc_open(
+            'php tests/Support/guard_subprocess.php production false true live sk_live_fake true',
+            [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
+            $pipes,
+            base_path()
+        );
+
+        $stdout = stream_get_contents($pipes[1]);
+        stream_get_contents($pipes[2]);
+        fclose($pipes[0]); fclose($pipes[1]); fclose($pipes[2]);
+        $exitCode = proc_close($proc);
+
+        $this->assertSame(0, $exitCode);
+        $this->assertStringContainsString('ALLOWED', $stdout);
+    }
+
+    #[Test]
+    public function local_simulation_and_test_secret_remains_allowed(): void
+    {
+        $proc = proc_open(
+            'php tests/Support/guard_subprocess.php local false true simulation sk_test_fake false',
+            [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
+            $pipes,
+            base_path()
+        );
+
+        $stdout = stream_get_contents($pipes[1]);
+        stream_get_contents($pipes[2]);
+        fclose($pipes[0]); fclose($pipes[1]); fclose($pipes[2]);
+        $exitCode = proc_close($proc);
+
+        $this->assertSame(0, $exitCode);
         $this->assertStringContainsString('ALLOWED', $stdout);
     }
 }

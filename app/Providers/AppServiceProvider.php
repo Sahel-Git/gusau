@@ -27,22 +27,43 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // ── Production debug guard ────────────────────────────────────────────────
-        // Fail loudly when APP_ENV=production but APP_DEBUG=true.
+        // ── Production Environment Contract Guards ────────────────────────────────
+        // Fail loudly when critical environment expectations are violated in production.
         // Uses raw header()/die() so the Laravel exception handler (which would
         // itself expose a stack trace) is never invoked.
         // Skipped in 'testing' and CLI contexts.
-        if ($this->app->environment('production') && config('app.debug') === true) {
-            if (! $this->app->runningInConsole()) {
-                header('HTTP/1.1 500 Internal Server Error');
-                header('Content-Type: text/plain');
-                die("CRITICAL SECURITY ERROR: APP_DEBUG must be false in a production environment. Execution halted.\n");
+        if ($this->app->environment('production')) {
+            $errors = [];
+
+            if (config('app.debug') === true) {
+                $errors[] = "APP_DEBUG must be false in a production environment.";
             }
 
-            // CLI path: Artisan / deployment scripts receive a non-zero exit and
-            // a plain-text error on STDERR — no stack trace possible.
-            fwrite(STDERR, "CRITICAL SECURITY ERROR: APP_DEBUG must be false in a production environment. Execution halted.\n");
-            exit(1);
+            if (config('services.paystack.mode') === 'simulation') {
+                $errors[] = "Production environment cannot run with PAYMENT_MODE=simulation.";
+            }
+
+            $paystackSecret = config('services.paystack.secret');
+            if (empty($paystackSecret) || !str_starts_with((string)$paystackSecret, 'sk_live_')) {
+                $errors[] = "Production environment requires a valid live Paystack secret (sk_live_*).";
+            }
+
+            if (config('session.secure') === false) {
+                $errors[] = "Production environment requires SESSION_SECURE_COOKIE=true.";
+            }
+
+            if (!empty($errors)) {
+                $message = "CRITICAL SECURITY ERROR: " . implode(" ", $errors) . " Execution halted.\n";
+
+                if (! $this->app->runningInConsole()) {
+                    header('HTTP/1.1 500 Internal Server Error');
+                    header('Content-Type: text/plain');
+                    die($message);
+                }
+
+                fwrite(STDERR, $message);
+                exit(1);
+            }
         }
 
         // ── Rate limiters ─────────────────────────────────────────────────────────
