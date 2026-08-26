@@ -8,13 +8,26 @@ if (!function_exists('setting')) {
     /**
      * Get a business setting securely with caching.
      * Auto-casts predefined boolean/numeric keys.
+     *
+     * OPT-1 (Sprint 8.5-G): A static in-process memo is layered on top of the
+     * existing Cache::rememberForever so that each distinct key is resolved at most
+     * once per PHP request — eliminating repeated cache-driver round-trips for the
+     * same key within a single Blade render pass (e.g., footer calls support_phone
+     * 3× per page). The outer Cache::rememberForever is untouched; this is purely
+     * an in-process short-circuit for the current request lifecycle.
      */
     function setting($key, $default = null)
     {
-        $value = Cache::rememberForever("setting_{$key}", function () use ($key, $default) {
-            $setting = Setting::where('key', $key)->first();
-            return $setting ? $setting->value : $default;
-        });
+        static $memo = [];
+
+        if (!array_key_exists($key, $memo)) {
+            $memo[$key] = Cache::rememberForever("setting_{$key}", function () use ($key, $default) {
+                $setting = Setting::where('key', $key)->first();
+                return $setting ? $setting->value : $default;
+            });
+        }
+
+        $value = $memo[$key];
 
         // Type casting
         if ($key === 'cod_enabled') {

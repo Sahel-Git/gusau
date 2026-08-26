@@ -7,11 +7,19 @@ use function Livewire\Volt\{state, mount, layout};
 
 layout('user.layouts.app');
 
+// OPT-3 (Sprint 8.5-G): ratingAvg and reviewCount are pre-computed in mount()
+// using the same aggregate queries that the dynamic_rating_avg /
+// dynamic_reviews_count accessors would fire on every blade access.
+// Pre-computing here reduces 2 redundant re-queries per page load to 0.
+// IMPORTANT: these aggregate over ALL visible reviews (not the loaded 10-review
+// preview collection) so business semantics are preserved exactly.
 state([
     'listing', 
     'vendorListings',
     'relatedListings', 
     'reviews',
+    'ratingAvg'   => null,
+    'reviewCount'  => 0,
     'quantity' => 1, 
     'processing' => false,
     'showBookingModal' => false,
@@ -44,7 +52,14 @@ mount(function (Listing $listing) {
 
     $this->listing = $listing->load(['store', 'category']);
     
-    // Prepare reviews
+    // OPT-3: Pre-compute rating aggregates across ALL visible reviews once.
+    // Stored as state so the blade @php block can use them without re-querying.
+    // The aggregate queries run here replace the two dynamic accessor queries
+    // that previously fired lazily during blade rendering.
+    $this->ratingAvg  = $listing->reviews()->where('is_visible', true)->avg('rating') ?: $listing->rating_avg ?: null;
+    $this->reviewCount = $listing->reviews()->where('is_visible', true)->count() ?: $listing->reviews_count ?: 0;
+
+    // Prepare reviews (latest 10 for display only — NOT used for aggregate calculation)
     $this->reviews = $listing->reviews()
         ->where('is_visible', true)
         ->with('user')
@@ -145,8 +160,11 @@ $bookService = function (\App\Actions\CreateServiceBooking $createBooking) {
     $storeLogoUrl = get_image_url($listing->store->logo_path ?? null, 'store');
     $tsState      = app(\App\Services\BusinessTrustService::class)->getTrustState($listing->store);
     $activeBadges = $tsState['active_badges'] ?? [];
-    $ratingAvg    = $listing->dynamic_rating_avg ?: $listing->rating_avg ?: null;
-    $reviewCount  = $listing->dynamic_reviews_count ?: $listing->reviews_count ?: 0;
+    // OPT-3: Use pre-computed state values instead of calling lazy accessors.
+    // dynamic_rating_avg / dynamic_reviews_count each fired a fresh DB query;
+    // these state values were computed once in mount() with identical semantics.
+    $ratingAvg   = $this->ratingAvg;
+    $reviewCount = $this->reviewCount;
     
     $isProduct    = $listing->isProduct();
 

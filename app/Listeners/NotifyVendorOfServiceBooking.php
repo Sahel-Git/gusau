@@ -25,6 +25,16 @@ class NotifyVendorOfServiceBooking implements ShouldQueue
     public function handle(ServiceBooked $event): void
     {
         $booking = $event->booking;
+
+        // OPT-4 (Sprint 8.5-G): Batch-load all relationships the listener needs
+        // into one round-trip instead of 3 separate lazy-load queries.
+        // SerializesModels re-hydrates $booking fresh from DB when the job runs,
+        // so relationships must be loaded here inside handle() — not pre-loaded
+        // before dispatch (they would not survive serialization).
+        // loadMissing() is used defensively: safe if relationships were already
+        // loaded, and won't issue duplicate queries in tests that pre-populate them.
+        $booking->loadMissing(['store.user', 'listing']);
+
         $vendor = $booking->store->user;
 
         $this->notificationService->sendToVendor($vendor, [

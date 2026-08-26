@@ -25,6 +25,13 @@ class NotifyCustomerOfServiceBooking implements ShouldQueue
     public function handle(ServiceBooked $event): void
     {
         $booking = $event->booking;
+
+        // OPT-4 (Sprint 8.5-G): Batch-load the two relationships needed by this
+        // listener (user and listing) in one call instead of two separate lazy loads.
+        // loadMissing() is used defensively so it is safe when relationships are
+        // already hydrated (e.g., in synchronous test execution).
+        $booking->loadMissing(['user', 'listing']);
+
         $customer = $booking->user;
 
         $this->notificationService->sendToUser($customer, [
