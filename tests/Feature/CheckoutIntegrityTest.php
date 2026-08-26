@@ -382,3 +382,70 @@ test('order placed event is not dispatched if transaction rolls back', function 
     $this->assertDatabaseMissing('orders', ['payment_status' => 'paid']);
     Event::assertNotDispatched(OrderPlaced::class);
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TEST 11 — Empty cart checkout is rejected
+// ─────────────────────────────────────────────────────────────────────────────
+
+test('empty cart checkout is rejected', function () {
+    $response = $this->actingAs($this->user)
+        ->withSession(['cart' => []])
+        ->post(route('cart.pay'));
+
+    $response->assertRedirect(route('cart.index'))
+             ->assertSessionHas('error');
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TEST 12 — Unauthenticated checkout initiation is redirected to login
+// ─────────────────────────────────────────────────────────────────────────────
+
+test('unauthenticated checkout initiation is redirected to login', function () {
+    $response = $this->withSession(['cart' => $this->cart])
+        ->post(route('cart.pay'));
+
+    $response->assertRedirect(route('login'));
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TEST 13 — Cross-user payment reference ownership database guard
+// ─────────────────────────────────────────────────────────────────────────────
+
+test('cross-user payment reference is blocked by db ownership guard', function () {
+    $userA = $this->user;
+    $userB = User::factory()->create();
+
+    $reference = 'sdm_' . Str::uuid()->toString();
+
+    // Create a valid pending order state belonging to User A
+    seedPendingOrders($this->cart, $reference, $userA->id);
+
+    // Authenticate as User B
+    // Explicitly neutralize the session-based reference guard by setting the
+    // session payment_reference for User B to User A's reference.
+    // This bypass allows the request to reach the database ownership check:
+    // `where('user_id', auth()->id())` in CheckoutController::verify().
+    $response = $this->actingAs($userB)
+        ->withSession([
+            'cart' => $this->cart,
+            'payment_reference' => $reference // bypass session guard
+        ])
+        ->get(route('checkout.verify', ['reference' => $reference]));
+
+    // Assert User B is rejected (invalid reference because they don't own it)
+    $response->assertRedirect(route('cart.index'))
+             ->assertSessionHas('error', 'Invalid payment reference');
+
+    // Assert no order belonging to User A was finalized (still pending)
+    $this->assertDatabaseMissing('orders', [
+        'payment_reference' => $reference,
+        'payment_status' => 'paid',
+    ]);
+
+    // Confirm the orders still belong to User A and are pending
+    $this->assertDatabaseHas('orders', [
+        'user_id' => $userA->id,
+        'payment_reference' => $reference,
+        'payment_status' => 'pending',
+    ]);
+});
