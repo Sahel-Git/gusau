@@ -26,7 +26,7 @@
                 </div>
 
                 <span class="font-extrabold text-xl tracking-tight text-zinc-900 dark:text-white hidden lg:block">
-                    Sahel <span class="text-sky-600 dark:text-sky-400">DigiMart</span>
+                    Sahel<span class="text-sky-600 dark:text-sky-400">Energy</span>
                 </span>
             </a>
 

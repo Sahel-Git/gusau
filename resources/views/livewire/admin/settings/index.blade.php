@@ -152,7 +152,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
 
                 <div>
                     <label class="block text-sm font-medium mb-1">Support Email</label>
-                    <input type="email" wire:model="support_email" placeholder="support@saheldigimart.com"
+                    <input type="email" wire:model="support_email" placeholder="hello@example.com"
                         class="w-full border rounded-lg p-2 dark:bg-zinc-800 dark:border-zinc-700" />
                     @error('support_email') <span class="text-red-500 text-sm mt-1">{{ $message }}</span> @enderror
                 </div>

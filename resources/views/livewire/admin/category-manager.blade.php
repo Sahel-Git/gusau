@@ -593,7 +593,7 @@ new #[Layout('admin.layouts.app')] class extends Component {
                         {{-- Google Search Preview --}}
                         <div class="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50 space-y-1 shadow-inner">
                             <p class="text-[9px] font-bold uppercase tracking-widest text-zinc-400 mb-2">Google Preview</p>
-                            <div class="text-[11px] text-zinc-500 truncate">https://sahel.digimart/categories/<span x-text="$wire.slug || 'category-slug'"></span></div>
+                            <div class="text-[11px] text-zinc-500 truncate">https://example.com/categories/<span x-text="$wire.slug || 'category-slug'"></span></div>
                             <div class="text-base text-blue-600 dark:text-blue-400 font-medium truncate hover:underline cursor-pointer" x-text="$wire.meta_title || $wire.name || 'Category Name'"></div>
                             <div class="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2 leading-relaxed" x-text="$wire.meta_description || $wire.description || 'Enter a meta description to see how this category will appear in search results...'"></div>
                         </div>

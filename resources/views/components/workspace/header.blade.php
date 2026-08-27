@@ -18,7 +18,7 @@
             <div class="h-8 w-8 rounded-lg bg-sky-600 flex items-center justify-center text-white font-black text-xl shadow-md">
             </div>
             <span class="font-extrabold text-xl tracking-tight text-zinc-900 dark:text-white">
-                Sahel <span class="text-sky-600 dark:text-sky-400">DigiMart</span>
+                Sahel<span class="text-sky-600 dark:text-sky-400">Energy</span>
             </span>
         </a>
     @endif
