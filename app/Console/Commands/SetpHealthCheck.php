@@ -42,10 +42,8 @@ class SetpHealthCheck extends Command
     {
         $this->info('--- Feature Flags ---');
         $flags = [
-            'smia_enabled',
             'capability_system_enabled',
             'legacy_role_fallback_enabled',
-            'business_workspace_enabled',
             'workspace_switcher_enabled'
         ];
 
