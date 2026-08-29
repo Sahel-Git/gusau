@@ -181,7 +181,7 @@ Route::prefix('business')
         Volt::route('/services', 'business.products')->name('services');
         Volt::route('/orders', 'business.orders.index')->name('orders.index');
         Volt::route('/orders/{id}', 'business.orders.show')->name('orders.show');
-        Volt::route('/bookings', 'vendor.booking-manager')->name('bookings');
+        Volt::route('/bookings', 'business.bookings')->name('bookings');
         Volt::route('/quotes', 'business.quotes.index')->name('quotes.index');
         Volt::route('/quotes/{id}/respond', 'business.quotes.respond')->name('quotes.respond');
         Volt::route('/wallet', 'business.wallet')->name('wallet');
