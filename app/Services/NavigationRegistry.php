@@ -70,6 +70,12 @@ class NavigationRegistry
                     'route' => 'business.services',
                 ],
                 [
+                    'id' => 'business.bookings',
+                    'label' => 'Bookings',
+                    'icon' => 'calendar-days',
+                    'route' => 'business.bookings',
+                ],
+                [
                     'id' => 'business.orders',
                     'label' => 'Orders',
                     'icon' => 'shopping-cart',
