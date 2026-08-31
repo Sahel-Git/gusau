@@ -240,10 +240,10 @@
             ])
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 @forelse ($vendors ?? [] as $vendor)
-                    @include('user.partials.vendor-card', ['vendor' => $vendor])
+                    @include('user.partials.store-card', ['vendor' => $vendor])
                 @empty
                     @for($i = 0; $i < 2; $i++)
-                        @include('user.partials.vendor-skeleton')
+                        @include('user.partials.store-skeleton')
                     @endfor
                 @endforelse
             </div>
@@ -308,7 +308,7 @@
             ])
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 @forelse ($vendors ?? [] as $vendor)
-                    @include('user.partials.vendor-card', ['vendor' => $vendor])
+                    @include('user.partials.store-card', ['vendor' => $vendor])
                 @empty
                     <div class="col-span-full py-12 text-center text-zinc-500 bg-zinc-50 dark:bg-zinc-800/50 rounded-2xl border border-dashed border-zinc-200 dark:border-zinc-700">
                         No featured stores currently available.

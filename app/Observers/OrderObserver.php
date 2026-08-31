@@ -53,18 +53,25 @@ class OrderObserver
         if ($order->isDirty('status') && $order->status === 'completed') {
             // Loop over items and set vendor order parameters
             foreach ($order->items as $item) {
-                // Determine commission (example: 5% flat for now, this can be moved to config or Setting model)
-                $commissionPercentage = 5.00;
+                // Determine commission dynamically based on listing type
+                if ($item->listing && $item->listing->type === 'service') {
+                    $commissionPercentage = (float) setting('service_commission_percentage', 5);
+                } else {
+                    $commissionPercentage = (float) setting('product_commission_percentage', 10);
+                }
+
                 $totalItemPrice = $item->price * $item->quantity;
                 $commissionAmount = $totalItemPrice * ($commissionPercentage / 100);
                 $earnings = $totalItemPrice - $commissionAmount;
+
+                $payoutDelayHours = (int) setting('payout_delay_hours', 48);
 
                 $item->update([
                     'commission_percentage' => $commissionPercentage,
                     'commission_amount' => $commissionAmount,
                     'earnings' => $earnings,
                     'payout_status' => 'pending',
-                    'payout_available_at' => now()->addHours(48),
+                    'payout_available_at' => now()->addHours($payoutDelayHours),
                 ]);
             }
 

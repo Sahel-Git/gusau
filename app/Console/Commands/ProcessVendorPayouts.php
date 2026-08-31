@@ -51,6 +51,7 @@ class ProcessVendorPayouts extends Command
                     }
 
                     if ($lockedItem->order && $lockedItem->order->status === 'cancelled') {
+                        $lockedItem->update(['payout_status' => 'cancelled']);
                         return;
                     }
 
@@ -68,46 +69,22 @@ class ProcessVendorPayouts extends Command
                     if ($vendor->is_flagged) {
                         $lockedItem->update(['payout_status' => 'on_hold']);
                         if (function_exists('activity_log')) {
-                            activity_log('Payout On Hold', "Vendor {$vendor->id} ({$vendor->name}) payout set to on_hold for item {$lockedItem->id} due to low trust score flag.");
+                            activity_log('Earnings On Hold', "Vendor {$vendor->id} ({$vendor->name}) earnings set to on_hold for item {$lockedItem->id} due to low trust score flag.");
                         }
                         $this->warn("Holding item {$lockedItem->id} - vendor {$vendor->id} is flagged.");
                         return;
                     }
 
-                    $reference = 'PAYOUT_' . $lockedItem->id . '_' . time();
+                    $reference = 'EARNINGS_' . $lockedItem->id;
 
-                    $response = $paystack->transfer(
-                        amount: $lockedItem->earnings, 
-                        recipientCode: 'RCP_xyz', 
-                        reference: $reference
+                    $vendor->creditWallet(
+                        $lockedItem->earnings, 
+                        "Order earnings cleared (Order Item #{$lockedItem->id})", 
+                        $reference
                     );
 
-                    if ($response && isset($response['status']) && $response['status']) {
-                        $vendor->creditWallet(
-                            $lockedItem->earnings, 
-                            "Order earnings (Order Item #{$lockedItem->id})", 
-                            $reference
-                        );
-
-                        $vendor->debitWallet(
-                            $lockedItem->earnings, 
-                            "Payout to bank (Paystack transfer)", 
-                            $reference
-                        );
-
-                        $lockedItem->update(['payout_status' => 'paid']);
-                        $this->info("Payout complete for item {$lockedItem->id}");
-                    } else {
-                        $lockedItem->update(['payout_status' => 'failed']);
-                        
-                        $vendor->creditWallet(
-                            $lockedItem->earnings,
-                            "Order earnings retained due to transfer failure (Order Item #{$lockedItem->id})",
-                            $reference
-                        );
-                        
-                        $this->error("Payout transfer failed for item {$lockedItem->id}");
-                    }
+                    $lockedItem->update(['payout_status' => 'cleared']);
+                    $this->info("Earnings cleared for item {$lockedItem->id}");
                 });
             } catch (\Exception $e) {
                 if (function_exists('activity_log')) {

@@ -5,7 +5,8 @@ use Livewire\Attributes\Layout;
 
 new #[Layout('admin.layouts.app')] class extends Component {
 
-    public $commission_percentage;
+    public $product_commission_percentage;
+    public $service_commission_percentage;
     public $delivery_fee_per_km;
     public $min_withdrawal;
     public $payout_delay_hours;
@@ -23,7 +24,8 @@ new #[Layout('admin.layouts.app')] class extends Component {
 
     public function mount()
     {
-        $this->commission_percentage = setting('commission_percentage', 10);
+        $this->product_commission_percentage = setting('product_commission_percentage', 10);
+        $this->service_commission_percentage = setting('service_commission_percentage', 5);
         $this->delivery_fee_per_km = setting('delivery_fee_per_km', 100);
         $this->min_withdrawal = setting('min_withdrawal', 5000);
         $this->payout_delay_hours = setting('payout_delay_hours', 48);
@@ -54,7 +56,8 @@ new #[Layout('admin.layouts.app')] class extends Component {
         ]);
 
         $settings = [
-            'commission_percentage' => $this->commission_percentage,
+            'product_commission_percentage' => $this->product_commission_percentage,
+            'service_commission_percentage' => $this->service_commission_percentage,
             'delivery_fee_per_km' => $this->delivery_fee_per_km,
             'min_withdrawal' => $this->min_withdrawal,
             'payout_delay_hours' => $this->payout_delay_hours,
@@ -102,10 +105,17 @@ new #[Layout('admin.layouts.app')] class extends Component {
             <h2 class="text-lg font-bold border-b pb-2 dark:border-zinc-700">Financial & Operational</h2>
             
             <div class="grid md:grid-cols-2 gap-6">
-                <!-- Commission -->
+                <!-- Product Commission -->
                 <div>
-                    <label class="block text-sm font-medium mb-1">Commission (%)</label>
-                    <input type="number" wire:model="commission_percentage"
+                    <label class="block text-sm font-medium mb-1">Product Commission (%)</label>
+                    <input type="number" wire:model="product_commission_percentage"
+                        class="w-full border rounded-lg p-2 dark:bg-zinc-800 dark:border-zinc-700" />
+                </div>
+
+                <!-- Service Commission -->
+                <div>
+                    <label class="block text-sm font-medium mb-1">Service Commission (%)</label>
+                    <input type="number" wire:model="service_commission_percentage"
                         class="w-full border rounded-lg p-2 dark:bg-zinc-800 dark:border-zinc-700" />
                 </div>
 

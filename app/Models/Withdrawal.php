@@ -9,7 +9,7 @@ class Withdrawal extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['vendor_id', 'amount', 'status'];
+    protected $fillable = ['vendor_id', 'amount', 'status', 'reference'];
 
     public function vendor()
     {

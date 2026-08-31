@@ -27,6 +27,20 @@ new #[Layout('components.layouts.app')] class extends Component {
         }
 
         $businessUserId = Auth::id();
+        $user = Auth::user();
+
+        // Pending Balance: Earnings from completed orders that haven't cleared yet
+        $pendingBalance = OrderItem::where('store_id', $this->storeId)
+            ->where('payout_status', 'pending')
+            ->sum('earnings');
+
+        // Total Earnings: All time cleared or paid earnings
+        $totalEarnings = OrderItem::where('store_id', $this->storeId)
+            ->whereIn('payout_status', ['cleared', 'paid'])
+            ->sum('earnings');
+
+        // Available Balance is the true database wallet balance
+        $availableBalance = max(0, $user->wallet_balance);
 
         $clearedEarnings = OrderItem::with(['order', 'listing'])
             ->where('store_id', $this->storeId)
@@ -36,30 +50,9 @@ new #[Layout('components.layouts.app')] class extends Component {
             ->latest()
             ->get();
 
-        $totalEarnings = 0;
-        $availableBalance = 0;
-        $pendingBalance = 0;
-
-        foreach ($clearedEarnings as $item) {
-            $total = $item->price * $item->quantity;
-            $totalEarnings += $total;
-            if ($item->payout_status === 'paid') {
-                $availableBalance += $total;
-            } else {
-                $pendingBalance += $total;
-            }
-        }
-
-        // Database column is vendor_id (Rule 9 schema persists), queried using businessUserId
-        $totalWithdrawnOrPending = Withdrawal::where('vendor_id', $businessUserId)
-            ->whereIn('status', ['pending', 'approved'])
-            ->sum('amount');
-            
-        $availableForPayout = max(0, $availableBalance - $totalWithdrawnOrPending);
-
         return (object)[
             'totalEarnings' => $totalEarnings,
-            'availableBalance' => $availableForPayout,
+            'availableBalance' => $availableBalance,
             'pendingBalance' => $pendingBalance,
             'clearedEarnings' => $clearedEarnings,
         ];
@@ -70,7 +63,6 @@ new #[Layout('components.layouts.app')] class extends Component {
         if (!$this->hasStore) {
             return collect();
         }
-        // Database column vendor_id remains unchanged (Rule 9)
         return Withdrawal::where('vendor_id', Auth::id())->latest()->get();
     }
 
@@ -80,26 +72,39 @@ new #[Layout('components.layouts.app')] class extends Component {
             return;
         }
 
+        $minWithdrawal = (float) setting('min_withdrawal', 5000);
+
         $this->validate([
-            'amount' => 'required|numeric|min:1',
+            'amount' => 'required|numeric|min:' . $minWithdrawal,
         ]);
 
-        $metrics = $this->getMetricsProperty();
+        $user = Auth::user();
 
-        if ($this->amount > $metrics->availableBalance) {
+        if ($this->amount > $user->wallet_balance) {
             $this->addError('amount', 'Cannot withdraw more than your available balance.');
             return;
         }
 
-        // DB column vendor_id schema persists (Rule 9)
-        Withdrawal::create([
-            'vendor_id' => Auth::id(),
-            'amount' => $this->amount,
-            'status' => 'pending',
-        ]);
+        try {
+            $reference = 'WD_' . \Illuminate\Support\Str::uuid()->toString();
 
-        $this->amount = '';
-        session()->flash('success', 'Withdrawal request submitted successfully.');
+            // Atomic wallet debit
+            $user->debitWallet($this->amount, "Withdrawal Request", $reference);
+
+            $withdrawal = Withdrawal::create([
+                'vendor_id' => $user->id,
+                'amount' => $this->amount,
+                'status' => 'processing',
+                'reference' => $reference,
+            ]);
+
+            \App\Jobs\ProcessWithdrawalJob::dispatch($withdrawal->id);
+
+            $this->amount = '';
+            session()->flash('success', 'Withdrawal request submitted successfully.');
+        } catch (\Exception $e) {
+            $this->addError('amount', 'Failed to process withdrawal: ' . $e->getMessage());
+        }
     }
 }; ?>
 

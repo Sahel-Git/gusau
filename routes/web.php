@@ -77,7 +77,7 @@ Route::get('/dashboard', function () {
 Route::prefix('user')
     ->middleware(['auth', 'verified'])
     ->group(function () {
-        Volt::route('business-centre', 'user.vendor-placeholder')->name('business.onboarding');
+        Volt::route('business-centre', 'user.business-onboarding')->name('business.onboarding');
     });
 
 // User Routes

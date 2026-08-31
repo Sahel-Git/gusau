@@ -118,7 +118,7 @@
             @include('user.partials.section-title', ['title' => 'Stores'])
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 px-4 pb-4">
                 @foreach($stores as $store)
-                    @include('user.partials.vendor-card', ['vendor' => $store])
+                    @include('user.partials.store-card', ['vendor' => $store])
                 @endforeach
             </div>
         @endif

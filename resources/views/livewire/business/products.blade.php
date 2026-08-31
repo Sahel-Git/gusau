@@ -663,7 +663,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                                                         <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-1">{{ $attribute->help_text }}</p>
                                                     @endif
                                                     <div class="mt-1">
-                                                        @include('vendor.partials.attribute-input', ['attribute' => $attribute])
+                                                        @include('business.partials.attribute-input', ['attribute' => $attribute])
                                                     </div>
                                                     @error('technical_specifications.'.$attribute->slug) <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span> @enderror
                                                 </div>
@@ -692,7 +692,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                                                     @endif
                                                     
                                                     <div class="mt-1">
-                                                        @include('vendor.partials.attribute-input', ['attribute' => $attribute])
+                                                        @include('business.partials.attribute-input', ['attribute' => $attribute])
                                                     </div>
                                                     @error('technical_specifications.'.$attribute->slug) <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span> @enderror
                                                 </div>
