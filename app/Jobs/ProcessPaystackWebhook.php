@@ -59,30 +59,46 @@ class ProcessPaystackWebhook implements ShouldQueue
             return;
         }
 
-        // ── Only process charge.success events ────────────────────────────────
-        if ($event->event_type !== 'charge.success') {
-            $event->update(['status' => 'ignored', 'processed_at' => now()]);
-            Log::info('ProcessPaystackWebhook: Non-charge event ignored', [
-                'event_type' => $event->event_type,
-            ]);
+        if ($event->event_type === 'charge.success') {
+            $reference = $event->payload['data']['reference'] ?? null;
+            if (!$reference) {
+                $this->failWithMissingReference($event);
+                return;
+            }
+            $this->handleChargeSuccess($finalizer, $event, $reference);
             return;
         }
 
-        $reference = $event->payload['data']['reference'] ?? null;
-
-        if (!$reference) {
-            $event->update([
-                'status'        => 'failed',
-                'processed_at'  => now(),
-                'error_message' => 'Missing reference in payload',
-            ]);
-            Log::error('ProcessPaystackWebhook: Missing reference in payload', [
-                'webhook_event_id' => $this->webhookEventId,
-            ]);
+        if (in_array($event->event_type, ['transfer.success', 'transfer.failed', 'transfer.reversed'])) {
+            $reference = $event->payload['data']['reference'] ?? null;
+            if (!$reference) {
+                $this->failWithMissingReference($event);
+                return;
+            }
+            $this->handleTransferEvent($event, $reference);
             return;
         }
 
-        // ── Delegate to the shared idempotent finalizer ───────────────────────
+        $event->update(['status' => 'ignored', 'processed_at' => now()]);
+        Log::info('ProcessPaystackWebhook: Non-charge/non-transfer event ignored', [
+            'event_type' => $event->event_type,
+        ]);
+    }
+
+    private function failWithMissingReference(WebhookEvent $event): void
+    {
+        $event->update([
+            'status'        => 'failed',
+            'processed_at'  => now(),
+            'error_message' => 'Missing reference in payload',
+        ]);
+        Log::error('ProcessPaystackWebhook: Missing reference in payload', [
+            'webhook_event_id' => $this->webhookEventId,
+        ]);
+    }
+
+    private function handleChargeSuccess(PaymentFinalizerService $finalizer, WebhookEvent $event, string $reference): void
+    {
         $result = $finalizer->finalize($reference);
 
         if ($result['finalized'] || $result['already_paid']) {
@@ -94,14 +110,12 @@ class ProcessPaystackWebhook implements ShouldQueue
                 'webhook_event_id' => $this->webhookEventId,
             ]);
         } else {
-            // Non-permanent failure — let the queue retry
             Log::error('ProcessPaystackWebhook: Finalization failed, will retry', [
                 'reference'        => $reference,
                 'message'          => $result['message'],
                 'webhook_event_id' => $this->webhookEventId,
             ]);
 
-            // stock_exhausted is a permanent failure — don't retry
             if (($result['message'] ?? '') === 'stock_exhausted') {
                 $event->update([
                     'status'        => 'failed',
@@ -114,6 +128,22 @@ class ProcessPaystackWebhook implements ShouldQueue
 
             throw new \RuntimeException('Finalization failed: ' . ($result['message'] ?? 'unknown'));
         }
+    }
+
+    private function handleTransferEvent(WebhookEvent $event, string $reference): void
+    {
+        // transfer.success -> success, transfer.failed -> failed, transfer.reversed -> reversed
+        $paystackStatus = explode('.', $event->event_type)[1];
+        
+        $withdrawalFinalizer = app(\App\Services\Payment\WithdrawalFinalizerService::class);
+        $withdrawalFinalizer->finalize($reference, $paystackStatus);
+
+        $event->update(['status' => 'processed', 'processed_at' => now()]);
+        
+        Log::info('ProcessPaystackWebhook: Transfer event processed successfully', [
+            'event_type' => $event->event_type,
+            'reference'  => $reference,
+        ]);
     }
 
     /**

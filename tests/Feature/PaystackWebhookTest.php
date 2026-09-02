@@ -521,17 +521,17 @@ test('ProcessPaystackWebhook marks event processed on success (via sync queue)',
     expect($event->processed_at)->not->toBeNull();
 });
 
-test('ProcessPaystackWebhook ignores non-charge.success events', function () {
-    // transfer.success has data.id but no reference to finalize — safely ignored
+test('ProcessPaystackWebhook ignores unrelated events like subscription.create', function () {
+    // subscription.create is not handled by our system yet, so it should be safely ignored
     $txnId = 99991;
     [$body, $headers] = signedWebhook(
-        ['event' => 'transfer.success', 'data' => ['id' => $txnId, 'amount' => 5000000]],
+        ['event' => 'subscription.create', 'data' => ['id' => $txnId, 'amount' => 5000000]],
         config('services.paystack.secret')
     );
 
     $this->postJson('/api/webhook/paystack', $body, $headers)->assertStatus(200);
 
-    $event = WebhookEvent::where('event_id', 'transfer.success:' . $txnId)->firstOrFail();
+    $event = WebhookEvent::where('event_id', 'subscription.create:' . $txnId)->firstOrFail();
     expect($event->status)->toBe('ignored');
 });
 

@@ -127,7 +127,7 @@ class CheckoutController extends Controller
         $response = Http::withToken(config('services.paystack.secret'))
             ->post('https://api.paystack.co/transaction/initialize', [
                 'email'        => $email,
-                'amount'       => $total * 100,
+                'amount'       => (int) round((float) $total * 100),
                 'reference'    => $reference,
                 'callback_url' => route('checkout.verify'),
             ]);

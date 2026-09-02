@@ -26,3 +26,5 @@ Schedule::call(function () {
         $listing->delete();
     }
 })->hourly();
+
+Schedule::command('paystack:reconcile-withdrawals')->hourly()->withoutOverlapping();
